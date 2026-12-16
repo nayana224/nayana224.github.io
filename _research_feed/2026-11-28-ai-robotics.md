@@ -12,6 +12,9 @@ summary: "2026년 10월 30일 IEEE Spectrum Robotics의 Video Friday를 통해 R
 
 로봇이 비정형 환경에서 부피가 크고 다루기 까다로운 물체를 조작하거나 낯선 지형을 통과하려면, 말단 장치의 단순 제어를 넘어선 전신 협응(whole-body control)과 적응형 학습 구조가 요구됩니다. 2026년 10월 30일 [IEEE Spectrum Robotics](https://spectrum.ieee.org/video-friday-whole-body-manipulation)에 게재된 'Video Friday: Spot Plays to Show Its Whole-Body Manipulation'은 이러한 과제를 다룬 Robotics and AI Institute(RAI)와 ETH 취리히(ETH Zurich) 연구진의 시연 및 연구 소개를 전했습니다. 전신 매니퓰레이션과 휴머노이드 로코모션 학습의 최신 시도를 짚는 동시에 시연 과정에서 확인된 인지 한계까지 언급하고 있어 주목할 만합니다.
 
+
+![기사 대표 이미지](/images/research-feed/2026-11-28-ai-robotics-hero.webp)
+
 ## 전신 매니퓰레이션 시연과 접촉 중심 모방·강화학습의 결합
 
 이번 큐레이션에서 먼저 조명된 RAI의 시연은 사족보행 로봇 Spot을 활용해 타이어를 다루는 전신 매니퓰레이션(whole-body manipulation)에 초점을 맞추고 있습니다. 이동 플랫폼과 조작 동작을 결합해 크고 어색한 형태의 물체를 처리하는 역량을 보여준 사례로 소개되었습니다.

@@ -71,7 +71,7 @@ source_language: ko
 
 ## 1. Abstract
 1. Problem
-  네트웤를 더 깊게 만들고 싶지만, 깊어질수록 학습하기 어려워진다. <br>특히, training error 자체가 안 좋아지더라.
+  네트워크를 더 깊게 만들고 싶지만, 깊어질수록 학습하기 어려워진다. <br>특히, training error 자체가 안 좋아지더라.
 2. Core idea
   기존 mapping을 직접 학습시키지 말고, 입력을 기준으로 residual을 학습하도록 바꾸자.
 3. Evidence
@@ -166,7 +166,7 @@ ImageNet에서 random scale/crop/flip 등의 data augmentation을 사용하고, 
 <section class="related-notes" aria-labelledby="related-notes-title">
   <h2 id="related-notes-title">Related Notes</h2>
   <div class="related-notes-list">
-    <a class="related-note-link" href="/notes/deeplabv3plus-2018/"><strong>DeepLabV3+ (2018)</strong><span>Residual backbone이 downstream semantic segmentation 시스템에서 어떻게 활용되는지 이어서 보기.</span></a>
+    <a class="related-note-link" href="/blog/deeplabv3plus-2018/"><strong>DeepLabV3+ (2018)</strong><span>Residual backbone이 downstream semantic segmentation 시스템에서 어떻게 활용되는지 이어서 보기.</span></a>
   </div>
 </section>
 

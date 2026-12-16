@@ -45,7 +45,7 @@ SageVLA-A2는 **"학습 데이터가 어떻게 조직되느냐가 모델이 무�
 그림 하단과 초록에서 확인된 주요 실험 결과는 다음과 같습니다.
 * **단일 모델 제로샷 지시 수행**: 단 하나의 사전학습 체크포인트(`One Pretrained Model`)만으로 작업별 추가 학습 없이 사전학습 로봇인 **ARX-ACONE**(양팔 테이블탑, 예: *"Stack cups in order"*)과 **ARX-LIFT2**(모바일 양팔 로봇, 예: *"Make a sandwich"*)에서 대부분 처음 보는 물체와 무작위 배치 조건의 새 명령을 제로샷으로 수행했습니다.
 * **에피소드 내 자가 교정 및 전이 능력**: 시각 히스토리를 기억하기 때문에 첫 번째 잡기 시도에서 너무 높게 헛손질(`1st: miss high`)하더라도 `Memory`를 바탕으로 두 번째 시도(`2nd`)에서 위치를 고쳐 잡는 **In-Episode Self-Correction**을 보였습니다. 또한 파인튜닝을 통해 다지 로봇(dexterous embodiments), 사람 영상을 보고 따라 하는 **Visual Demo Following**, **Adaptive Cable Untangling**(적응형 케이블 풀기)에도 적응했습니다.
-* **벤치마크 비교 (`Real & Sim Benchmarks`)**: VPP2, $\pi_{0.5}$, WALL-OSS, InternW0-$\Delta$, OpenWAM 등과 비교한 레이더 차트에서 **Real Zero-Shot 80.7**, **Real SFT 83.3**, **X2Real Mob. 76.7**, **X2Real Desk. 60.3**, **RoboDojo Mem. 58.7**, **WET-OP 26.4**를 기록하며 실제 환경 제로샷과 다수 항목에서 가장 넓은 영역을 차지했습니다.
+* **벤치마크 비교 (`Real & Sim Benchmarks`)**: VPP2, $$\pi_{0.5}$$, WALL-OSS, InternW0-$$\Delta$$, OpenWAM 등과 비교한 레이더 차트에서 **Real Zero-Shot 80.7**, **Real SFT 83.3**, **X2Real Mob. 76.7**, **X2Real Desk. 60.3**, **RoboDojo Mem. 58.7**, **WET-OP 26.4**를 기록하며 실제 환경 제로샷과 다수 항목에서 가장 넓은 영역을 차지했습니다.
 
 ### 분명히 짚어야 할 한계 (Caveat)
 * **완전 제로샷의 적용 범위 제한**: 추가 학습 없는 제로샷 실행은 사전학습에 포함된 로봇(`ARX-ACONE`, `ARX-LIFT2`) 위에서 검증된 결과이며, 구조가 다른 로봇(dexterous embodiments)이나 비디오 시연 추종 태스크로 옮겨갈 때는 여전히 **파인튜닝**이 필요합니다.

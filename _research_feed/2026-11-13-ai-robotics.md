@@ -12,7 +12,6 @@ summary: "IEEE Spectrum Robotics는 2026년 11월 13일 자 Video Friday를 통�
 
 로보틱스 연구가 실험실의 정형화된 환경을 넘어 극한 우주 환경과 고부하 하드웨어 한계 시험으로 확장되는 흐름을 보여주는 주요 시연들이 한꺼번에 공개됐다. 이번 소식은 IEEE Spectrum Robotics가 2026년 11월 13일 발행한 주간 큐레이션([Video Friday: NASA PROMISEs a New Moon Rover](https://spectrum.ieee.org/video-friday-moon-rover-promise))을 통해 전해졌으며, NASA 제트추진연구소(JPL), 보스턴 다이내믹스(Boston Dynamics), 칼텍(Caltech)의 최신 하드웨어·제어 성과를 담고 있다.
 
-
 ![기사 대표 이미지](/images/research-feed/2026-11-13-ai-robotics-hero.png)
 
 ## 극한 환경과 하드웨어 한계를 겨냥한 세 가지 기술 진전

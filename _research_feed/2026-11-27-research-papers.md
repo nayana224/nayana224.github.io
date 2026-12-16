@@ -14,13 +14,9 @@ summary: "2026년 11월 25일 공개된 본 논문은 VLM의 추론 능력과 VL
 
 이 문제를 정면으로 다룬 논문 **〈Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents〉**(2026년 11월 25일 공개, [arXiv:2611.34778v1](http://arxiv.org/abs/2611.34778v1))는 8개 시뮬레이션 벤치마크, 6개 VLM, 15개 VLA/WAM 체크포인트에 걸쳐 **47만 회 이상의 로봇 롤아웃**을 수행하며 효과적인 하네스 설계 원칙과 가중치 수정 없는 통합 레시피 `X-Harness`를 제시합니다.
 
-![Overview of the policy-harness study](fig1.png)
-
 ## 블록 ① 핵심 컨셉
 
-![Policy harness components and 7 controlled design studies](fig1-block1.png)
-
-그림의 왼쪽과 상단 블록은 에이전틱 로봇(Agentic Robot)의 입력부터 출력까지를 구성하는 **모델·도구 조합**과 **7가지 통제 설계 연구(7 design studies)**의 흐름을 보여줍니다. 기존 방식의 가장 큰 병목은 두 진영의 뚜렷한 한계에서 비롯됩니다. VLM 단독 에이전트는 장면 이해는 뛰어나지만 3D 그리퍼 포즈(pose)를 직접 예측할 때 정밀도가 크게 떨어집니다. 반면 VLA나 월드-액션 모델(WAM)은 학습된 태스크에서는 빠르고 매끄러운 제어를 보여주지만, 환경이 바뀌는 도메인 시프트(domain shift)나 여러 단계를 기억하며 풀어야 하는 장기(long-horizon) 추론 태스크에서는 쉽게 실패합니다.
+에이전틱 로봇(Agentic Robot)의 입력부터 출력까지를 구성하는 핵심 축은 **모델·도구 조합**과 **7가지 통제 설계 연구(7 design studies)**입니다. 기존 방식의 가장 큰 병목은 두 진영의 뚜렷한 한계에서 비롯됩니다. VLM 단독 에이전트는 장면 이해는 뛰어나지만 3D 그리퍼 포즈(pose)를 직접 예측할 때 정밀도가 크게 떨어집니다. 반면 VLA나 월드-액션 모델(WAM)은 학습된 태스크에서는 빠르고 매끄러운 제어를 보여주지만, 환경이 바뀌는 도메인 시프트(domain shift)나 여러 단계를 기억하며 풀어야 하는 장기(long-horizon) 추론 태스크에서는 쉽게 실패합니다.
 
 논문이 제안하는 핵심 컨셉은 **`장면 입력 → VLM 정책 코드 및 인식 도구(하네스) → VLA/WAM 또는 3D 제어 출력`**으로 이어지는 연결 구조를 모델 역량에 맞게 적응적으로 설계하는 것입니다. 7가지 통제 실험에서 도출된 흐름은 다음과 같이 직관적으로 정리됩니다.
 
@@ -36,9 +32,7 @@ summary: "2026년 11월 25일 공개된 본 논문은 VLM의 추론 능력과 VL
 
 ## 블록 ② 세부 구조 및 실험 결과
 
-![8 benchmarks validating takeaway composition with X-Harness](fig1-block2.png)
-
-그림의 오른쪽 타일 영역은 앞서 도출한 7가지 원칙을 **모델 가중치 업데이트 없이(weight-update-free)** 하나로 묶은 레시피 `X-Harness`(단일 VLM 기반 Offline 레시피 및 다중 VLM 기반 Semi-online 레시피)의 검증 결과를 보여줍니다. 총 267개 태스크, 4,000개 이상의 테스트 설정, 55,000회 이상의 태스크 실행(28,000+ H100 GPU-hours, 42B+ VLM 토큰, $120K+ API 비용 규모)을 통해 확인된 주요 정량 수치는 다음과 같습니다.
+앞서 도출한 7가지 원칙을 **모델 가중치 업데이트 없이(weight-update-free)** 하나로 묶은 통합 레시피가 `X-Harness`(단일 VLM 기반 Offline 레시피 및 다중 VLM 기반 Semi-online 레시피)입니다. 총 267개 태스크, 4,000개 이상의 테스트 설정, 55,000회 이상의 태스크 실행(28,000+ H100 GPU-hours, 42B+ VLM 토큰, $120K+ API 비용 규모)을 통해 확인된 주요 정량 수치는 다음과 같습니다.
 
 - **VLABench (49개 태스크)**: `π0.5` 단독 `25.5%` → X-Harness 적용 `68.3%` (**+42.8%p**)
 - **RoboMME (16개 태스크)**: `MME-VLA` 단독 `50.0%` → X-Harness 적용 `89.7%` (**+39.7%p**)

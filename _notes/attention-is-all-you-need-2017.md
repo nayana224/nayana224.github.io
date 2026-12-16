@@ -105,7 +105,8 @@ Transformer도 이 encoder-decoder 틀 자체를 유지한다.
 
 ### 1) Encoder 쪽
 입력은 다음과 같이 흐른다.
-```python
+
+```text
 Input tokens 
 
 → Input Embedding 
@@ -120,12 +121,14 @@ Input tokens
 
 → Add & Norm
 ```
+
 이 block이 N번 반복된다. 논문에서는 \\(N=6\\) 이다. 
 즉 encoder는 동일한 형태의 layer를 6개 쌓은 구조다.
 
 ### 2) Decoder 쪽
 decoder는 encoder보다 sub-layer가 하나 더 있다.
-```python
+
+```text
 Output tokens shifted right
 
 → Output Embedding
@@ -136,7 +139,7 @@ Output tokens shifted right
 
 → Add & Norm 
 
-→ Multi-head Attention with Encoder Ouput
+→ Multi-head Attention with Encoder Output
 
 → Add & Norm
 
@@ -144,21 +147,22 @@ Output tokens shifted right
 
 → Add & Norm
 ```
+
 이것도 \\(N=6\\) 번 반복된다.
-마지막에는 \\(Linear → Softmax\\) 를 거쳐 다음 token의 확률을 출력한다. 
+마지막에는 \\(\text{Linear} \rightarrow \text{Softmax}\\) 를 거쳐 다음 token의 확률을 출력한다. 
 
 ### 3) Encoder와 Decoder의 차이
 가장 중요한 차이는 decoder에는 attention이 두 종류가 있다는 것이다.
 Encoder에서는 Self-Attention, Decoder에서는 Masked Self-Attention 그리고 Encoder-Decoder Attention이 두 개가 있다.
-즉 decoder 다음과 같이 이해하면 된다.
+즉 decoder는 다음과 같이 이해하면 된다.
 1. 지금까지 생성한 output끼리 보고
 2. encoder가 만든 input representation도 본다.
 
 ### 4) 왜 output이 shifted right인가?
 Figure 1 아래쪽 decoder를 보면 Outputs(shifted right)라고 되어 있다.
 이유는 autoregressive prediction 때문이다.
-예를 들어, 정답이 \\([I, love, you]\\) 라면 decoder 입력은 대략 \\([<start>, I, love]\\) 가 된다.
-정답 target은 \\([I, love, you]\\) 가 된다.
+예를 들어, 정답이 $$[\text{I}, \text{love}, \text{you}]$$ 라면 decoder 입력은 대략 $$[\langle\text{start}\rangle, \text{I}, \text{love}]$$ 가 된다.
+정답 target은 $$[\text{I}, \text{love}, \text{you}]$$ 가 된다.
 즉 `decoder는 항상 다음 token을 예측`한다.
 > Transformer는 기존 encoder-decoder seq2seq 틀은 유지하되, encoder와 decoder 내부의 recurrent layer를 self-attention과 feed-forward network로 대체한 구조이다.
 
@@ -183,25 +187,28 @@ Transformer의 self-attention은 `"I", "study", "math", "hard"`를 **한꺼번�
 \operatorname{LayerNorm}(x+\operatorname{Sublayer}(x))
 \\]
 여기서 `Sublayer(x)` 는 attention 또는 feed-forward 연산을 의미한다.
-Residual connection을 적용하려면 입력과 출력 자원이 같아야 하므로, embedding과 모든 sub-layer의 출력 차원은 \\(d_{model} = 512\\) 로 맞춘다.
-\\[
-x\to\text{Multi-Head Self-Attention}\to\text{Add \& Norm}\to\text{FFN}\to\text{Add \& Norm}
-\\]
+Residual connection을 적용하려면 입력과 출력 차원이 같아야 하므로, embedding과 모든 sub-layer의 출력 차원은 $$d_{\text{model}} = 512$$ 로 맞춘다.
+
+$$
+x \to \text{Multi-Head Self-Attention} \to \text{Add \& Norm} \to \text{FFN} \to \text{Add \& Norm}
+$$
 
 ### 2) Decoder
-`자기 자신 쪽 output sequence를 보는 attention(Masked Self-Attention)과 encoder가 만든 입력 정보와 연결하는 attenion(Encoder-Decoder Attention)이 있다.`
+`자기 자신 쪽 output sequence를 보는 attention(Masked Self-Attention)과 encoder가 만든 입력 정보와 연결하는 attention(Encoder-Decoder Attention)이 있다.`
 동일한 layer \\(N=6\\) 개를 쌓은 구조다.
 다만 encoder와 달리 각 decoder layer에는 sub-layer가 하나 더 있어서 총 3개다.
 1. Masked Multi-Head Attention
 2. Encoder output에 대한 Multi-Head Attention
 3. Position-wise Feed-Forward Network
-여기에도 각 sub-layer마다 residual connection과 LazyNorm을 적용한다.
+
+여기에도 각 sub-layer마다 residual connection과 LayerNorm을 적용한다.
 그리고 decoder의 self-attention은 미래 위치를 볼 수 없도록 수정한다.
-즉 postion \\(i\\) 에서 예측할 때는 \\(1, …, i-1\\) 위치까지만 참고할 수 있고 \\(i+1, …\\) 같은 미래 token은 볼 수 없다. 
-이 masking과 ouput embedding을 한 칸 오른쪽으로 shift하는 것을 함께 사용해서, decoder가 auto-regressive하게 다음 token을 예측하도록 만든다.
-\\[
+즉 position $$i$$ 에서 예측할 때는 $$1, \ldots, i-1$$ 위치까지만 참고할 수 있고 $$i+1, \ldots$$ 같은 미래 token은 볼 수 없다.
+이 masking과 output embedding을 한 칸 오른쪽으로 shift하는 것을 함께 사용해서, decoder가 auto-regressive하게 다음 token을 예측하도록 만든다.
+
+$$
 y \rightarrow \text{Masked Self-Attention} \rightarrow \text{Add \& Norm} \rightarrow \text{Encoder-Decoder Attention} \rightarrow \text{Add \& Norm} \rightarrow \text{FFN} \rightarrow \text{Add \& Norm}
-\\]
+$$
 
 > **Encoder = Self-Attention + FFN**
 > **Decoder = Masked Self-Attention + Encoder-Decoder Attention + FFN**
@@ -233,7 +240,7 @@ y \rightarrow \text{Masked Self-Attention} \rightarrow \text{Add \& Norm} \right
 
 ## 3.2.1 Scaled Dot-Product Attention
 
-<p class="figure-note"><strong>Scaled Dot-Product Attention:</strong> 이 연산은 별도 Concepts 글의 <a href="/notes/scaled-dot-product-vs-multi-head-attention/">Figure 2</a>에서 단계별로 redraw했다. 원 논문 도식은 <a href="https://arxiv.org/abs/1706.03762">Figure 2</a> 참고.</p>
+<p class="figure-note"><strong>Scaled Dot-Product Attention:</strong> 이 연산은 별도 Concepts 글의 <a href="/blog/scaled-dot-product-vs-multi-head-attention/">Figure 2</a>에서 단계별로 redraw했다. 원 논문 도식은 <a href="https://arxiv.org/abs/1706.03762">Figure 2</a> 참고.</p>
 
 이 논문이 사용하는 attention은 Scaled Dot-Product Attention이다.
 입력은 다음과 같다. 
@@ -255,12 +262,16 @@ QK^T
 \\]
 이 값은 `Query와 각 Key가 얼마나 잘 맞는가를 나타내는 score`이다.
 예를 들어, `“math”` 라는 token이 다른 token들과 얼마나 관계 있는지를 계산한다고 생각할 수 있다.
-\\[
-\text{math query} \cdot \text{I key} \\
-\text{math query} \cdot \text{study key} \\
-\text{math query} \cdot \text{math key} \\
-\text{math query} \cdot \text{hard key}
-\\]
+
+$$
+\begin{aligned}
+&\text{math query} \cdot \text{I key} \\
+&\text{math query} \cdot \text{study key} \\
+&\text{math query} \cdot \text{math key} \\
+&\text{math query} \cdot \text{hard key}
+\end{aligned}
+$$
+
 이런 score들이 한꺼번에 나온다.
 
 ### 2) \\(\sqrt{d_k}\\) 로 나눈다.
@@ -277,9 +288,9 @@ q \cdot k = \sum_{i=1}^{d_k} q_i k_i
 그러면 softmax에 큰 값들이 들어가면서 출력이 지나치게 한쪽으로 몰리고, gradient가 매우 작아질 수 있다. 그래서  \\(\sqrt{d_k}\\) 로 나눠서 scale을 조절한다.
 
 ### 3) Softmax
-그 다음 \\(softmax\left(\frac{QK^T}{\sqrt{d_k}}\right)\\) 를 적용한다.
+그 다음 $$\operatorname{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)$$ 를 적용한다.
 이제 score들이 attention weight가 된다.
-예를 들어 임의로 \\[0.1, 0.6, 0.2, 0.1\\]이 나왔다면
+예를 들어 임의로 $$[0.1, 0.6, 0.2, 0.1]$$ 이 나왔다면
 `“math”`가
 - `"I"` → 10%
 - `"study"` → 60%
@@ -289,9 +300,10 @@ q \cdot k = \sum_{i=1}^{d_k} q_i k_i
 실제 수치는 학습으로 결정된다.
 
 ### 4) 마지막으로 \\(V\\)와 곱한다.
-\\[
-\\operatorname{softmax}(\\cdot)V
-\\]
+
+$$
+\operatorname{softmax}(\cdot)V
+$$
 attention weight를 이용해서 `Value들을 weighted sum`한다.
 - weighted sum : 각 값의 중요도나 관련성에 따라 가중치(Weight)를 각각 곱한 뒤 모두 더하는 연산
 예를 들어 다음과 같은 식이다.
@@ -312,7 +324,7 @@ QK^T \rightarrow Scale \rightarrow Softmax \rightarrow V
 
 ## 3.2.2 Multi-Head Attention
 
-<p class="figure-note"><strong>Multi-Head Attention:</strong> projection → parallel heads → concat → output projection 구조는 별도 Concepts 글의 <a href="/notes/scaled-dot-product-vs-multi-head-attention/">Figure 3</a>에서 자세히 볼 수 있다.</p>
+<p class="figure-note"><strong>Multi-Head Attention:</strong> projection → parallel heads → concat → output projection 구조는 별도 Concepts 글의 <a href="/blog/scaled-dot-product-vs-multi-head-attention/">Figure 3</a>에서 자세히 볼 수 있다.</p>
 
 논문은 하나의 attention만 쓰는 대신, `Query/Key/Value를 여러 번 서로 다른 선형 변환(Linear Block)으로 투영한 뒤 여러 attention head를 병렬로 계산`하는 것이 더 좋다고 설명한다.
 형태는 다음과 같다.
@@ -362,46 +374,33 @@ Ex) 현재 세 번째 token을 예측하는 위치라면, \\(1, 2, 3\\) 위치�
 논문에서는 softmax 입력에서 허용되지 않는 연결을 \\(−∞\\) 로 설정하여, softmax 이후 weight가 사실상 0이 되도록 한다.
 \\(Q, K, V\\) 는 decoder 내부의 같은 representation에서 나온다.
 다만 causal mask가 추가된다는 점이 다르다.
-**미래 위치에 해당하는 원소들을 전부 \\( -\\infty \\)로 덮어씌운다.**
-\\[
-\text{Attention Matrix}=\begin{bmatrix}S_{11}&-\infty&-\infty&-\infty\\S_{21}&S_{22}&-\infty&-\infty\\S_{31}&S_{32}&S_{33}&-\infty\\S_{41}&S_{42}&S_{43}&S_{44}\end{bmatrix}
-\\]
+**미래 위치에 해당하는 원소들을 전부 $$-\infty$$ 로 덮어씌운다.**
+
+$$
+\text{Attention Matrix} = \begin{bmatrix}
+S_{11} & -\infty & -\infty & -\infty \\
+S_{21} & S_{22} & -\infty & -\infty \\
+S_{31} & S_{32} & S_{33} & -\infty \\
+S_{41} & S_{42} & S_{43} & S_{44}
+\end{bmatrix}
+$$
+
 ### 3) Encoder-Decoder Attention
 이게 self-attention과 가장 다른 부분이다.
-여기서는 \\(Q\\) 는 decoder쪽에서 오고, \\(K, V\\) 는 encoder의 최종 출력에서 나온다.
+여기서는 $$Q$$ 는 decoder쪽에서 오고, $$K, V$$ 는 encoder의 최종 출력에서 나온다.
 
-\\[
-Q=\text{decoder representation}, \quad K,V=\text{encoder output}
-\\]
+$$
+Q = \text{decoder representation}, \quad K,V = \text{encoder output}
+$$
 
 직관적으로 보면 decoder가 “내가 지금 다음 단어를 만들려고 하는데, 입력 문장에서 어떤 부분을 봐야하지?” 라고 묻는 구조다.
-<table>
 
-<tr>
-<td>Attention 종류</td>
-<td>\\(Q\\) 출처</td>
-<td>\\(K,V\\) 출처</td>
-<td>목적</td>
-</tr>
-<tr>
-<td>Encoder Self-Attention</td>
-<td>Encoder</td>
-<td>Encoder</td>
-<td>입력 token끼리 관계 파악</td>
-</tr>
-<tr>
-<td>Decoder Masked Self-Attention</td>
-<td>Decoder</td>
-<td>Decoder</td>
-<td>지금까지 생성된 출력끼리 관계 파악</td>
-</tr>
-<tr>
-<td>Encoder-Decoder Attention</td>
-<td>Decoder</td>
-<td>Encoder</td>
-<td>출력이 입력의 어떤 부분을 볼지 결정</td>
-</tr>
-</table>
+| Attention 종류 | $$Q$$ 출처 | $$K, V$$ 출처 | 목적 |
+| :--- | :--- | :--- | :--- |
+| Encoder Self-Attention | Encoder | Encoder | 입력 token끼리 관계 파악 |
+| Decoder Masked Self-Attention | Decoder | Decoder | 지금까지 생성된 출력끼리 관계 파악 |
+| Encoder-Decoder Attention | Decoder | Encoder | 출력이 입력의 어떤 부분을 볼지 결정 |
+
 > Self-attention은 Q/K/V가 같은 sequence에서 오고, cross-attention은 Q와 K/V의 출처가 다르다.
 
 <p class="figure-note"><strong>Attention variants:</strong> Encoder self-attention, masked decoder self-attention, encoder-decoder attention의 Q/K/V 출처 차이는 위 표와 <a href="https://arxiv.org/abs/1706.03762">원 논문의 attention architecture</a>를 함께 참고한다.</p>
@@ -409,7 +408,7 @@ Q=\text{decoder representation}, \quad K,V=\text{encoder output}
 <section class="related-notes" aria-labelledby="related-notes-title">
   <h2 id="related-notes-title">Related Notes</h2>
   <div class="related-notes-list">
-    <a class="related-note-link" href="/notes/scaled-dot-product-vs-multi-head-attention/"><strong>Scaled Dot-Product Attention vs Multi-Head Attention</strong><span>Q/K/V projection과 head 내부 연산을 별도로 깊게 정리한 개념 노트.</span></a>
+    <a class="related-note-link" href="/blog/scaled-dot-product-vs-multi-head-attention/"><strong>Scaled Dot-Product Attention vs Multi-Head Attention</strong><span>Q/K/V projection과 head 내부 연산을 별도로 깊게 정리한 개념 노트.</span></a>
   </div>
 </section>
 

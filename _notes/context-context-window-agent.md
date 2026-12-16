@@ -244,7 +244,7 @@ Context compression의 목적은 모든 과거 정보를 보존하는 것이 아
 <section class="related-notes" aria-labelledby="related-notes-title">
   <h2 id="related-notes-title">Related Notes</h2>
   <div class="related-notes-list">
-    <a class="related-note-link" href="/notes/llm-agent-model-tools-state-loop/"><strong>LLM Agent는 그냥 LLM이 아니다</strong><span>Model, Tools, Runtime, State, Loop가 하나의 agent system을 만드는 구조 보기.</span></a>
+    <a class="related-note-link" href="/blog/llm-agent-model-tools-state-loop/"><strong>LLM Agent는 그냥 LLM이 아니다</strong><span>Model, Tools, Runtime, State, Loop가 하나의 agent system을 만드는 구조 보기.</span></a>
   </div>
 </section>
 

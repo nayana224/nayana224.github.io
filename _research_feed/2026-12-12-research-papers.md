@@ -12,23 +12,17 @@ summary: "2026년 12월 10일 arXiv에 공개된 WM4VLA는 로봇이 현재 행�
 
 움직이는 컨베이어 벨트 위를 지나가는 사과를 로봇 팔로 집어 올린다고 상상해 봅시다. 로봇의 두뇌 역할을 하는 VLA(Vision-Language-Action) 모델은 카메라 사진을 보고 다음 행동 묶음(action chunk)을 짜는 데 약 100ms(0.1초) 이상 걸립니다. 만약 생각을 마칠 때까지 로봇을 세워 둔다면 움직임이 뚝뚝 끊기는 **정지(Stall)**가 발생하고, 그렇다고 멈추지 않으려 옛날 사진(0.1초 전 관측)으로 다음 행동을 미리 짜면 막상 손을 뻗는 순간 사과가 이미 지나가 버리는 **관측-실행 불일치(Misalignment)**가 생깁니다. 2026년 12월 10일 공개된 논문 **Real-Time VLAs with World Model Foresight**([arXiv:2612.17132v1](http://arxiv.org/abs/2612.17132v1))는 이 문제를 해결하기 위해, 로봇이 현재 행동을 수행하는 동안 **"손이 실제로 움직일 미래 시점의 화면"을 월드 모델로 먼저 그려낸 뒤** VLA에 넘겨주는 **WM4VLA** 프레임워크를 제안합니다.
 
-![WM4VLA 전체 개요](fig1.png)
-
-위 전체 그림(Figure 1)은 기존 **동기식 추론(Synchronous Inference)**, **비동기식 추론(Asynchronous Inference)**, 그리고 이 논문이 제안하는 **WM4VLA**가 시간축 위에서 어떻게 다르게 작동하는지 한눈에 비교해 줍니다.
+이 논문은 기존 **동기식 추론(Synchronous Inference)**, **비동기식 추론(Asynchronous Inference)**, 그리고 제안 방식인 **WM4VLA**가 시간축 위에서 어떻게 다르게 작동하는지 명확히 대비합니다.
 
 ## 블록 ① 핵심 컨셉
 
-![기존 방식의 병목과 WM4VLA 핵심 아이디어](fig1-block1.png)
+기존 방식의 병목과 WM4VLA의 해결책을 **입력 → 핵심 모듈 → 출력** 순서로 살펴보겠습니다.
 
-그림의 윗부분과 아랫부분을 따라가며 기존 방식의 병목과 WM4VLA의 해결책을 **입력 → 핵심 모듈 → 출력** 순서로 살펴보겠습니다.
-
-* **기존 방식의 두 가지 함정 (`Stall!`과 `Misalign!`)**: 그림에서 **Synchronous Inference**는 VLA 추론(`VLA Infer`)이 끝날 때까지 로봇이 아무것도 못 하고 기다리는 `Stall!` 구간을 보여줍니다. 이를 피하려고 도입한 **Asynchronous Inference**는 로봇이 현재 청크를 실행(`Execution time`)하는 도중에 다음 청크의 `VLA Infer`를 겹쳐서 실행하지만, 정작 VLA에 들어가는 화면은 과거의 `Observation time`에 찍힌 낡은 이미지이기 때문에 실제 실행 시점과 어긋나는 `Misalign!`이 발생합니다.
+* **기존 방식의 두 가지 함정 (`Stall!`과 `Misalign!`)**: **Synchronous Inference**는 VLA 추론(`VLA Infer`)이 끝날 때까지 로봇이 아무것도 못 하고 기다리는 `Stall!` 구간이 발생합니다. 이를 피하려고 도입한 **Asynchronous Inference**는 로봇이 현재 청크를 실행(`Execution time`)하는 도중에 다음 청크의 `VLA Infer`를 겹쳐서 실행하지만, 정작 VLA에 들어가는 화면은 과거의 `Observation time`에 찍힌 낡은 이미지이기 때문에 실제 실행 시점과 어긋나는 `Misalign!`이 발생합니다.
 * **WM4VLA의 발상 전환 (실행 시점에 맞춘 미래 관측 예측)**: WM4VLA는 이 시차를 메우기 위해 **실행 정렬 스케줄(execution-aligned schedule)**을 도입합니다. 로봇이 이미 확정된 현재 행동들을 실행하는 동안, 먼저 월드 모델이 "현재 관측(`Observation time`) + 실행할 행동"을 **입력**으로 받아 미래의 `Execution time`에 로봇이 보게 될 장면을 예측합니다. 이어서 **VLA 모듈**은 과거의 낡은 사진 대신 이 예측된 미래 관측을 입력으로 받아 다음 액션 청크를 **출력**합니다.
 * **왜 속도가 생명인가?**: 월드 모델의 예측이 VLA 추론보다 먼저 실행되어야 하므로, 월드 모델이 1ms 늦어질수록 예측해야 하는 미래 시점(forecast horizon)도 그만큼 더 멀어지고 예측 난이도가 올라갑니다. 즉, 예측 정확도와 추론 속도가 강하게 맞물려 있는 것이 이 구조의 핵심 과제입니다.
 
 ## 블록 ② 세부 구조 및 실험 결과
-
-![WM4VLA 세부 구조 및 실행 스케줄](fig1-block2.png)
 
 WM4VLA는 앞서 짚은 '예측 속도-정확도 결합 문제'를 풀기 위해 두 가지 핵심 설계를 적용하고, 시뮬레이션과 실제 로봇 환경에서 성능을 검증했습니다.
 

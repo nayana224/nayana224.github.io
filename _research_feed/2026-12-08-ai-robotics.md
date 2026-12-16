@@ -12,6 +12,9 @@ summary: "IEEE Spectrum Robotics가 2026년 10월 16일 공개한 Video Friday�
 
 로봇 시뮬레이션 환경을 일일이 수작업으로 모델링하고 물리 파라미터를 맞추는 과정은 피지컬 AI 학습 파이프라인의 대표적인 병목으로 꼽힌다. 2026년 10월 16일 [IEEE Spectrum Robotics의 Video Friday](https://spectrum.ieee.org/video-friday-reconfigurable-robots)는 구글 딥마인드 로보틱스 연구진이 파운데이션 모델의 비디오 이해 능력을 활용해 실제 인간 동작 영상으로부터 직접 물리 시뮬레이션을 구성한 내부 테스트 사례를, JSK Lab 및 Pollen의 최신 로봇 시연과 함께 소개했다.
 
+
+![기사 대표 이미지](/images/research-feed/2026-12-08-ai-robotics-hero.jpg)
+
 ## 영상 이해에서 MuJoCo 물리 시뮬레이션 생성까지: 공개된 핵심 내용
 
 이번 큐레이션에서 가장 두드러진 기술 사례는 구글 딥마인드(Google DeepMind) 로보틱스 연구진이 진행한 `Gemini 4 Argon` 내부 테스트다. 연구진은 모델에 사람이 콘홀(cornhole) 게임을 하는 영상을 시청하도록 지시했으며, `Gemini 4`는 자체 비디오 이해(video understanding) 및 고급 추론(advanced reasoning) 역량을 바탕으로 `MuJoCo` 기반의 가상 시뮬레이션을 직접 구축하고 관련 물리 역학 계산을 수행한 것으로 전해졌다.

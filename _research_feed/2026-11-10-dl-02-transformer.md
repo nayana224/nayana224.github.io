@@ -32,13 +32,13 @@ summary: "문장을 앞에서부터 한 글자씩 읽던 RNN의 병목을 없애
 ![Transformer Fig 2: Scaled Dot-Product Attention과 Multi-Head Attention](/images/foundations/dl-02-transformer-fig2.png)
 
 **Figure 2**의 `Q, K, V`는 도서관 책 찾기로 비유하면 10초 만에 이해됩니다:
-- **Query ($Q$):** 내가 지금 찾고 싶은 검색어 (예: *"그것(it)이 가리키는 게 뭐지?"*)
-- **Key ($K$):** 문장 속 각 단어에 붙은 책 제목 라벨
-- **Value ($V$):** 실제 책 안에 담긴 내용 정보
-- **계산 흐름 (`MatMul → Scale → Softmax → MatMul`):** 내 검색어($Q$)와 모든 단어의 제목($K$)을 내적해 얼마나 관련 있는지 점수를 매기고($\text{softmax}(QK^T/\sqrt{d_k})$), 관련도가 높은 단어의 내용($V$)을 더 큰 비중으로 섞어 가져옵니다.
+- **Query ($$Q$$):** 내가 지금 찾고 싶은 검색어 (예: *"그것(it)이 가리키는 게 뭐지?"*)
+- **Key ($$K$$):** 문장 속 각 단어에 붙은 책 제목 라벨
+- **Value ($$V$$):** 실제 책 안에 담긴 내용 정보
+- **계산 흐름 (`MatMul → Scale → Softmax → MatMul`):** 내 검색어($$Q$$)와 모든 단어의 제목($$K$$)을 내적해 얼마나 관련 있는지 점수를 매기고($$\text{softmax}(QK^T/\sqrt{d_k})$$), 관련도가 높은 단어의 내용($$V$$)을 더 큰 비중으로 섞어 가져옵니다.
 - **Multi-Head (오른쪽):** 이런 도서관 검색을 **여러 명의 전문가(Head)가 각기 다른 관점(문법, 의미, 공간 위치)**으로 동시에 수행한 뒤 결과를 합치는 방식입니다.
 
 ## 로봇·AI 공부에서 왜 꼭 알아야 하나?
 
-- 최신 VLA(OpenVLA, $\pi_0$)와 ACT는 **카메라 이미지 토큰 + 자연어 명령 토큰 + 로봇 관절 토큰**을 모두 이 Transformer의 Self-Attention에 한꺼번에 넣고 관계를 계산합니다.
+- 최신 VLA(OpenVLA, $$\pi_0$$)와 ACT는 **카메라 이미지 토큰 + 자연어 명령 토큰 + 로봇 관절 토큰**을 모두 이 Transformer의 Self-Attention에 한꺼번에 넣고 관계를 계산합니다.
 - **원문 PDF:** [📄 Transformer 논문 PDF 바로 다운로드 (`arXiv:1706.03762`)](https://arxiv.org/pdf/1706.03762.pdf)

@@ -279,7 +279,7 @@ Anthropic은 이 차이를 **predefined code path를 따르는 workflow**와 **L
 <section class="related-notes" aria-labelledby="related-notes-title">
   <h2 id="related-notes-title">Related Notes</h2>
   <div class="related-notes-list">
-    <a class="related-note-link" href="/notes/context-context-window-agent/"><strong>Context와 Context Window는 무엇이 다른가</strong><span>Agent runtime이 state에서 context를 구성하고 갱신하는 과정을 더 자세히 보기.</span></a>
+    <a class="related-note-link" href="/blog/context-context-window-agent/"><strong>Context와 Context Window는 무엇이 다른가</strong><span>Agent runtime이 state에서 context를 구성하고 갱신하는 과정을 더 자세히 보기.</span></a>
   </div>
 </section>
 

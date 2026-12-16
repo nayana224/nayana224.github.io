@@ -39,7 +39,7 @@ summary: "2026년 11월 19일 공개된 TacInno는 시각 관측과 실행된 �
 그림의 `(b)`와 `(c)`는 TacInno가 기존 촉각 VLA(`tactile signal as an input`, `predict all future tactile change`, `weight by change size`)와 어떻게 다른지 요약합니다. 기존 방식들이 행동으로 유발된 신호에 가중치가 쏠리는 반면, TacInno는 **"촉각 입력이 순수하게 더해주는 정보"**만 노란색 삼각형 코드(`tactile innovation code`)로 분리해 학습합니다.
 
 정량 평가 결과(`(d)`, `(e)`)는 다음과 같습니다.
-- **시뮬레이션 (UniVTAC 벤치마크 6개 태스크)**: `insert hole`, `insert tube`, `put bottle`, `lift bottle`, `pull out key`, `lift can`에서 **평균 성공률 87.5%**를 기록했습니다. 가장 강력한 시촉각 베이스라인인 SimpleTouch(76.8%)보다 **+10.7%p** 높으며, FTP-1(74.2%)과 $\mathcal{N}_0$-VTLA(75.3%)를 모두 앞섰습니다. 특히 가장 점수가 낮은 태스크(lowest task) 기준 성공률도 75%로, SimpleTouch(54%) 대비 **+21%p** 향상되었습니다.
+- **시뮬레이션 (UniVTAC 벤치마크 6개 태스크)**: `insert hole`, `insert tube`, `put bottle`, `lift bottle`, `pull out key`, `lift can`에서 **평균 성공률 87.5%**를 기록했습니다. 가장 강력한 시촉각 베이스라인인 SimpleTouch(76.8%)보다 **+10.7%p** 높으며, FTP-1(74.2%)과 $$\mathcal{N}_0$$-VTLA(75.3%)를 모두 앞섰습니다. 특히 가장 점수가 낮은 태스크(lowest task) 기준 성공률도 75%로, SimpleTouch(54%) 대비 **+21%p** 향상되었습니다.
 - **실제 로봇 (Franka FR3 + 비전 기반 촉각 센서, 4개 태스크)**: **평균 성공률 70.5%**로 SimpleTouch(61.5%) 대비 **+9.0%p**, FTP-1(58.5%) 대비 +12.0%p 높은 성능을 보였습니다. 태스크별로는 `wipe board` 88%(FTP-1 88%, SimpleTouch 82%), `insert plug` 38%(FTP-1 16%, SimpleTouch 28%), `lift can` 74%(FTP-1 66%, SimpleTouch 62%), `unscrew cap` 82%(FTP-1 64%, SimpleTouch 74%)를 기록했습니다.
 - **절제 연구(Ablation)**: 시각·행동 조건부 인코딩, 다중 프레임 인코딩(`t ... t+15`), 보조 코드 예측 학습 각각이 성능 향상에 기여함이 검증되었습니다.
 

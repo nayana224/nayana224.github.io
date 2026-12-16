@@ -33,36 +33,36 @@ summary: "2026년 11월 23일에 공개된 WeaveVLA는 VLA 모델의 암묵적 3
 그림 속 세 가지 구조의 흐름(`입력 → 핵심 모듈 → 출력`)을 살펴보면 연구팀의 핵심 아이디어가 명확히 드러납니다.
 
 1. **(a) Standard VLA (표준 방식의 병목)**:
-   * **흐름**: 입력 영상(Observation)과 지시문(Instruction) $\rightarrow$ VLM $\rightarrow$ Action Head $\rightarrow$ 제어 액션
+   * **흐름**: 입력 영상(Observation)과 지시문(Instruction) $$\rightarrow$$ VLM $$\rightarrow$$ Action Head $$\rightarrow$$ 제어 액션
    * **한계**: 2D 픽셀 토큰만으로 공간의 깊이와 상대적 기하 관계를 암묵적으로 추정해야 하므로, 물체를 정밀하게 정렬하거나 집어 올릴 때 공간적 오차가 발생하기 쉽습니다.
 
 2. **(b) Traditional Graph VLA (전통적 3D 그래프 방식의 병목)**:
-   * **흐름**: 입력 영상 속 객체들을 완전 연결(Fully connected)한 3D 그래프 $\rightarrow$ VLM $\rightarrow$ Action Head
+   * **흐름**: 입력 영상 속 객체들을 완전 연결(Fully connected)한 3D 그래프 $$\rightarrow$$ VLM $$\rightarrow$$ Action Head
    * **한계**: 작업과 전혀 상관없는 물체들 사이의 선(Edge)까지 무차별적으로 계산하여 모델에 심각한 노이즈를 줍니다. 또한 프레임 단위로만 그래프를 만들어, 로봇 손에 물체가 가려지거나 시점이 조금만 흔들려도 이전의 공간 문맥이 단절됩니다.
 
 3. **(c) WeaveVLA (제안 방법의 핵심 메커니즘)**:
    * **선별적 엣지(Selective Edges)**: 지시문과 연관된 그리퍼, 작업 대상 물체, 목표 지점 등 필수 노드만 연결하는 작업 조건부 희소 그래프(Sparse GNN)를 구성합니다.
-   * **순환 관계 업데이트(Recurrent Relational Update)**: 시간에 따라 기하 정보가 변하는 과정을 순환 상태($h_{t-2} \rightarrow h_{t-1} \xrightarrow{e_t} h_t$)로 엮어냅니다. 이전 시점의 공간 기억($h_{t-1}$)에 현재 관측된 엣지 정보($e_t$)를 누적 업데이트하므로, 일시적인 가림(Occlusion)이나 센서 오차가 발생해도 흔들리지 않고 3D 맥락을 유지합니다.
+   * **순환 관계 업데이트(Recurrent Relational Update)**: 시간에 따라 기하 정보가 변하는 과정을 순환 상태($$h_{t-2} \rightarrow h_{t-1} \xrightarrow{e_t} h_t$$)로 엮어냅니다. 이전 시점의 공간 기억($$h_{t-1}$$)에 현재 관측된 엣지 정보($$e_t$$)를 누적 업데이트하므로, 일시적인 가림(Occlusion)이나 센서 오차가 발생해도 흔들리지 않고 3D 맥락을 유지합니다.
    * **교차 주의집중(Cross-attn) 결합**: 업데이트된 그래프 정보를 학습된 쿼리(Learned-query)로 압축해 컴팩트한 '관계 토큰(Relational Tokens)'으로 요약한 뒤, VLM의 시각-언어 문맥과 결합하여 Action Head에 공급합니다. 여기에 보조 기하 재구성 손실(Auxiliary geometry reconstruction)을 더해 모델이 공간 구조를 온전히 보존하도록 유도합니다.
 
 ---
 
 ## 블록 ② 세부 구조 및 실험 결과
 
-연구진은 WeaveVLA를 대표적인 오픈소스 정책 백본인 **StarVLA-GR00T**와 최신 Flow 기반 정책인 **$\pi_{0.5}$** 두 가지에 결합하여 성능을 검증했습니다.
+연구진은 WeaveVLA를 대표적인 오픈소스 정책 백본인 **StarVLA-GR00T**와 최신 Flow 기반 정책인 **$$\pi_{0.5}$$** 두 가지에 결합하여 성능을 검증했습니다.
 
 ![시뮬레이션 벤치마크 및 3가지 실물 로봇 조작 과제 성능 비교](/images/research-feed/2026-11-25-2611_31126-fig1-block2.png)
 
 ### 확인된 정량 수치 및 결과
 
 1. **시뮬레이션 벤치마크 (Simulation benchmarks)**:
-   * **LIBERO**: StarVLA(96.5% $\rightarrow$ 98.3%, **+1.8%p**), $\pi_{0.5}$(96.9% $\rightarrow$ 98.2%, **+1.3%p**)로 두 백본 모두 평균 98% 이상의 성공률을 기록했습니다.
-   * **LIBERO-Plus (공간 변화 및 교란이 추가된 환경)**: StarVLA에서 74.9%에서 82.0%로 **+7.1%p** 대폭 상승했으며, $\pi_{0.5}$에서도 85.7%에서 87.8%로 **+2.1%p** 향상되었습니다.
-   * **CALVIN D$\rightarrow$D**: 장기 조작 환경에서도 StarVLA 58.1% $\rightarrow$ 64.7%(**+6.6%p**), $\pi_{0.5}$ 64.4% $\rightarrow$ 69.2%(**+4.8%p**)로 일관된 성능 개선을 보였습니다.
+   * **LIBERO**: StarVLA(96.5% $$\rightarrow$$ 98.3%, **+1.8%p**), $$\pi_{0.5}$$(96.9% $$\rightarrow$$ 98.2%, **+1.3%p**)로 두 백본 모두 평균 98% 이상의 성공률을 기록했습니다.
+   * **LIBERO-Plus (공간 변화 및 교란이 추가된 환경)**: StarVLA에서 74.9%에서 82.0%로 **+7.1%p** 대폭 상승했으며, $$\pi_{0.5}$$에서도 85.7%에서 87.8%로 **+2.1%p** 향상되었습니다.
+   * **CALVIN D$$\rightarrow$$D**: 장기 조작 환경에서도 StarVLA 58.1% $$\rightarrow$$ 64.7%(**+6.6%p**), $$\pi_{0.5}$$ 64.4% $$\rightarrow$$ 69.2%(**+4.8%p**)로 일관된 성능 개선을 보였습니다.
 
 2. **실물 로봇 조작 과제 (Real-world tasks)**:
    * **과제 구성**: '그릇 쌓기(Stack bowls)', '펜을 컵에 꽂기(Pens in cups)', '테이블 정리(Clean table)' 3종 평가.
-   * **정량 성과**: StarVLA 백본 기반 WeaveVLA는 표준 조건(Standard)에서 평균 성공률 **70.0%**(기존 55.6% 대비 상승), 분포 외 섭동(OOD Perturbation) 조건에서 **53.3%**(기존 33.3% 대비 상승)를 기록하여 두 환경 모두에서 기본 $\pi_{0.5}$ 베이스라인의 실물 성공률을 뛰어넘었습니다.
+   * **정량 성과**: StarVLA 백본 기반 WeaveVLA는 표준 조건(Standard)에서 평균 성공률 **70.0%**(기존 55.6% 대비 상승), 분포 외 섭동(OOD Perturbation) 조건에서 **53.3%**(기존 33.3% 대비 상승)를 기록하여 두 환경 모두에서 기본 $$\pi_{0.5}$$ 베이스라인의 실물 성공률을 뛰어넘었습니다.
    * **세부 태스크별 성공률**:
      * Stack bowls: 표준 90.0% / OOD 76.7%
      * Pens in cups: 표준 73.3% / OOD 46.7%
@@ -78,7 +78,7 @@ summary: "2026년 11월 23일에 공개된 WeaveVLA는 VLA 모델의 암묵적 3
 ## 내 로봇 시스템에 적용할 포인트
 
 * **시계열 순환 엣지(Recurrent Edge) 메모리 도입**:
-  로봇 매니퓰레이션 중 엔드이펙터에 의해 타깃 물체가 시야에서 가려지는 오클루전은 흔한 실패 원인입니다. 프레임마다 3D 포즈를 새로 추정하기보다, 직전 시점의 상대적 기하 관계 벡터를 Recurrent 상태($h_t$)로 누적 전달하는 구조를 적용해 정책의 안정성을 즉각 확보할 수 있습니다.
+  로봇 매니퓰레이션 중 엔드이펙터에 의해 타깃 물체가 시야에서 가려지는 오클루전은 흔한 실패 원인입니다. 프레임마다 3D 포즈를 새로 추정하기보다, 직전 시점의 상대적 기하 관계 벡터를 Recurrent 상태($$h_t$$)로 누적 전달하는 구조를 적용해 정책의 안정성을 즉각 확보할 수 있습니다.
 * **Fully-Connected 대신 Task-Conditioned Sparse Graph 설계**:
   장면 내 모든 객체를 연결하면 토큰 수와 연산량이 폭증하고 불필요한 시각적 노이즈가 주입됩니다. 지시문 텍스트에서 추출한 '그리퍼-조작 대상-배치 목표' 관계만 선별 엣지(Selective Edges)로 한정하여 온디바이스 제어 주기를 방해하지 않는 경량 그래프를 구축하세요.
 * **Learned Query 기반 Cross-Attention 플러그인 아키텍처**:

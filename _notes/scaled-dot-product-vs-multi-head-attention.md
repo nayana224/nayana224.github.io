@@ -457,7 +457,7 @@ Multi-Head Attention은 여러 representation subspace에서 동시에 관계를
 <section class="related-notes" aria-labelledby="related-notes-title">
   <h2 id="related-notes-title">Related Notes</h2>
   <div class="related-notes-list">
-    <a class="related-note-link" href="/notes/attention-is-all-you-need-2017/"><strong>Attention Is All You Need (2017)</strong><span>Transformer 전체 encoder-decoder 구조와 attention 적용 위치를 함께 보기.</span></a>
+    <a class="related-note-link" href="/blog/attention-is-all-you-need-2017/"><strong>Attention Is All You Need (2017)</strong><span>Transformer 전체 encoder-decoder 구조와 attention 적용 위치를 함께 보기.</span></a>
   </div>
 </section>
 
