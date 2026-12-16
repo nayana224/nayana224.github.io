@@ -12,7 +12,6 @@ summary: "MIT News가 2026년 10월 7일 공개한 소식에 따르면, 연구�
 
 재난 현장처럼 사전 지도가 없고 장애물이 예측 불가능하게 배치된 미지의 환경에서는 비행 로봇이 경로를 실시간으로 생성하는 동시에 충돌 안전성까지 확보하는 일이 핵심 난제로 꼽힙니다. 이러한 문제의식 속에서 MIT News Robotics는 2026년 10월 7일 로봇의 비행 경로가 충돌 없이 유지되도록 설계된 새로운 계획 시스템 'SANDO'를 소개했습니다([MIT News 원문](https://news.mit.edu/2026/planning-system-ensures-robots-flight-path-will-remain-collision-free-1007)).
 
-
 ![기사 대표 이미지](/images/research-feed/2026-12-15-ai-robotics-hero.jpg)
 
 ## 재난 대응 비행을 겨냥한 충돌 회피 계획 시스템 SANDO

@@ -12,7 +12,6 @@ summary: "MIT News는 2026년 11월 9일 로봇이 문자 그대로의 명령을
 
 가정이나 일상 환경에서 활동하는 로봇은 사용자의 모호하거나 불완전한 지시를 이해하고 상황에 맞게 행동으로 옮겨야 하는 과제를 안고 있다. 이와 관련해 MIT News Robotics는 2026년 11월 9일, 로봇이 단순한 문자적 명령을 넘어 추론할 수 있도록 설계된 새로운 AI 지원 학습 플랫폼 ‘FLEX’를 소개했다([MIT News 원문](https://news.mit.edu/2026/ai-assisted-learning-platform-helps-robots-reason-beyond-literal-commands-1109)).
 
-
 ![기사 대표 이미지](/images/research-feed/2026-11-27-ai-robotics-hero.jpg)
 
 ## 문자적 명령 수행을 넘어선 AI 지원 학습 플랫폼

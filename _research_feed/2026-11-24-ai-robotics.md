@@ -12,7 +12,6 @@ summary: "IEEE Spectrum Robotics가 2026년 11월 20일 소개한 Video Friday�
 
 비정형·협소 공간에서 로봇을 운용할 때, 정교한 경로 계획이나 인식 알고리즘만으로는 기체 크기보다 좁은 통로나 예측 불가능한 지형의 물리적 제약을 넘기 어렵다. 최근 [IEEE Spectrum Robotics(2026년 11월 20일)](https://spectrum.ieee.org/video-friday-morphing-robots-quadrotor)의 Video Friday에서는 기체 형상과 접촉 역학을 설계 단계에서 함께 최적화해 협소 공간을 통과하는 Autonomous Robots Lab의 변형 쿼드로터와, 단일 그리퍼만으로 서로 결합해 새로운 형태를 구성하는 소프트 로봇 TeCoBots가 소개되었다.
 
-
 ![기사 대표 이미지](/images/research-feed/2026-11-24-ai-robotics-hero.jpg)
 
 ## 기체 형상과 접촉 변형의 공동 최적화 및 다목적 그리퍼 기반 자가 조립

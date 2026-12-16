@@ -12,7 +12,6 @@ summary: "2026년 10월 2일 IEEE Spectrum Robotics에 소개된 싱가포르 �
 
 공중에서 신속하게 전개한 뒤 해상에서 장기간 머물며 임무를 수행하는 다중 매질(multi-domain) 로봇은 하강, 착수, 해상 추진 장치를 각각 탑재해야 해 기체 무게와 시스템 복잡도가 커지는 구조적 과제를 안고 있습니다. 싱가포르 기술디자인대학(SUTD) 연구진은 물리적 구조 자체가 최대한 많은 역할을 수행하도록 설계해 공중 하강과 해양 항해를 단일 날개 구조로 통합한 공중-해양 하이브리드 로봇 ‘ALBATROSS(Airborne Lander with Buoyant AuToROtating Sailing Sensor)’를 *Science Robotics* 논문으로 발표했습니다. 해당 연구의 핵심 시연과 설계 개념은 2026년 10월 2일 [IEEE Spectrum Robotics](https://spectrum.ieee.org/video-friday-bioinspired-robotics)의 Video Friday 기사를 통해 공개되었습니다.
 
-
 ![기사 대표 이미지](/images/research-feed/2026-12-10-ai-robotics-hero.png)
 
 ## 단일 강체 날개로 하강과 항해를 통합한 ALBATROSS 구조

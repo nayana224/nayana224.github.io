@@ -12,7 +12,6 @@ summary: "도쿄대학교 JSK 연구실이 3D 해부학 데이터를 기반으�
 
 휴머노이드가 인간과 자연스럽게 상호작용하기 위해서는 단순한 기구적 움직임을 넘어 얼굴 표정의 유기적인 변화와 미세 주름까지 모사할 수 있는 생체모사형 하드웨어 설계가 필수적입니다. 도쿄대학교 JSK 연구실(JSK Lab)의 카와하라즈카 켄토(Kento Kawaharazuka) 연구팀은 3D 해부학 데이터를 바탕으로 실제 인간의 안면 구조를 정밀하게 재현한 새로운 페이스 로봇을 개발하고, 해당 성과가 국제 학술대회 Humanoids 2026에 채택되었다고 밝혔습니다([IEEE Spectrum 보도](https://spectrum.ieee.org/video-friday-general-purpose-robot)).
 
-
 ![기사 대표 이미지](/images/research-feed/2026-12-05-ai-robotics-hero.jpg)
 
 ## 3D 해부학 데이터 기반 골격과 65개 인공근육·실리콘 피부 구조

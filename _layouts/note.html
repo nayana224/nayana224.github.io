@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width">
   <title>{{ page.title }} | Inpyo Lee</title>
-  <link rel="stylesheet" href="{{ '/stylesheets/notes.css?v=20261216-1' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/stylesheets/notes.css?v=20261216-2' | relative_url }}">
   <script>
     window.MathJax = {
       tex: {
@@ -106,15 +106,19 @@
       var content = document.querySelector('.note-content');
       var toc = document.getElementById('note-toc');
       if (content && toc) {
-        var headings = Array.prototype.slice.call(content.querySelectorAll('h2, h3'));
+        var headings = Array.prototype.slice.call(content.querySelectorAll('h2, h3')).filter(function (h) {
+          return !h.closest('.concept-card, .compare-card, .related-notes');
+        });
         var h2Count = headings.filter(function (h) { return h.tagName === 'H2'; }).length;
         if (h2Count >= 3) {
           var usedIds = {};
           var details = document.createElement('details');
-          details.open = true;
+          details.open = headings.length <= 8;
           var summary = document.createElement('summary');
-          summary.innerHTML = '<span class="ui-ko">목차</span><span class="ui-en">Contents</span>';
-          var ol = document.createElement('ol');
+          summary.innerHTML =
+            '<span class="ui-ko">목차 (' + headings.length + ')</span>' +
+            '<span class="ui-en">Contents (' + headings.length + ')</span>';
+          var ul = document.createElement('ul');
           headings.forEach(function (h, idx) {
             if (!h.id) {
               var slug = h.textContent.trim().toLowerCase()
@@ -134,10 +138,10 @@
             a.href = '#' + h.id;
             a.textContent = h.textContent.trim();
             li.appendChild(a);
-            ol.appendChild(li);
+            ul.appendChild(li);
           });
           details.appendChild(summary);
-          details.appendChild(ol);
+          details.appendChild(ul);
           toc.appendChild(details);
           toc.hidden = false;
         }

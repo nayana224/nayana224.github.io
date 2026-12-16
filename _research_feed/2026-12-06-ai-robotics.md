@@ -12,7 +12,6 @@ summary: "IEEE Spectrum Robotics가 2026년 11월 15일 보도한 스카이디�
 
 자율 비행 멀티로터 드론의 대표 주자로 꼽히던 스카이디오(Skydio)가 항공기 설계의 일반적 통념인 좌우 대칭 구조를 벗어난 고정익 플랫폼을 선보였습니다. 자율 배치와 고속 비행이라는 운용 목적에 맞춰 기체 형상 자체를 비대칭으로 설계했다는 점에서, 항공 로보틱스의 하드웨어-자율성 결합 흐름을 살필 수 있는 사례입니다. 이번 소식은 [IEEE Spectrum Robotics](https://spectrum.ieee.org/skydio-f10-lightrunner-asymmetrical-drone)를 통해 2026년 11월 15일(현지 시각) 전해졌습니다.
 
-
 ![기사 대표 이미지](/images/research-feed/2026-12-06-ai-robotics-hero.jpg)
 
 ## 고정익·비대칭 구조로 전환한 ‘F10 Lightrunner’의 설계 특징

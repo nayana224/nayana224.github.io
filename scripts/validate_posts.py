@@ -7,16 +7,16 @@ import subprocess
 import sys
 from pathlib import Path
 
-CURRENCY_RE = re.compile(r"^\d[\d,.\s/–\-~kKmMbBtT%]*$")
+CURRENCY_RE = re.compile(r"^\d[\d,.]*(?:\s*[/–\-~]\s*|\s*[kKmMbBtT%]+|\s+(?:million|billion|thousand|달러|원|만|억|USD|KRW))$", re.I)
 MATH_TOKEN_RE = re.compile(r"[\\_^=<>+×→|{}()]")
-SIMPLE_VAR_RE = re.compile(r"^[a-zA-Z](?:['*]|(?:\s*,\s*[a-zA-Z])+)?$")
+SIMPLE_VAR_RE = re.compile(r"^(?:-?\d+(?:\.\d+)?|[a-zA-Z]{1,3}(?:['*]|(?:\s*,\s*[a-zA-Z]{1,3})+)?)$")
 
 
 def is_single_dollar_math(inner: str) -> bool:
     stripped = inner.strip()
-    if not stripped or CURRENCY_RE.match(stripped):
+    if not stripped or CURRENCY_RE.match(stripped) or stripped.endswith(("/", "–", "-", "~")):
         return False
-    if re.match(r"^\d[\d,.]*\s*(?:million|billion|thousand|달러|원|만|억|USD|KRW|/[a-zA-Z]+)?$", stripped, re.I):
+    if re.match(r"^\d[\d,.]*\s*/[a-zA-Z]+$", stripped):
         return False
     return bool(MATH_TOKEN_RE.search(stripped) or SIMPLE_VAR_RE.match(stripped))
 

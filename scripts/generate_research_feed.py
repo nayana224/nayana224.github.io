@@ -681,9 +681,9 @@ summary: "2~3문장 핵심 요약 (발표 주체·시점, 핵심 내용, 해석 
     return text + "\n", used_url
 
 
-_CURRENCY_RE = re.compile(r"^\d[\d,.\s/–\-~kKmMbBtT%]*$")
+_CURRENCY_RE = re.compile(r"^\d[\d,.]*(?:\s*[/–\-~]\s*|\s*[kKmMbBtT%]+|\s+(?:million|billion|thousand|달러|원|만|억|USD|KRW))$", re.I)
 _MATH_TOKEN_RE = re.compile(r"[\\_^=<>+×→|{}()]")
-_SIMPLE_VAR_RE = re.compile(r"^[a-zA-Z](?:['*]|(?:\s*,\s*[a-zA-Z])+)?$")
+_SIMPLE_VAR_RE = re.compile(r"^(?:-?\d+(?:\.\d+)?|[a-zA-Z]{1,3}(?:['*]|(?:\s*,\s*[a-zA-Z]{1,3})+)?)$")
 
 
 def _convert_inline_math_in_segment(seg: str) -> str:
@@ -693,10 +693,10 @@ def _convert_inline_math_in_segment(seg: str) -> str:
         stripped = inner.strip()
         if not stripped:
             return match.group(0)
-        # Keep currency ranges/amounts like $4/$20, $5–$10, $100 untouched
-        if _CURRENCY_RE.match(stripped):
+        # Keep currency ranges/amounts like $4/$20, $5–$10, $100K untouched
+        if _CURRENCY_RE.match(stripped) or stripped.endswith(("/", "–", "-", "~")):
             return match.group(0)
-        if re.match(r"^\d[\d,.]*\s*(?:million|billion|thousand|달러|원|만|억|USD|KRW|/[a-zA-Z]+)?$", stripped, re.I):
+        if re.match(r"^\d[\d,.]*\s*/[a-zA-Z]+$", stripped):
             return match.group(0)
         if _MATH_TOKEN_RE.search(stripped) or _SIMPLE_VAR_RE.match(stripped):
             return f"$${inner}$$"

@@ -12,7 +12,6 @@ summary: "미 국방고등연구계획국(DARPA)이 2026년 11월 텍사스에�
 
 대규모 사상자가 발생하는 재난 현장에서는 제한된 의료 자원과 시간 속에서 부상자의 위중도를 신속히 판별하는 응급 분류(triage)가 생사를 가릅니다. 미 국방고등연구계획국(DARPA)은 이러한 현장에 로봇과 드론을 투입해 초동 대응 인력을 지원하는 가능성을 검증하고자 3년간 'DARPA 트리아지 챌린지(DARPA Triage Challenge)'를 운영해 왔으며, [IEEE Spectrum Robotics의 11월 25일 보도](https://spectrum.ieee.org/darpa-triage-challenge-final-robots)를 통해 그 결선 소식이 전해졌습니다.
 
-
 ![기사 대표 이미지](/images/research-feed/2026-11-26-ai-robotics-hero.jpg)
 
 ## 모의 재난 도시에서 검증된 이기종 로봇·인간 협업 구조

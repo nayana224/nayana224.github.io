@@ -12,7 +12,6 @@ summary: "IEEE Spectrum Robotics를 통해 2026년 10월 27일 공개된 VicOne 
 
 로봇의 안전 기능이 물리적·소프트웨어적 결함 없이 설계된 규칙대로 정확히 작동하는데도 사람에게 위협이 될 수 있다는 지적이 제기됐다. 보안 연구 조직 VicOne LAB R7은 [IEEE Spectrum Robotics](https://spectrum.ieee.org/ai-robot-safety-cybersecurity-vicone)에 게재한 기고문을 통해, 거리 측정치나 위치 추정치, 정지 신호 같은 입력 자체가 잘못되었을 때 로봇 안전 시스템이 겪는 구조적 취약점을 분석했다.
 
-
 ![기사 대표 이미지](/images/research-feed/2026-12-09-ai-robotics-hero.jpg)
 
 ## 계측 오류를 넘어 '환경 해석'까지 겨냥하는 입력 조작

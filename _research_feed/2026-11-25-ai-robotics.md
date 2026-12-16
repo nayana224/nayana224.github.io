@@ -12,7 +12,6 @@ summary: "MIT News는 2026년 11월 18일 외부 모션 캡처 시스템에 의�
 
 초소형 비행 로봇(마이크로로봇)은 좁은 공간 진입과 저비용 운용이라는 강점에도 불구하고, 페이로드 제약으로 인해 그동안 외부 모션 캡처(motion-capture) 카메라와 오프보드 연산에 의존해 온 경우가 많았다. 이러한 제약이 풀려야만 실험실 밖 실제 환경에서의 자율 임무 수행이 가능해진다. 이와 관련해 [MIT News Robotics](https://news.mit.edu/2026/featherweight-flying-robot-carries-its-own-sensors-and-computers-1118)는 2026년 11월 18일(현지시간) 외부 모션 캡처 시스템 없이 자체 센서와 컴퓨터를 싣고 비행하는 초경량(featherweight) 마이크로로봇 소식을 전했다.
 
-
 ![기사 대표 이미지](/images/research-feed/2026-11-25-ai-robotics-hero.jpg)
 
 ## 외부 모션 캡처에서 온보드 자율 시스템으로의 전환

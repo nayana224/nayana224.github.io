@@ -12,7 +12,6 @@ summary: "IEEE Spectrum Robotics가 2026년 11월 16일 보도한 내용에 따�
 
 급성 허혈성 뇌졸중은 혈류 차단이 지속되는 매 분마다 수많은 뇌세포가 손상되는 응급 질환이지만, 전문 시술이 가능한 병원과의 거리 때문에 적시 치료가 어려운 경우가 많습니다. [IEEE Spectrum Robotics(2026년 11월 16일 보도)](https://spectrum.ieee.org/telesurgery-stroke)는 이러한 원격 응급 수술 수요를 겨냥해 개발 중인 수술 로봇 'Remedy N1'의 시연 사례와 설계 방향을 전했습니다.
 
-
 ![기사 대표 이미지](/images/research-feed/2026-11-29-ai-robotics-hero.jpg)
 
 ## 실시간 X-선 피드백과 게임 컨트롤러 기반 카테터 조향 구조

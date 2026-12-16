@@ -12,7 +12,6 @@ summary: "MIT News Robotics가 2026년 11월 5일 공개한 소식에 따르면,
 
 로봇이 실제 환경에서 연속적인 작업을 수행할 때, 과거 관측을 바탕으로 메모리에 저장해 둔 객체 정보가 부정확하면 후속 판단과 물리적 상호작용 전반에 오류가 누적될 수 있다. 2026년 11월 5일 [MIT News Robotics](https://news.mit.edu/2026/clearing-up-robot-fuzzy-memory-1105)는 로봇 메모리에 저장된 신뢰도 낮은 객체 서술을 찾아내 수정함으로써 환경과의 상호작용 성능을 개선하는 새로운 연구 시스템을 공개했다(원문 제목: "Clearing up a robot’s fuzzy memory").
 
-
 ![기사 대표 이미지](/images/research-feed/2026-12-13-ai-robotics-hero.jpg)
 
 ## 메모리 오류를 방치하지 않는 '식별 및 교정' 중심 접근

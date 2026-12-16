@@ -12,7 +12,6 @@ summary: "Boston Dynamics가 2026년 10월 1일 Atlas 휴머노이드 로봇을 
 
 휴머노이드 로봇 경쟁이 연구실 데모를 넘어 실제 산업 현장 배치와 대량 생산 단계로 이동하면서, 인간형 다지(multi-finger) 손의 정교함과 현장 내구성 사이의 균형이 핵심 설계 과제로 떠오르고 있다. Boston Dynamics가 기존 연구용 하드웨어의 한계를 인정하고 양산 가능성을 최우선으로 둔 Atlas 신형 로봇 손을 공개한 것은 이러한 산업적 전환을 보여주는 사례다([IEEE Spectrum Robotics](https://spectrum.ieee.org/robust-robot-hand)).
 
-
 ![기사 대표 이미지](/images/research-feed/2026-12-07-ai-robotics-hero.jpg)
 
 ## 연구용 ‘초인적’ 하드웨어에서 양산형 실용 설계로의 전환

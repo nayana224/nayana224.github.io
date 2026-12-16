@@ -12,7 +12,6 @@ summary: "NASA 제트추진연구소(JPL)의 화성 로버 퍼서비어런스가
 
 원격 제어에 수십 분의 통신 지연이 불가피한 화성 환경에서는 로버의 온보드 자율주행 성능이 탐사 반경과 과학 임무 효율을 직접 결정합니다. 이와 관련해 IEEE Spectrum Robotics는 NASA 제트추진연구소(JPL)의 퍼서비어런스(Perseverance) 로버가 기존 오퍼튜니티(Opportunity) 로버의 화성 누적 주행거리 기록을 경신했다는 소식과 자율주행 소프트웨어 총괄의 인터뷰를 공개했습니다([원문 기사](https://spectrum.ieee.org/mars-rover-distance-record)).
 
-
 ![기사 대표 이미지](/images/research-feed/2026-12-12-ai-robotics-hero.jpg)
 
 ## 오퍼튜니티의 15년 기록을 5년 만에 넘어선 자율주행 소프트웨어

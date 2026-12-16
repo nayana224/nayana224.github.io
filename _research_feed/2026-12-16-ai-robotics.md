@@ -12,7 +12,6 @@ summary: "2026년 12월 11일 IEEE Spectrum Robotics는 PAL Robotics가 이족 �
 
 이족 보행 로보틱스 연구에서는 실험실의 평탄한 매트 위를 걷는 시연을 넘어, 예측하기 어려운 비정형 야외 지형에서의 안정적 거동과 외부 연구자의 재현 가능성이 핵심 과제로 꼽힌다. 2026년 12월 11일 [IEEE Spectrum Robotics의 Video Friday](https://spectrum.ieee.org/video-friday-pal-robotics-kangaroo)는 PAL Robotics가 이족 보행 플랫폼 Kangaroo의 야외 실증과 오픈소스 `pal_mjlab` 파이프라인을 공개하고, Serve Robotics가 보행자 공간용 파운데이션 모델을 소개한 소식을 전했다.
 
-
 ![기사 대표 이미지](/images/research-feed/2026-12-16-ai-robotics-hero.png)
 
 ## 실험실 밖 비정형 지형 주행과 오픈소스 `pal_mjlab` 연계

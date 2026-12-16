@@ -12,7 +12,6 @@ summary: "IEEE Spectrum Robotics가 2026년 10월 23일 Video Friday를 통해 E
 
 기존 로봇 제어 연구가 정적인 환경에서의 경로 계획이나 전용 팔(manipulator)을 활용한 파지에 집중해 왔다면, 최근 피지컬 AI 분야에서는 이동과 조작의 경계를 허물고 움직이는 객체에 즉각 반응하는 전신 제어(whole-body control) 역량이 핵심 과제로 떠오르고 있다. 이와 관련해 IEEE Spectrum Robotics는 2026년 10월 23일 게재된 [Video Friday: Quadruped Robot Solves Giant Rubik’s Cube by Itself](https://spectrum.ieee.org/video-friday-rubiks-cube-robot)를 통해 사족보행 로봇의 자율 조작 시연과 휴머노이드의 시각 기반 반응형 전신 제어 프레임워크를 조명했다.
 
-
 ![기사 대표 이미지](/images/research-feed/2026-12-01-ai-robotics-hero.png)
 
 ## 보행과 조작의 결합, 그리고 객체 동역학 기반 전신 제어

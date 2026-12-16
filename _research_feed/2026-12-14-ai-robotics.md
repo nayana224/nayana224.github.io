@@ -12,7 +12,6 @@ summary: "IEEE Spectrum Robotics가 2026년 10월 9일 공개한 Video Friday �
 
 휴머노이드 로봇이 1인칭 시점의 시각 정보와 자체 관절·힘 감각만으로 환경과 접촉하며 상자를 옮기는 전신 매니퓰레이션(whole-body manipulation)은 여전히 로봇 학습 분야의 핵심 난제다. 특히 실제 로봇 원격조작(teleoperation)으로 대규모 학습 데이터를 모으는 방식은 하드웨어 비용과 운용 부담이 크다는 점에서 대안이 요구되어 왔다. [IEEE Spectrum Robotics](https://spectrum.ieee.org/video-friday-reachy-mini-raps)는 주간 로보틱스 영상 큐레이션('Video Friday')을 통해 이러한 난제를 겨냥한 **Workhorse**의 실제 휴머노이드 구동 시연과 함께 차세대 액추에이터 등 주요 로보틱스 소식을 전했다.
 
-
 ![기사 대표 이미지](/images/research-feed/2026-12-14-ai-robotics-hero.jpg)
 
 ## 인간 시연 기반 전신 매니퓰레이션과 차세대 구동기 동향

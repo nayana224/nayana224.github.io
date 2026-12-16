@@ -30,7 +30,7 @@ Université Paris-Saclay, CentraleSupélec 연구진이 2026년 12월 14일 공�
 
 1. **입력 및 1회성 측정 — 그림 (a) Locate and measure (System 2)**:
    - 에피소드 시작(step 0) 시점에 명령어(`"put the bowl on the plate"`)와 카메라 영상·깊이(Depth) 정보가 입력됩니다.
-   - System 2는 시연 당시의 기준 앵커 위치($$c_0^g$$, $$c_0^{to}$$) 대비 현재 집을 물체 $$g$$와 놓을 목표 $to$가 얼마나 이동했는지 오프셋($$\hat{\Delta} = \text{position} - \text{anchor}$$)을 계산합니다.
+   - System 2는 시연 당시의 기준 앵커 위치($$c_0^g$$, $$c_0^{to}$$) 대비 현재 집을 물체 $$g$$와 놓을 목표 $$to$$가 얼마나 이동했는지 오프셋($$\hat{\Delta} = \text{position} - \text{anchor}$$)을 계산합니다.
    - 이후 에피소드당 딱 한 번, 픽셀 정보 없이 몇 개의 숫자로만 구성된 메시지 $$\mathbf{m} = (g, to, \hat{\Delta}_g, \hat{\Delta}_{to})$$를 System 1에 보냅니다.
 2. **핵심 모듈 — 그림 (b) Re-anchor every step (System 1)**:
    - 실제 장면(`real scene`)의 로봇 끝단 위치 $$r_t$$와 카메라 영상 $$I_t$$에서 현재 활성 오프셋 $$\Delta$$만큼을 빼줍니다($$-\Delta$$).
@@ -48,7 +48,7 @@ Université Paris-Saclay, CentraleSupélec 연구진이 2026년 12월 14일 공�
 - **진행도($$s$$) 기반 선형 보간**:
   - 그림 속 파란색 점선(`demonstrated, seen by \pi`)은 VLA가 머릿속에서 실행한다고 믿는 훈련 궤적($$c_0^g \to c_0^{to}$$)이며, 진한 녹색 실선(`executed`)은 로봇이 실제 공간에서 그리는 궤적입니다.
   - 아래 그래프를 보면, 로봇이 물체에 접근하는(`approach`) 구간에서는 활성 오프셋을 $$\Delta_g$$로 고정해 정확한 파지를 보장합니다.
-  - 안정적인 파지(`stable grasp`)가 이루어진 뒤 목표 지점(`at the target`)으로 이동하는 동안에는 실제 엔드이펙터 위치로부터 닫힌 형태 역산(closed-form inverse)으로 계산한 수송 진행도 $$s \in [0, 1]$$에 따라 활성 오프셋을 $$\Delta(s) = (1 - s)\Delta_g + s\Delta_{to}$$로 부드럽게 전환합니다. 덕분에 VLA는 전체 태스크 내내 폐루프(Closed-loop) 제어권을 잃지 않고 동작하며, 오프셋이 $0$일 때는 원래 정책과 완전히 동일한 항등 변환(Identity)으로 동작합니다.
+  - 안정적인 파지(`stable grasp`)가 이루어진 뒤 목표 지점(`at the target`)으로 이동하는 동안에는 실제 엔드이펙터 위치로부터 닫힌 형태 역산(closed-form inverse)으로 계산한 수송 진행도 $$s \in [0, 1]$$에 따라 활성 오프셋을 $$\Delta(s) = (1 - s)\Delta_g + s\Delta_{to}$$로 부드럽게 전환합니다. 덕분에 VLA는 전체 태스크 내내 폐루프(Closed-loop) 제어권을 잃지 않고 동작하며, 오프셋이 $$0$$일 때는 원래 정책과 완전히 동일한 항등 변환(Identity)으로 동작합니다.
 
 논문에서 확인된 주요 정량 결과는 다음과 같습니다.
 - **LIBERO-PRO 순수 위치 이동 (7~28 cm)**: 고정 카메라 1대에서 정답 마스크(true masks)와 오프셋으로 일관된 시점을 합성했을 때, 상태 기반(state-reading) $$\pi_{0.5}$$의 성공 장면 수가 750개 중 **335개에서 713개(95%)**로 상승했습니다. LLM 없이 실제 배포 가능한 인지(deployable perception) 모듈을 붙였을 때도 **706개**를 성공했습니다.

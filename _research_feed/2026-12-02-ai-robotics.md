@@ -12,7 +12,6 @@ summary: "MIT News는 2026년 12월 1일, 대형 비전-언어 모델(VLM)을 �
 
 로봇이 복잡하고 긴 호흡의 작업을 수행하려면 당장 눈앞의 프레임뿐 아니라 주변 환경의 핵심 맥락을 유지하는 기억 능력이 필수적이지만, 거대 비전-언어 모델(VLM)을 온보드에서 매 스텝 직접 구동하기에는 연산 부담이 크다. 이러한 간극을 줄이기 위해 대형 VLM의 환경 이해·기억 역량을 소형 모델로 이전하는 새로운 접근이 [MIT News Robotics(원문)](https://news.mit.edu/2026/new-form-memory-helps-robots-learn-complex-skills-1201)를 통해 2026년 12월 1일(현지 시각) 공개됐다.
 
-
 ![기사 대표 이미지](/images/research-feed/2026-12-02-ai-robotics-hero.jpg)
 
 ## 대형 VLM의 선별적 기억을 소형 모델로 전이하는 구조

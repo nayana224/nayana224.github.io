@@ -12,7 +12,6 @@ summary: "MIT News Robotics가 2026년 12월 10일 공개한 내비게이션 시
 
 야외 및 비정형 환경에서 운용되는 자율 이동 로봇은 위성 항법(GPS) 신호가 끊기거나 교란될 경우 전역 위치 추정(global localization)에 큰 제약을 겪습니다. MIT News Robotics는 2026년 12월 10일, 지상에서 관측한 시각 정보와 항공 이미지를 대조해 GPS 없이도 로봇의 위치를 파악하는 새로운 내비게이션 시스템 ‘Meridian’을 소개했습니다([MIT News Robotics](https://news.mit.edu/2026/no-gps-no-problem-1210)).
 
-
 ![기사 대표 이미지](/images/research-feed/2026-12-11-ai-robotics-hero.jpg)
 
 ## 항공-지상 교차 시점 매칭 기반의 무(無)GPS 위치 추정

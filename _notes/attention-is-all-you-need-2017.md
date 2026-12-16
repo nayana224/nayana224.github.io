@@ -190,7 +190,7 @@ Transformer의 self-attention은 `"I", "study", "math", "hard"`를 **한꺼번�
 Residual connection을 적용하려면 입력과 출력 차원이 같아야 하므로, embedding과 모든 sub-layer의 출력 차원은 $$d_{\text{model}} = 512$$ 로 맞춘다.
 
 $$
-x \to \text{Multi-Head Self-Attention} \to \text{Add \& Norm} \to \text{FFN} \to \text{Add \& Norm}
+x \to \text{Multi-Head Self-Attention} \to \text{Add}\,\&\,\text{Norm} \to \text{FFN} \to \text{Add}\,\&\,\text{Norm}
 $$
 
 ### 2) Decoder
@@ -207,7 +207,7 @@ $$
 이 masking과 output embedding을 한 칸 오른쪽으로 shift하는 것을 함께 사용해서, decoder가 auto-regressive하게 다음 token을 예측하도록 만든다.
 
 $$
-y \rightarrow \text{Masked Self-Attention} \rightarrow \text{Add \& Norm} \rightarrow \text{Encoder-Decoder Attention} \rightarrow \text{Add \& Norm} \rightarrow \text{FFN} \rightarrow \text{Add \& Norm}
+y \rightarrow \text{Masked Self-Attention} \rightarrow \text{Add}\,\&\,\text{Norm} \rightarrow \text{Encoder-Decoder Attention} \rightarrow \text{Add}\,\&\,\text{Norm} \rightarrow \text{FFN} \rightarrow \text{Add}\,\&\,\text{Norm}
 $$
 
 > **Encoder = Self-Attention + FFN**

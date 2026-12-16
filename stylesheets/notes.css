@@ -2027,9 +2027,10 @@ body[data-notes-lang="en"] .ui-en {
   user-select:none;
 }
 
-.note-toc ol {
+.note-toc ul {
   margin:10px 0 0;
-  padding-left:18px;
+  padding-left:0;
+  list-style:none;
   display:grid;
   gap:4px;
 }
@@ -2040,7 +2041,8 @@ body[data-notes-lang="en"] .ui-en {
 
 .note-toc li.toc-sub {
   margin-left:14px;
-  list-style-type:disc;
+  padding-left:10px;
+  border-left:1px solid var(--line);
   font-size:12.5px;
 }
 

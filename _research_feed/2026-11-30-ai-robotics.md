@@ -12,7 +12,6 @@ summary: "보안 기업 VicOne이 2026년 11월 16일 공개된 기고를 통해
 
 로보틱스와 피지컬 AI 연구가 대형 프레임워크와 시뮬레이션·학습 파이프라인에 깊이 의존하게 되면서, 모델 성능뿐 아니라 기반 소프트웨어의 보안이 로봇의 안전과 신뢰성을 좌우하는 핵심 변수로 떠오르고 있습니다. [IEEE Spectrum Robotics(VicOne 후원 기고)](https://spectrum.ieee.org/zero-day-robotics-vulnerabilities-vicone-security)에 실린 이번 발표는 AI를 활용한 코드 분석이 피지컬 AI 인프라의 취약점 노출 속도를 얼마나 앞당길 수 있는지 보여준다는 점에서 주목됩니다.
 
-
 ![기사 대표 이미지](/images/research-feed/2026-11-30-ai-robotics-hero.jpg)
 
 ## AI 보조 분석으로 드러난 피지컬 AI 파이프라인의 공격 표면

@@ -12,7 +12,6 @@ summary: "2026년 10월 8일 IEEE Spectrum Robotics에 소개된 ETH 취리히 S
 
 기존 로보틱스 시스템에서 로봇 핸드는 대부분 다자유도 매니퓰레이터 팔 끝에 고정된 말단 장치(end-effector)로만 기능해 왔으며, 이 때문에 로봇 전체가 진입할 수 없는 좁은 공간에서는 조작 작업 자체가 불가능하다는 구조적 제약이 존재했다. 스위스 취리히 연방공과대학교(ETH Zurich) Soft Robotics Lab 연구진은 기성 로봇 핸드를 팔에서 분리된 독립 보행·조작 플랫폼으로 재구성함으로써 신체 부위의 단일 역할 고정을 깨는 접근을 선보였다. 이 내용은 2026년 10월 8일 [IEEE Spectrum Robotics](https://spectrum.ieee.org/walking-robotic-hand)를 통해 보도되었다.
 
-
 ![기사 대표 이미지](/images/research-feed/2026-12-03-ai-robotics-hero.jpg)
 
 ## 팔의 제약을 벗어난 자립형 보행·조작 핸드 구조

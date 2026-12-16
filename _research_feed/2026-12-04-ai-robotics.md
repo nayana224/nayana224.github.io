@@ -12,7 +12,6 @@ summary: "2026년 10월 7일 IEEE Spectrum Robotics 피드 및 Wiley Knowledge H
 
 임바디드 AI(Embodied AI)와 피지컬 AI(Physical AI) 분야에서 휴머노이드 로봇의 전신 제어 및 물체 상호작용 학습은 인터넷 영상이나 기존 모션 캡처 데이터만으로는 메우기 어려운 데이터 공백에 부딪혀 왔다. 이러한 문제를 해결하기 위해 대규모 고정밀 인간 동작 및 객체 상호작용 벤치마크인 **HiPHI(A Large-Scale Benchmark for High-Precision Human Motion and Object Interaction)**가 백서(White Paper) 형태로 공개되며 주목받고 있다. 해당 소식은 2026년 10월 7일 IEEE Spectrum Robotics 피드를 통해 공유된 [Wiley Knowledge Hub 백서 안내 페이지](https://content.knowledgehub.wiley.com/hiphi-a-large-scale-benchmark-for-high-precision-human-motion-and-object-interaction/)에서 확인할 수 있다.
 
-
 ![기사 대표 이미지](/images/research-feed/2026-12-04-ai-robotics-hero.jpg)
 
 ## FrameNet 기반 수집과 객체 동기화로 전신 상호작용 데이터 공백 해소
