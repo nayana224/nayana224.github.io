@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width">
   <title>{{ page.title }} | Research Feed | Inpyo Lee</title>
-  <link rel="stylesheet" href="{{ '/stylesheets/notes.css?v=20261216-1' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/stylesheets/notes.css?v=20261216-3' | relative_url }}">
   <script>
     window.MathJax = {
       tex: {
@@ -54,9 +54,29 @@
       {% endif %}
 
       <div class="note-divider"></div>
+      <nav class="note-toc" id="note-toc" aria-label="Table of contents" hidden></nav>
       <div class="note-content">
         {{ content }}
       </div>
+
+      {% if page.prev_url or page.next_url %}
+      <nav class="step-nav" aria-label="Roadmap navigation">
+        {% if page.prev_url %}
+        <a class="step-nav-card step-nav-prev" href="{{ page.prev_url }}">
+          <span class="step-nav-label">← 이전 Step</span>
+          <strong>{{ page.prev_title }}</strong>
+        </a>
+        {% else %}
+        <div></div>
+        {% endif %}
+        {% if page.next_url %}
+        <a class="step-nav-card step-nav-next" href="{{ page.next_url }}">
+          <span class="step-nav-label">다음 Step →</span>
+          <strong>{{ page.next_title }}</strong>
+        </a>
+        {% endif %}
+      </nav>
+      {% endif %}
 
       {% assign resolved_pdf = page.pdf_url %}
       {% unless resolved_pdf %}
@@ -87,5 +107,49 @@
       </nav>
     </article>
   </div>
+
+  <script>
+    (function () {
+      var content = document.querySelector('.note-content');
+      var toc = document.getElementById('note-toc');
+      if (!content || !toc) return;
+      var headings = Array.prototype.slice.call(content.querySelectorAll('h2, h3')).filter(function (h) {
+        return !h.closest('.concept-card, .compare-card, .related-notes');
+      });
+      var h2Count = headings.filter(function (h) { return h.tagName === 'H2'; }).length;
+      if (h2Count < 4) return;
+      var usedIds = {};
+      var details = document.createElement('details');
+      details.open = headings.length <= 8;
+      var summary = document.createElement('summary');
+      summary.textContent = '목차 (' + headings.length + ')';
+      var ul = document.createElement('ul');
+      headings.forEach(function (h, idx) {
+        if (!h.id) {
+          var slug = h.textContent.trim().toLowerCase()
+            .replace(/[^\w가-힣\s-]/g, '')
+            .replace(/\s+/g, '-') || ('sec-' + idx);
+          var unique = slug;
+          var n = 2;
+          while (usedIds[unique] || document.getElementById(unique)) {
+            unique = slug + '-' + (n++);
+          }
+          h.id = unique;
+        }
+        usedIds[h.id] = true;
+        var li = document.createElement('li');
+        if (h.tagName === 'H3') li.className = 'toc-sub';
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim();
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+      details.appendChild(summary);
+      details.appendChild(ul);
+      toc.appendChild(details);
+      toc.hidden = false;
+    })();
+  </script>
 </body>
 </html>
