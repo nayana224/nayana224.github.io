@@ -144,7 +144,7 @@ a:hover {
 }
 
 .notes-category,
-.note-meta span {
+.note-meta > span {
   display:inline-flex;
   align-items:center;
 }
@@ -744,7 +744,7 @@ a:hover {
 
 /* UI-only language switch for Notes */
 .ui-en {
-  display:none;
+  display:none !important;
 }
 
 body[data-notes-lang="en"] .ui-ko {
@@ -752,7 +752,7 @@ body[data-notes-lang="en"] .ui-ko {
 }
 
 body[data-notes-lang="en"] .ui-en {
-  display:inline;
+  display:inline !important;
 }
 
 .notes-language-switcher {
@@ -1114,29 +1114,50 @@ body[data-notes-lang="en"] .ui-en {
 .pipeline-row {
   display:flex;
   align-items:stretch;
-  gap:8px;
+  gap:6px;
   margin:22px 0 30px;
   overflow-x:auto;
   padding-bottom:4px;
 }
 
 .pipeline-node {
-  min-width:124px;
-  flex:1 0 124px;
-  padding:12px 10px;
+  min-width:0;
+  flex:1 1 0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:4px;
+  padding:11px 8px;
   border:1px solid var(--line);
   border-radius:8px;
   background:var(--surface);
   text-align:center;
-  font-size:13px;
+  font-size:12.5px;
   font-weight:600;
+  line-height:1.35;
+  overflow-wrap:break-word;
+}
+
+.pipeline-node small {
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  font-weight:400;
+  line-height:1.35;
 }
 
 .pipeline-arrow {
   display:grid;
   place-items:center;
-  flex:0 0 18px;
+  flex:0 0 14px;
   color:var(--faint);
+}
+
+@media(max-width:680px) {
+  .pipeline-node {
+    min-width:112px;
+    flex:0 0 112px;
+  }
 }
 
 .note-legend {
@@ -1983,4 +2004,60 @@ body[data-notes-lang="en"] .ui-en {
 .pdf-download-btn:hover {
   opacity:.88;
   color:var(--paper) !important;
+}
+
+/* Auto Table of Contents & MathJax overflow guard */
+.note-toc {
+  margin:0 0 28px;
+  padding:14px 18px;
+  border:1px solid var(--line);
+  border-left:3px solid var(--accent-strong);
+  border-radius:0 9px 9px 0;
+  background:var(--surface);
+  font-size:13.5px;
+}
+
+.note-toc summary {
+  cursor:pointer;
+  color:var(--accent-strong);
+  font-size:11px;
+  font-weight:750;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  user-select:none;
+}
+
+.note-toc ol {
+  margin:10px 0 0;
+  padding-left:18px;
+  display:grid;
+  gap:4px;
+}
+
+.note-toc li {
+  line-height:1.5;
+}
+
+.note-toc li.toc-sub {
+  margin-left:14px;
+  list-style-type:disc;
+  font-size:12.5px;
+}
+
+.note-toc a {
+  color:var(--muted);
+}
+
+.note-toc a:hover {
+  color:var(--accent);
+}
+
+.note-content mjx-container {
+  max-width:100%;
+}
+
+.note-content mjx-container[display="true"] {
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding:4px 0;
 }

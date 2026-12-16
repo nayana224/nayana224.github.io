@@ -59,6 +59,8 @@ Apply requested website changes directly to `main` unless the user explicitly re
 - Optional semantic sections such as `Key result`, `Why it matters`, and `Caveat` may be used when they materially improve scanning, but they are not mandatory boilerplate.
 - Keep caveats adjacent to the claim they qualify, especially for simulation-only, single-platform, benchmark-limited, or vendor-reported results.
 - Sources remain a final `## Sources` section with clickable primary-source links.
+- Math in `_research_feed/*.md` uses Kramdown-safe `$$...$$` delimiters (both inline and block) rendered by MathJax 3 in `_layouts/feed_note.html`; never emit raw single-dollar `$...$` math (which collides with Kramdown `_` italic parsing).
+- Every automated Research Feed run must pass `scripts/validate_posts.py` before committing so broken local images, unclosed code fences, or raw single-dollar math never reach `main`.
 
 ## Cross-client automation and GitHub write reliability
 - Every ChatGPT, Codex, or other automated Research Feed run must read this file from the repository's current default branch before discovery or publication. Do not rely on a cached copy when repository instructions may have changed.

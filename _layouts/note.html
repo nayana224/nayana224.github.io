@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width">
   <title>{{ page.title }} | Inpyo Lee</title>
-  <link rel="stylesheet" href="{{ '/stylesheets/notes.css?v=20260925-3' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/stylesheets/notes.css?v=20261216-1' | relative_url }}">
   <script>
     window.MathJax = {
       tex: {
@@ -24,7 +24,7 @@
     <header class="notes-topbar">
       <a class="notes-brand" href="/blog/">Inpyo&#39;s Blog</a>
       <div class="notes-actions">
-        <a class="topbar-link" href="/research-feed/?v=20260919-2">Research Feed</a>
+        <a class="topbar-link" href="/research-feed/">Research Feed</a>
         <a class="topbar-link" href="/blog/">
           <span class="ui-ko">전체 글</span><span class="ui-en">All Posts</span>
         </a>
@@ -62,12 +62,14 @@
 
       <div class="note-divider"></div>
 
+      <nav class="note-toc" id="note-toc" aria-label="Table of contents" hidden></nav>
+
       <div class="note-content" lang="{{ page.source_language | default: 'ko' }}">
         {{ content }}
       </div>
 
       <nav class="note-bottom-nav">
-        <a href="/notes/?v=20260919-9">
+        <a href="/blog/">
           <span class="ui-ko">← Blog로 돌아가기</span>
           <span class="ui-en">← Back to Blog</span>
         </a>
@@ -99,6 +101,47 @@
       });
 
       applyLanguage(lang);
+
+      // Auto-build compact TOC for long articles with 3+ h2 sections
+      var content = document.querySelector('.note-content');
+      var toc = document.getElementById('note-toc');
+      if (content && toc) {
+        var headings = Array.prototype.slice.call(content.querySelectorAll('h2, h3'));
+        var h2Count = headings.filter(function (h) { return h.tagName === 'H2'; }).length;
+        if (h2Count >= 3) {
+          var usedIds = {};
+          var details = document.createElement('details');
+          details.open = true;
+          var summary = document.createElement('summary');
+          summary.innerHTML = '<span class="ui-ko">목차</span><span class="ui-en">Contents</span>';
+          var ol = document.createElement('ol');
+          headings.forEach(function (h, idx) {
+            if (!h.id) {
+              var slug = h.textContent.trim().toLowerCase()
+                .replace(/[^\w가-힣\s-]/g, '')
+                .replace(/\s+/g, '-') || ('sec-' + idx);
+              var unique = slug;
+              var n = 2;
+              while (usedIds[unique] || document.getElementById(unique)) {
+                unique = slug + '-' + (n++);
+              }
+              h.id = unique;
+            }
+            usedIds[h.id] = true;
+            var li = document.createElement('li');
+            if (h.tagName === 'H3') li.className = 'toc-sub';
+            var a = document.createElement('a');
+            a.href = '#' + h.id;
+            a.textContent = h.textContent.trim();
+            li.appendChild(a);
+            ol.appendChild(li);
+          });
+          details.appendChild(summary);
+          details.appendChild(ol);
+          toc.appendChild(details);
+          toc.hidden = false;
+        }
+      }
     })();
   </script>
 </body>

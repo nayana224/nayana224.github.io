@@ -447,14 +447,40 @@ def generate_research_paper_post(papers: list[dict], date_str: str, date_header:
     paper = select_best_paper(papers, date_str)
     figs, pdf_text = extract_pdf_figures_and_text(paper["arxiv_id"], date_str, max_figs=1)
 
-    fig_instructions = ""
-    if figs:
-        fig_paths = "\n".join(f"- Figure {i}: `{path}`" for i, (path, _) in enumerate(figs, start=1))
+    if len(figs) >= 3:
+        main_fig, block1_fig, block2_fig = figs[0][0], figs[1][0], figs[2][0]
         fig_instructions = f"""
-첨부된 논문 PDF에서 추출한 주요 Figure 이미지 경로:
-{fig_paths}
-- 본문에서 이 논문의 **핵심 Method 컨셉을 설명하는 위치**에 반드시 위 이미지를 마크다운(`![직관적인 한국어 캡션](경로)`)으로 삽입하고, 그림 속 구조/흐름을 짚어주며 독자가 Method의 컨셉을 한눈에 이해할 수 있도록 설명하세요.
+첨부된 논문 PDF에서 추출한 실제 Figure 이미지 경로 (아래 정확한 경로만 사용하세요):
+- 전체 Figure 1: `{main_fig}`
+- 블록 ① 확대 이미지: `{block1_fig}`
+- 블록 ② 확대 이미지: `{block2_fig}`
+- **전체 Figure → 블록별 확대 Figure 단계적 해설**: 먼저 전체 Figure(`{main_fig}`)를 도입부 아래에 보여준 뒤, `{block1_fig}`과 `{block2_fig}`를 각각 `## 블록 ①`, `## 블록 ②` 소제목 아래에 배치해 그림 속 화살표와 블록이 무슨 뜻인지 친절하게 짚어주세요.
 """
+        structure_instructions = f"""- **구성**:
+  1. 도입 문단: 쉬운 비유로 시작하는 문제 제기 + 논문 원제목·공개일·arXiv 링크(`{paper['link']}`) + 전체 Figure(`![직관적인 한국어 캡션]({main_fig})`) 삽입
+  2. `## 블록 ① 핵심 컨셉`: `![블록 1 한국어 캡션]({block1_fig})`를 삽입하고 기존 방식의 병목과 이 논문이 제안한 Method의 핵심 아이디어를 그림의 흐름(`입력 → 핵심 모듈 → 출력`)을 따라 쉽게 해설
+  3. `## 블록 ② 세부 구조 및 실험 결과`: `![블록 2 한국어 캡션]({block2_fig})`를 삽입하고 확인된 정량 수치/결과와 함께, 아직 검증되지 않은 한계(Caveat)를 명확히 구분해 서술
+  4. `## 내 로봇 시스템에 적용할 포인트`: 실제 로봇·AI 시스템 설계 시 참고할 실무 포인트 2~3개 불릿."""
+    elif len(figs) >= 1:
+        main_fig = figs[0][0]
+        fig_instructions = f"""
+첨부된 논문 PDF에서 추출한 실제 Figure 이미지 경로 (아래 정확한 경로만 사용하고, 다른 이미지 파일명은 절대 지어내지 마세요):
+- 전체 Figure 1: `{main_fig}`
+"""
+        structure_instructions = f"""- **구성**:
+  1. 도입 문단: 쉬운 비유로 시작하는 문제 제기 + 논문 원제목·공개일·arXiv 링크(`{paper['link']}`) + 전체 Figure(`![직관적인 한국어 캡션]({main_fig})`) 삽입
+  2. `## 핵심 컨셉과 구조`: 기존 방식의 병목과 이 논문이 제안한 Method의 핵심 아이디어를 `입력 → 핵심 모듈 → 출력` 흐름으로 쉽게 해설 (추가 이미지는 넣지 마세요)
+  3. `## 실험 결과 및 검증되지 않은 한계(Caveat)`: 확인된 정량 수치/결과와 함께, 아직 검증되지 않은 한계(Caveat)를 명확히 구분해 서술
+  4. `## 내 로봇 시스템에 적용할 포인트`: 실제 로봇·AI 시스템 설계 시 참고할 실무 포인트 2~3개 불릿."""
+    else:
+        fig_instructions = """
+(참고: 이번 논문 PDF에서는 그림을 추출하지 못했습니다. 마크다운 이미지 `![...](...)`를 절대 넣지 말고, 존재하지 않는 `fig1.png` 등의 그림을 언급하거나 묘사하지 마세요.)
+"""
+        structure_instructions = f"""- **구성**:
+  1. 도입 문단: 쉬운 비유로 시작하는 문제 제기 + 논문 원제목·공개일·arXiv 링크(`{paper['link']}`)
+  2. `## 핵심 컨셉과 Method 흐름`: 기존 방식의 병목과 이 논문이 제안한 Method의 핵심 아이디어를 `입력 → 핵심 모듈 → 출력` 단계로 명확히 해설
+  3. `## 실험 결과 및 검증되지 않은 한계(Caveat)`: 확인된 정량 수치/결과와 함께, 아직 검증되지 않은 한계(Caveat)를 명확히 구분해 서술
+  4. `## 내 로봇 시스템에 적용할 포인트`: 실제 로봇·AI 시스템 설계 시 참고할 실무 포인트 2~3개 불릿."""
 
     prompt = f"""당신은 피지컬 AI(Physical AI), 로봇 매니퓰레이션, 3D Vision, World Model 분야를 연구하는 엔지니어를 위한 리서치 피드 에디터입니다.
 
@@ -475,13 +501,14 @@ summary: "2~3문장 핵심 요약 (공개일, 핵심 방법, 검증 범위 및 �
 {fig_instructions}
 작성 원칙 (매우 중요):
 - **고등학생도 단번에 이해하는 직관적 설명**: 전문 용어를 나열하기 전에 일상적인 쉬운 비유로 핵심 문제를 먼저 짚어주고, 수식이나 모듈이 '왜 필요한지' 직관적으로 풀어쓰세요.
-- **전체 Figure → 블록별 확대 Figure 단계적 해설**: 먼저 전체 Figure(`fig1.png`)를 보여준 뒤, 확대 크롭된 세부 블록 이미지(`fig1-block1.png`, `fig1-block2.png` 등)를 각각의 소제목 아래에 하나씩 배치해 그림 속 화살표와 블록이 무슨 뜻인지 친절하게 짚어주세요.
+- **수식 및 마크다운 가독성 규칙 (필수)**:
+  - LaTeX 수식이 꼭 필요할 때는 인라인이라도 반드시 Kramdown 안전 문법인 `$$...$$`로 감싸세요 (예: `$$\\pi_{{0.5}}$$`, `$$q_t$$`). 단일 달러 기호(`$...$`)는 절대 사용하지 마세요.
+  - 간단한 모델명·수치는 수식 대신 일반 텍스트나 유니코드(`π0.5`, `±20%`)로 자연스럽게 쓰세요.
+  - 볼드(`**...**`)는 문단당 핵심 표현 1~2개 이내로 절제해 사용하세요.
+  - 모든 본문 섹션 소제목은 반드시 `##` (H2) 레벨을 사용하세요.
+  - 한 문단은 3~4문장 이내로 짧게 끊어 스캔하기 쉽게 작성하세요.
 - **사실 엄수**: 논문 초록·본문·첨부 Figure에 없는 수치·실험 조건을 절대 지어내지 마세요.
-- **구성**:
-  1. 도입 문단: 쉬운 비유로 시작하는 문제 제기 + 논문 원제목·공개일·arXiv 링크(`{paper['link']}`) + 전체 Figure 1 삽입
-  2. `## 블록 ① 핵심 컨셉`: `fig1-block1.png`를 삽입하고 기존 방식의 병목과 이 논문이 제안한 Method의 핵심 아이디어를 그림의 흐름(`입력 → 핵심 모듈 → 출력`)을 따라 쉽게 해설
-  3. `## 블록 ② 세부 구조 및 실험 결과`: `fig1-block2.png`를 삽입하고 확인된 정량 수치/결과와 함께, 아직 검증되지 않은 한계(Caveat)를 명확히 구분해 서술
-  4. `## 내 로봇 시스템에 적용할 포인트`: 실제 로봇·AI 시스템 설계 시 참고할 실무 포인트 2~3개 불릿.
+{structure_instructions}
 
 논문 메타데이터:
 - Title: {paper['title']}
@@ -508,16 +535,22 @@ PDF 도입부 발췌:
     if figs:
         extra_fm += f'image: "{figs[0][0]}"\n'
     text = re.sub(r"^---\n", "---\n" + extra_fm, text, count=1)
-    # Guarantee cropped figures are embedded even if the model omitted them
+    # Check body only (not frontmatter) to guarantee cropped figures are embedded
+    parts = text.split("---", 2)
+    body = parts[2] if len(parts) >= 3 else text
     for idx, (rel_path, _) in enumerate(figs, start=1):
-        if rel_path not in text:
+        if rel_path not in body:
             img_md = f"\n![논문 주요 Figure {idx}]({rel_path})\n"
-            m_h2 = re.search(r"(^## .+$)", text, flags=re.MULTILINE)
+            m_h2 = re.search(r"(^## .+$)", body, flags=re.MULTILINE)
             if m_h2:
                 pos = m_h2.end()
-                text = text[:pos] + "\n" + img_md + text[pos:]
+                body = body[:pos] + "\n" + img_md + body[pos:]
             else:
-                text = text + "\n" + img_md
+                body = body + "\n" + img_md
+    if len(parts) >= 3:
+        text = "---" + parts[1] + "---" + body
+    else:
+        text = body
     return text + "\n", paper["arxiv_id"]
 
 
@@ -604,12 +637,14 @@ summary: "2~3문장 핵심 요약 (발표 주체·시점, 핵심 내용, 해석 
 
 작성 원칙 (매우 중요):
 - **사실 엄수**: 제공된 요약과 출처에 없는 수치나 세부 사항을 추측해서 쓰지 마세요. 발표 내용만으로 확인되지 않는 부분은 한계로 명확히 짚어주세요.
-- **소제목 품질**: 글의 내용에 맞는 구체적이고 읽기 쉬운 소제목 3개를 사용하세요.
+- **소제목 및 가독성 규칙**:
+  - 글의 내용에 맞는 구체적이고 읽기 쉬운 소제목 3개를 반드시 `##` (H2) 레벨로 작성하세요.
+  - 수식이 필요하면 단일 `$...$` 대신 `$$...$$`를 사용하고, 볼드(`**...**`)는 문단당 1~2개 이내로 절제하세요.
 - **구성**:
   1. 도입 문단 (2~3문장): 왜 주목할 만한지 문제 제기 + 출처(기관/매체, 원문 링크) 명시
-  2. 소제목 1: 무엇이 달라졌는지 핵심 기술·구조 정리
-  3. 소제목 2: 발표에서 확인된 근거와 주의해서 읽어야 할 한계
-  4. 소제목 3: 로보틱스·AI 연구자/엔지니어 관점의 의미 (2~3개 불릿)
+  2. `## 소제목 1`: 무엇이 달라졌는지 핵심 기술·구조 정리
+  3. `## 소제목 2`: 발표에서 확인된 근거와 주의해서 읽어야 할 한계
+  4. `## 소제목 3`: 로보틱스·AI 연구자/엔지니어 관점의 의미 (2~3개 불릿)
 
 후보 소식 목록:
 {news_json}
@@ -628,15 +663,109 @@ summary: "2~3문장 핵심 요약 (발표 주체·시점, 핵심 내용, 해석 
         extra_fm += f'image: "{hero_path}"\n'
     if extra_fm:
         text = re.sub(r"^---\n", "---\n" + extra_fm, text, count=1)
-    if hero_path and hero_path not in text:
-        m_h2 = re.search(r"(^#{2,3} .+$)", text, flags=re.MULTILINE)
+    # Check body only (not frontmatter!) so hero_path is actually inserted into the article
+    parts = text.split("---", 2)
+    body = parts[2] if len(parts) >= 3 else text
+    if hero_path and hero_path not in body:
+        m_h2 = re.search(r"(^#{2,3} .+$)", body, flags=re.MULTILINE)
         img_md = f"\n![기사 대표 이미지]({hero_path})\n"
         if m_h2:
             pos = m_h2.start()
-            text = text[:pos] + img_md + "\n" + text[pos:]
+            body = body[:pos] + img_md + "\n" + body[pos:]
         else:
-            text = text + "\n" + img_md
+            body = body + "\n" + img_md
+    if len(parts) >= 3:
+        text = "---" + parts[1] + "---" + body
+    else:
+        text = body
     return text + "\n", used_url
+
+
+_CURRENCY_RE = re.compile(r"^\d[\d,.\s/–\-~kKmMbBtT%]*$")
+_MATH_TOKEN_RE = re.compile(r"[\\_^=<>+×→|{}()]")
+_SIMPLE_VAR_RE = re.compile(r"^[a-zA-Z](?:['*]|(?:\s*,\s*[a-zA-Z])+)?$")
+
+
+def _convert_inline_math_in_segment(seg: str) -> str:
+    """Convert single-dollar inline math $...$ to Kramdown-safe $$...$$ while preserving currency."""
+    def repl(match: re.Match) -> str:
+        inner = match.group(1)
+        stripped = inner.strip()
+        if not stripped:
+            return match.group(0)
+        # Keep currency ranges/amounts like $4/$20, $5–$10, $100 untouched
+        if _CURRENCY_RE.match(stripped):
+            return match.group(0)
+        if re.match(r"^\d[\d,.]*\s*(?:million|billion|thousand|달러|원|만|억|USD|KRW|/[a-zA-Z]+)?$", stripped, re.I):
+            return match.group(0)
+        if _MATH_TOKEN_RE.search(stripped) or _SIMPLE_VAR_RE.match(stripped):
+            return f"$${inner}$$"
+        return match.group(0)
+
+    return re.sub(
+        r"(?<!\\)(?<!\$)\$(?!\$)(?!\s)([^$\n]+?)(?<!\s)(?<!\\)\$(?!\$)",
+        repl,
+        seg,
+    )
+
+
+def normalize_inline_math(body: str) -> str:
+    """Convert inline $...$ math to Kramdown-safe $$...$$ outside code fences and inline code."""
+    lines = body.splitlines(keepends=True)
+    out: list[str] = []
+    in_fence = False
+    for line in lines:
+        if re.match(r"^\s*```", line):
+            in_fence = not in_fence
+            out.append(line)
+            continue
+        if in_fence:
+            out.append(line)
+            continue
+        # Split on inline code spans `...` so we never touch code
+        pieces = re.split(r"(`[^`\n]+`)", line)
+        for i in range(0, len(pieces), 2):
+            pieces[i] = _convert_inline_math_in_segment(pieces[i])
+        out.append("".join(pieces))
+    return "".join(out)
+
+
+def sanitize_post(md_text: str, repo_root: Path | None = None) -> str:
+    """Sanitize YAML frontmatter AND markdown body (Kramdown-safe math, valid local images, heading level, fences)."""
+    root = repo_root or Path(".")
+    md_text = sanitize_frontmatter(md_text)
+    parts = md_text.split("---", 2)
+    if len(parts) < 3:
+        return md_text
+    fm, body = parts[1], parts[2]
+
+    # 1. Normalize inline $...$ math -> $$...$$ for Kramdown + MathJax safety
+    body = normalize_inline_math(body)
+
+    # 2. Strip any hallucinated / missing local image markdown links
+    def check_img(match: re.Match) -> str:
+        path = match.group(2).strip()
+        if path.startswith(("http://", "https://")):
+            return match.group(0)
+        target = root / path.lstrip("/")
+        if target.exists() and target.is_file() and target.stat().st_size > 0:
+            return match.group(0)
+        print(f"Stripped missing image link from generated post: {path}")
+        return ""
+
+    body = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", check_img, body)
+
+    # 3. Promote ### headings to ## if the article has no ## headings at all
+    if not re.search(r"^## ", body, flags=re.MULTILINE) and len(re.findall(r"^### ", body, flags=re.MULTILINE)) >= 2:
+        body = re.sub(r"^### ", "## ", body, flags=re.MULTILINE)
+
+    # 4. Ensure blank line before opening fenced code blocks so Kramdown parses them cleanly
+    body = re.sub(r"([^\n])\n(```[a-zA-Z0-9_-]*\n)", r"\1\n\n\2", body)
+
+    # 5. Collapse excessive blank lines
+    body = re.sub(r"\n{3,}", "\n\n", body)
+
+    return "---" + fm + "---" + body
 
 
 def sanitize_frontmatter(md_text: str) -> str:
@@ -673,10 +802,15 @@ def run_for_date(date_str: str, force: bool, seen_refs: set[str]) -> list[str]:
             if not papers:
                 raise RuntimeError("No new papers fetched from arXiv.")
             content, used_aid = generate_research_paper_post(papers, date_str, date_header)
-            papers_file.write_text(sanitize_frontmatter(content), encoding="utf-8")
+            papers_file.write_text(sanitize_post(content), encoding="utf-8")
+            from validate_posts import validate_post
+            val_errors = validate_post(papers_file, Path("."), is_feed=True)
+            if val_errors:
+                papers_file.unlink(missing_ok=True)
+                raise ValueError("Validation failed (quarantined): " + "; ".join(val_errors))
             if used_aid:
                 seen_refs.add(used_aid)
-            print(f"Generated: {papers_file}")
+            print(f"Generated & validated: {papers_file}")
         except Exception as exc:
             msg = f"{date_str} research-papers failed: {exc}"
             print(msg)
@@ -691,10 +825,15 @@ def run_for_date(date_str: str, force: bool, seen_refs: set[str]) -> list[str]:
             if not news_items:
                 raise RuntimeError("No new AI & Robotics items fetched from RSS feeds.")
             content, used_url = generate_ai_robotics_post(news_items, date_str, date_header)
-            news_file.write_text(sanitize_frontmatter(content), encoding="utf-8")
+            news_file.write_text(sanitize_post(content), encoding="utf-8")
+            from validate_posts import validate_post
+            val_errors = validate_post(news_file, Path("."), is_feed=True)
+            if val_errors:
+                news_file.unlink(missing_ok=True)
+                raise ValueError("Validation failed (quarantined): " + "; ".join(val_errors))
             if used_url:
                 seen_refs.add(used_url)
-            print(f"Generated: {news_file}")
+            print(f"Generated & validated: {news_file}")
         except Exception as exc:
             msg = f"{date_str} ai-robotics failed: {exc}"
             print(msg)

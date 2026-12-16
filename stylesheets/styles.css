@@ -95,9 +95,10 @@ header {
   position:sticky;
   top:clamp(10px,2vh,22px);
   min-width:0;
-  height:calc(100dvh - clamp(20px,4vh,44px));
-  overflow:visible;
-  padding:0;
+  max-height:calc(100dvh - clamp(24px,4vh,44px));
+  overflow-y:auto;
+  scrollbar-width:thin;
+  padding:0 0 8px;
   -webkit-font-smoothing:subpixel-antialiased;
 }
 
@@ -244,7 +245,7 @@ section {
   display:grid;
   grid-template-columns:1fr 1fr;
   width:128px;
-  margin:auto auto 2px;
+  margin:14px auto 2px;
   padding:3px;
   border:1px solid var(--line);
   border-radius:999px;
