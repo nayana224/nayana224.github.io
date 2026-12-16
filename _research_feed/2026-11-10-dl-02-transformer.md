@@ -58,22 +58,49 @@ $$\operatorname{Attention}(Q, K, V) = \operatorname{softmax}\!\left(\frac{QK^T}{
 
 {% include anim_video.html src="/assets/animations/transformer-attention.mp4" title="Scaled Dot-Product Attention: Q·K 내적 → Softmax → V 가중합" caption="직접 만든 애니메이션 (toy 예시): Query가 모든 Key와 내적해 관련도 점수를 매기고, Softmax 확률 비중으로 Value들을 섞어 문맥이 담긴 새 벡터를 만듭니다." %}
 
-### 왜 Multi-Head, Positional Encoding, Causal Mask가 필요한가?
+### 1) Multi-Head Attention: 왜 전문가 여러 명이 동시에 볼까?
 
-- **Multi-Head ($$h=8$$개 전문가)**: 512차원 벡터를 64차원씩 8개 공간으로 쪼개 병렬로 Attention을 계산합니다. Head 1은 문법 관계, Head 2는 대명사 지시 대상, Head 3은 먼 거리의 원인-결과를 **서로 다른 관점에서 동시에** 봅니다.
+하나의 Attention만 쓰면 한 단어가 문법적 관계와 의미적 관계를 한꺼번에 평균 내어 뭉개버립니다. Transformer는 512차원 벡터를 64차원씩 **8개 전문가(Head)**로 쪼개어 각자 다른 관점으로 관계를 찾은 뒤 결과를 합칩니다.
 
 {% include anim_video.html src="/assets/animations/transformer-multihead.mp4" title="Multi-Head Attention: 여러 관점(부분공간)에서 관계를 병렬 포착" caption="직접 만든 애니메이션 (toy 예시): 단일 Attention 하나로는 여러 관계가 평균으로 뭉개지지만, Multi-Head는 각 Head가 서로 다른 관계에 집중한 뒤 결과를 이어 붙입니다." %}
 
+### 2) Positional Encoding: 순차 읽기를 없앴는데 어순은 어떻게 알까?
+
+RNN을 없애고 모든 단어를 한꺼번에 넣으면 `"개가 사람을 물었다"`와 `"사람이 개를 물었다"`를 구분하지 못합니다. 그래서 각 단어 벡터에 **자리마다 고유한 파형(사인·코사인)으로 만든 위치 번호표**를 더해줍니다.
+
 {% include anim_video.html src="/assets/animations/transformer-positional.mp4" title="Positional Encoding: 사인·코사인 파형으로 토큰 순서를 기록" caption="직접 만든 애니메이션 (toy 예시): 서로 다른 주파수의 사인·코사인 파형을 조합해 각 자리마다 고유한 위치 지문(fingerprint)을 부여합니다." %}
+
+### 3) Causal Masking: 번역할 때 미래 정답을 컨닝하지 않는 법
+
+디코더가 정답 문장을 배울 때는 전체 문장을 한 번에 넣어 병렬 학습하지만, 실제 추론처럼 **앞 단어만 보고 다음 단어를 맞히도록** 뒤쪽 단어와의 연결 점수를 $$-\infty$$로 덮어 가립니다(Softmax 후 비중 `0`).
 
 {% include anim_video.html src="/assets/animations/transformer-causal.mp4" title="Causal Masking: 미래 토큰을 -∞로 가려 자기회귀 생성을 보장" caption="직접 만든 애니메이션 (toy 예시): Decoder가 t번째 단어를 예측할 때 t+1 이후 미래 토큰과의 연결을 -∞로 막아(Softmax 후 0) 컨닝을 원천 차단합니다." %}
 
 ## 작은 숫자로 직접 따라가 보기 (Toy Example)
 
 1. **왜 $$\sqrt{d_k}$$로 나눌까?**: $$d_k = 64$$일 때 $$q \cdot k$$의 분산은 `64`배 커집니다.
-   - 나누지 않으면 점수가 `[16.0, 8.0, 0.0]`처럼 극단적으로 커져 Softmax 결과가 `[0.9997, 0.0003, 0.0]`으로 한쪽에 쏠리고 **기울기가 거의 0**이 됩니다.
+   - 나누지 않으면 점수가 `[16.0, 8.0, 0.0]`처럼 극단적으로 커져 Softmax 결과가 `[0.9997, 0.0003, 0.0]`으로 한쪽에 쏠리고 **학습 기울기가 거의 0**이 됩니다.
    - $$\sqrt{64} = 8$$로 나누면 `[2.0, 1.0, 0.0]`이 되어 Softmax가 `[0.67, 0.24, 0.09]`로 부드럽게 분포하고 학습이 안정됩니다.
 2. **가중합 직관**: `"I study math hard"`에서 `"math"`의 Attention 가중치가 `[0.1, 0.6, 0.2, 0.1]`이라면, `"math"`의 새 표현은 $$0.1V_{\text{I}} + 0.6V_{\text{study}} + 0.2V_{\text{math}} + 0.1V_{\text{hard}}$$가 되어 `"study"` 문맥이 강하게 스며듭니다.
+
+## 코드로 10초 만에 이해하기 (PyTorch)
+
+현대 LLM과 VLA의 심장인 Scaled Dot-Product Attention은 실제로 **단 6줄의 PyTorch 코드**로 끝납니다.
+
+```python
+import math, torch
+
+def scaled_dot_product_attention(Q, K, V, mask=None):
+    d_k = Q.size(-1)
+    # 1) 모든 검색어(Q)와 책 제목(K)의 유사도 점수 계산 후 √d_k로 스케일링
+    scores = (Q @ K.transpose(-2, -1)) / math.sqrt(d_k)
+    # 2) 디코더라면 미래 단어를 -∞로 가려 컨닝 차단
+    if mask is not None:
+        scores = scores.masked_fill(mask == 0, float("-inf"))
+    # 3) 점수를 합이 1인 확률 비중으로 바꾸고, 책 내용(V)을 가중합!
+    weights = torch.softmax(scores, dim=-1)
+    return weights @ V
+```
 
 ## 한눈에 보는 입출력 치트시트 & 3가지 Attention 비교
 

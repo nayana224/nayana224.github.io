@@ -43,7 +43,10 @@ class UNetSkipScene(Scene):
 
         # Expanding without skip first
         cap2 = caption_bar("2단계 Expanding Path: 업샘플링만 하면 압축 때 잃은 세밀한 경계가 흐려짐")
-        self.play(Transform(cap, cap2), run_time=0.5)
+        self.wait(1.4)
+        self.play(FadeOut(cap, shift=DOWN * 0.06), run_time=0.22)
+        cap = cap2
+        self.play(FadeIn(cap, shift=UP * 0.06), run_time=0.35)
         self.play(Create(up_arrows[0]), FadeIn(dec3), run_time=0.4)
         self.play(Create(up_arrows[1]), FadeIn(dec2), run_time=0.4)
         self.play(Create(up_arrows[2]), FadeIn(dec1), run_time=0.4)
@@ -62,8 +65,11 @@ class UNetSkipScene(Scene):
         skip_tag = T("Skip Connection (고해상도 특징 Concat)", 16, YELLOW).next_to(skip1, UP, buff=0.06)
 
         cap3 = caption_bar("3단계 Skip Connection: Encoder의 고해상도 경계 정보를 같은 층 Decoder에 직접 합침!")
+        self.wait(1.4)
+        self.play(FadeOut(cap, shift=DOWN * 0.06), run_time=0.22)
+        cap = cap3
         self.play(
-            Transform(cap, cap3),
+            FadeIn(cap, shift=UP * 0.06),
             Create(skip3), Create(skip2), Create(skip1), FadeIn(skip_tag),
             run_time=1.3,
         )
@@ -72,4 +78,4 @@ class UNetSkipScene(Scene):
         sharp_circle = Circle(radius=0.27, fill_color=TEAL, fill_opacity=0.28, stroke_color=GREEN, stroke_width=3.0).move_to([0, 0.78, 0])
         sharp_lbl = T("Skip 결합: 정밀 경계 복원!", 14, GREEN).next_to(mask_box, DOWN, buff=0.22)
         self.play(Transform(blur_circle, sharp_circle), Transform(mask_lbl, sharp_lbl), run_time=0.9)
-        self.wait(2.2)
+        self.wait(2.8)

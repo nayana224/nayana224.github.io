@@ -70,7 +70,10 @@ class ResNetSkipScene(Scene):
 
         # Backward gradient comparison bars (real computed values: 0.4^k vs 1 + 0.4)
         cap2 = caption_bar("2단계 역전파: 각 층 미분값이 $0.4$일 때 앞층까지 도달하는 기울기 크기")
-        self.play(Transform(cap, cap2), run_time=0.5)
+        self.wait(1.4)
+        self.play(FadeOut(cap, shift=DOWN * 0.06), run_time=0.22)
+        cap = cap2
+        self.play(FadeIn(cap, shift=UP * 0.06), run_time=0.35)
 
         p_grads = [1.0, 0.4, 0.16, 0.064, 0.026]
         r_grads = [1.0, 1.0, 1.0, 1.0, 1.0]  # lower bound via +1 identity path
@@ -114,5 +117,8 @@ class ResNetSkipScene(Scene):
             self.play(FadeOut(dot_p), FadeOut(dot_r), run_time=0.2)
 
         formula = T(r"$\frac{\partial(F(x)+x)}{\partial x} = \frac{\partial F(x)}{\partial x} + 1 \;\Rightarrow\;$ 기울기가 소실 없이 맨 앞층까지 직통!", 19, GREEN).to_edge(DOWN, buff=0.20)
-        self.play(Transform(cap, formula), run_time=0.7)
-        self.wait(2.2)
+        self.wait(1.4)
+        self.play(FadeOut(cap, shift=DOWN * 0.06), run_time=0.22)
+        cap = formula
+        self.play(FadeIn(cap, shift=UP * 0.06), run_time=0.35)
+        self.wait(2.8)

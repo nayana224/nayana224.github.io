@@ -78,6 +78,9 @@ class DiffusionPolicyScene(Scene):
         step_mob = always_redraw(step_lbl)
 
         cap2 = caption_bar("2단계 Diffusion Denoising: 무작위 노이즈($A^K$)를 $K$번 깎아내어 한쪽 정답 궤적($A^0$)을 조각!")
-        self.play(Transform(cap, cap2), FadeIn(denoise_grp), FadeIn(step_mob), run_time=0.6)
+        self.wait(1.4)
+        self.play(FadeOut(cap, shift=DOWN * 0.06), run_time=0.22)
+        cap = cap2
+        self.play(FadeIn(cap, shift=UP * 0.06), FadeIn(denoise_grp), FadeIn(step_mob), run_time=0.6)
         self.play(k_trk.animate.set_value(0.0), run_time=3.2, rate_func=smooth)
-        self.wait(2.2)
+        self.wait(2.8)

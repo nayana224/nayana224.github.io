@@ -64,10 +64,13 @@ class DreamerV3RSSMScene(Scene):
             rows.add(VGroup(card, r_t, arr, s_t))
 
         cap2 = caption_bar("2단계 symlog 압축: 보상이 1점이든 100만 점이든 0.69~13.82 범위로 압축 → 튜닝 0번으로 150개 환경 정복!")
+        self.wait(1.4)
+        self.play(FadeOut(cap, shift=DOWN * 0.06), run_time=0.22)
+        cap = cap2
         self.play(
-            Transform(cap, cap2),
+            FadeIn(cap, shift=UP * 0.06),
             FadeIn(sym_title),
             LaggedStart(*[FadeIn(r, shift=UP * 0.2) for r in rows], lag_ratio=0.18),
             run_time=1.3,
         )
-        self.wait(2.2)
+        self.wait(2.8)

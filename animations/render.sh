@@ -26,7 +26,9 @@ render_one() {
   ffmpeg -v error -y -i "$raw_mp4" \
     -c:v libx264 -pix_fmt yuv420p -crf 24 -preset medium -movflags +faststart -an \
     "$OUT_DIR/${slug}.mp4"
-  ls -lh "$OUT_DIR/${slug}.mp4" | awk '{print "   OK:", $5, $NF}'
+  # Also generate crisp poster thumbnail near end so video never shows a black empty box at 0:00
+  ffmpeg -v error -y -sseof -1.2 -i "$OUT_DIR/${slug}.mp4" -frames:v 1 -q:v 4 "$OUT_DIR/${slug}.jpg"
+  ls -lh "$OUT_DIR/${slug}.mp4" "$OUT_DIR/${slug}.jpg" | awk '{print "   OK:", $5, $NF}'
 }
 
 if [[ $# -gt 0 ]]; then

@@ -41,6 +41,14 @@ def caption_bar(s: str, color: str = TXT2):
     return T(s, 20, color).to_edge(DOWN, buff=0.22)
 
 
+def swap_caption(scene, old_cap, new_text: str, color: str = TXT2, run_time: float = 0.45):
+    """Smoothly replace bottom caption via FadeOut -> FadeIn (avoids garbled Korean glyph morphing)."""
+    new_cap = caption_bar(new_text, color)
+    scene.play(FadeOut(old_cap, shift=DOWN * 0.08), run_time=run_time * 0.45)
+    scene.play(FadeIn(new_cap, shift=UP * 0.08), run_time=run_time * 0.55)
+    return new_cap
+
+
 def box_label(label: str, w: float = 2.2, h: float = 0.8, color: str = BLUE,
               fill_opacity: float = 0.16, font_size: float = 20, sub: str = ""):
     rect = RoundedRectangle(

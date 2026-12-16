@@ -45,13 +45,19 @@ class DeepLabAtrousScene(Scene):
         k2 = kernel_dots(2, TEAL)
         r_tag2 = T("Atrous 3×3 (rate = 2) · 시야 5×5", 18, TEAL).next_to(grid, DOWN, buff=0.16)
         cap2 = caption_bar("rate = 2: 해상도를 줄이지 않고도 9개 가중치로 5×5 범위를 포착!")
-        self.play(Transform(k1, k2), Transform(r_tag, r_tag2), Transform(cap, cap2), run_time=1.0)
+        self.wait(1.4)
+        self.play(FadeOut(cap, shift=DOWN * 0.06), run_time=0.22)
+        cap = cap2
+        self.play(Transform(k1, k2), Transform(r_tag, r_tag2), FadeIn(cap, shift=UP * 0.06), run_time=1.0)
         self.wait(0.8)
 
         k3 = kernel_dots(3, ORANGE)
         r_tag3 = T("Atrous 3×3 (rate = 3) · 시야 7×7", 18, ORANGE).next_to(grid, DOWN, buff=0.16)
         cap3 = caption_bar("rate = 3: 같은 파라미터 9개로 7×7 전역 문맥까지 한 번에 확인!")
-        self.play(Transform(k1, k3), Transform(r_tag, r_tag3), Transform(cap, cap3), run_time=1.0)
+        self.wait(1.4)
+        self.play(FadeOut(cap, shift=DOWN * 0.06), run_time=0.22)
+        cap = cap3
+        self.play(Transform(k1, k3), Transform(r_tag, r_tag3), FadeIn(cap, shift=UP * 0.06), run_time=1.0)
         self.wait(0.6)
 
         # Right: ASPP parallel branches -> Concat -> Decoder + Low-level
@@ -76,11 +82,14 @@ class DeepLabAtrousScene(Scene):
         d_arr2 = Arrow(low_box.get_right(), dec_box.get_left() + DOWN * 0.15, buff=0.06, color=BLUE, stroke_width=2.4)
 
         cap4 = caption_bar("ASPP(다중 스케일 문맥) + 경량 Decoder(Low-level 경계) = DeepLabV3+!")
+        self.wait(1.3)
+        self.play(FadeOut(cap, shift=DOWN * 0.06), run_time=0.22)
+        cap = cap4
         self.play(
-            Transform(cap, cap4),
+            FadeIn(cap, shift=UP * 0.06),
             FadeIn(aspp_title), FadeIn(branches),
             run_time=0.8,
         )
         self.play(Create(b_arrows), FadeIn(concat_box), run_time=0.8)
         self.play(FadeIn(low_box), Create(d_arr1), Create(d_arr2), FadeIn(dec_box), run_time=0.9)
-        self.wait(2.2)
+        self.wait(2.8)

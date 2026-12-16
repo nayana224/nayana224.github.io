@@ -32,7 +32,10 @@ class UniSimVideoScene(Scene):
         ]
 
         cap2 = caption_bar("2단계 행동 분기 생성: 어떤 형태의 행동 조건을 주든 그에 맞는 미래 영상 프레임을 실시간 생성!")
-        self.play(Transform(cap, cap2), run_time=0.4)
+        self.wait(1.4)
+        self.play(FadeOut(cap, shift=DOWN * 0.06), run_time=0.22)
+        cap = cap2
+        self.play(FadeIn(cap, shift=UP * 0.06), run_time=0.35)
 
         for cond_title, cond_sub, out_txt, col, y in branches:
             cond_b = box_label(cond_title, 2.25, 0.82, col, 0.18, 15, cond_sub).move_to([1.95, y, 0])
@@ -43,5 +46,8 @@ class UniSimVideoScene(Scene):
 
         # Bottom summary badge
         cap3 = caption_bar("3단계 활용: UniSim 안에서 RL·VLM 정책을 훈련한 뒤 추가 학습 없이 실제 로봇에 Zero-shot 전이!")
-        self.play(Transform(cap, cap3), run_time=0.6)
-        self.wait(2.2)
+        self.wait(1.4)
+        self.play(FadeOut(cap, shift=DOWN * 0.06), run_time=0.22)
+        cap = cap3
+        self.play(FadeIn(cap, shift=UP * 0.06), run_time=0.35)
+        self.wait(2.8)

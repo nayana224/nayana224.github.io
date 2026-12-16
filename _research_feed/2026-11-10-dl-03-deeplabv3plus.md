@@ -38,7 +38,7 @@ summary: "Atrous Convolution(확장 합성곱)과 다중 스케일 ASPP로 강�
 > **Figure 1 읽는 법**: 왼쪽 `(a)`는 기존 DeepLabV3(마지막에 한 번에 16배 확대 → 경계 뭉개짐), 가운데 `(b)`는 U-Net형 Encoder-Decoder(점진적 복원 → 경계 우수), 오른쪽 `(c)`가 둘을 합친 **DeepLabV3+**입니다.
 
 - **해상도 트레이드오프**: 다운샘플링을 많이 하면(`OS=32`) 계산은 빠르고 의미 추상화는 좋아지지만 물체 경계가 뭉개집니다. 반대로 고해상도를 끝까지 유지하면(`OS=8`) 경계는 선명하지만 메모리와 연산량이 폭증합니다.
-- 기존 DeepLabV3는 ASPP 덕분에 의미 이해는 강했지만, 마지막 출력을 단순 **16배 이중선형 보간(Bilinear Upsampling)**으로 늘려버려 물체 테두리가 흐렸습니다.
+- 기존 DeepLabV3는 ASPP 덕분에 의미 이해는 강했지만, 마지막 출력을 단순 **16배 확대(부드럽게 늘리기, Bilinear Upsampling)**로만 키워 물체 테두리가 흐렸습니다.
 
 ## 핵심 원리: Atrous Conv · ASPP · 경량 Decoder
 
@@ -64,6 +64,29 @@ summary: "Atrous Convolution(확장 합성곱)과 다중 스케일 ASPP로 강�
 | `OS=8` (해상도 2배 유지, Decoder 없음) | 78.51% | **276.18B** (3.4배 폭증!) | 연산 비용이 너무 비쌈 |
 | **`OS=16 + 경량 Decoder` (DeepLabV3+)** | **78.85%** | **101.28B** (+25%만 증가) | **훨씬 적은 연산으로 더 높은 정확도!** |
 | `OS=8 + 경량 Decoder` | 79.35% | 297.92B | 최고 성능 (연산 여유 시) |
+
+## 코드로 10초 만에 이해하기 (PyTorch)
+
+PyTorch에서 Atrous Convolution은 따로 새 함수를 짤 필요 없이 일반 `nn.Conv2d`에 **`dilation=rate` 옵션 하나만 넣으면** 바로 구현됩니다.
+
+```python
+import torch
+import torch.nn as nn
+
+class SimpleASPP(nn.Module):
+    def __init__(self, in_ch, out_ch=256):
+        super().__init__()
+        # 똑같은 3×3 필터인데 dilation(구멍 간격)만 6, 12, 18로 다르게 병렬 배치!
+        self.b1 = nn.Conv2d(in_ch, out_ch, kernel_size=1)
+        self.b2 = nn.Conv2d(in_ch, out_ch, kernel_size=3, padding=6,  dilation=6)
+        self.b3 = nn.Conv2d(in_ch, out_ch, kernel_size=3, padding=12, dilation=12)
+        self.b4 = nn.Conv2d(in_ch, out_ch, kernel_size=3, padding=18, dilation=18)
+        self.fuse = nn.Conv2d(out_ch * 4, out_ch, kernel_size=1)
+
+    def forward(self, x):
+        multi_scale = torch.cat([self.b1(x), self.b2(x), self.b3(x), self.b4(x)], dim=1)
+        return self.fuse(multi_scale)  # 작은 물체~큰 배경 문맥을 하나로 압축
+```
 
 ## 한눈에 보는 입출력 치트시트 & CNN 세그멘테이션 비교
 

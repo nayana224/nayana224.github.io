@@ -122,7 +122,9 @@ title: Research Feed
           <div class="feed-card-body">
             <div class="notes-entry-meta">
               {% if item.step %}<span class="step-badge">{{ item.step }}</span>{% endif %}
-              {% if item.date %}<time>{{ item.date | date: "%Y.%m.%d" }}</time>{% endif %}
+              {% unless item.channel contains 'foundations-' %}
+                {% if item.date %}<time>{{ item.date | date: "%Y.%m.%d" }}</time>{% endif %}
+              {% endunless %}
               <span class="channel-pill" data-ch="{{ item.channel }}">{{ item.channel_label | default: item.channel }}</span>
               {% if item.tags %}
                 {% for t in item.tags %}
@@ -134,7 +136,11 @@ title: Research Feed
             {% if item.summary %}<p class="notes-summary">{{ item.summary }}</p>{% endif %}
             <div class="feed-card-actions">
               <a class="notes-read" href="{{ item.url | relative_url }}">
+                {% if item.channel contains 'foundations-' %}
+                <span class="ui-en">Read guide &amp; animation →</span><span class="ui-ko">애니메이션 &amp; 쉽게 읽기 →</span>
+                {% else %}
                 <span class="ui-en">Read concept &amp; figures →</span><span class="ui-ko">컨셉 &amp; Figure 보기 →</span>
+                {% endif %}
               </a>
               {% if item_pdf %}
               <a class="source-ext-link pdf-pill" href="{{ item_pdf }}" target="_blank" rel="noreferrer">

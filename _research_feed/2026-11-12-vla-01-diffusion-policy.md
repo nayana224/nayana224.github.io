@@ -38,10 +38,10 @@ summary: "장애물을 왼쪽으로 피해도, 오른쪽으로 피해도 정답�
 > **Figure 2 읽는 법**: 왼쪽 아래가 순수 노이즈 $$A_t^K$$에서 매끄러운 궤적 $$A_t^0$$로 조각되는 과정, 가운데 `(a)`가 관측 시퀀스($$T_o$$) → 행동 예측($$T_p$$) → 일부 실행($$T_a$$) 루프, 오른쪽 `(b)-(c)`가 노이즈 예측 엔진인 **1D U-Net(CNN)**과 **Transformer** 버전입니다.
 
 1. **학습 단계 (노이즈 맞히기)**:
-   - 사람 시연 행동 덩어리 $$A^0$$에 무작위 가우시안 노이즈 $$\varepsilon^k$$를 더합니다.
+   - 사람 시연 행동 덩어리 $$A^0$$에 무작위 노이즈(종 모양 정규분포) $$\varepsilon^k$$를 더합니다.
    - 신경망 $$\varepsilon_\theta(O_t, A^0 + \varepsilon^k, k)$$가 카메라 화면 $$O_t$$와 오염된 궤적을 보고 **섞인 노이즈 $$\varepsilon^k$$를 정확히 예측**하도록 훈련합니다.
 2. **추론 단계 ($$K \to 0$$ 단계적 노이즈 제거)**:
-   - 완전히 무작위인 노이즈 점 구름 $$A_t^K \sim \mathcal{N}(0, I)$$에서 출발합니다.
+   - 완전히 무작위인 노이즈 점 구름 $$A_t^K$$에서 출발합니다.
    - $$K$$번 반복하며 신경망이 예측한 노이즈를 조금씩 빼주면($$A_t^K \to A_t^{K-1} \to \dots \to A_t^0$$), 시작 노이즈에 따라 왼쪽 혹은 오른쪽 중 **딱 하나의 일관되고 충돌 없는 경로**로 수렴합니다!
 3. **Action Horizon과 U-Net/Transformer 백본**:
    - Step 01(ACT)과 마찬가지로 1스텝이 아닌 미래 **$$T_p$$스텝 궤적(예: 16스텝)**을 한꺼번에 생성하고 앞 **$$T_a$$스텝(예: 8스텝)**만 실행합니다.
@@ -55,7 +55,33 @@ summary: "장애물을 왼쪽으로 피해도, 오른쪽으로 피해도 정답�
 1. **MSE 손실이 내는 최적 예측 $$\hat{a}$$**:
    $$\mathcal{L}(\hat{a}) = (\hat{a} - (-1))^2 + (\hat{a} - 1)^2 = 2\hat{a}^2 + 2$$
    이 식의 최솟값은 **$$\hat{a} = 0.0$$** → 장애물 한가운데로 정면 충돌!
-2. **Diffusion Policy**: 데이터 분포 자체의 기울기(Score Function)를 배우므로, 초기 노이즈가 `+0.2` 쪽에 떨어지면 오른쪽 골짜기(`+1.0`)로 굴러가고, `-0.2` 쪽에 떨어지면 왼쪽 골짜기(`-1.0`)로 굴러가 **절대 중간(0.0)에 멈추지 않습니다.**
+2. **Diffusion Policy**: 정답이 모여 있는 '계곡 방향'을 배우므로, 초기 노이즈가 `+0.2` 쪽에 떨어지면 오른쪽 골짜기(`+1.0`)로 굴러가고, `-0.2` 쪽에 떨어지면 왼쪽 골짜기(`-1.0`)로 굴러가 **절대 중간(0.0)에 멈추지 않습니다.**
+
+## 코드로 10초 만에 이해하기 (PyTorch)
+
+Diffusion Policy의 **학습(노이즈 맞히기)**과 **추론(노이즈 깎아내기)**은 아래처럼 깔끔하게 대칭을 이룹니다.
+
+```python
+import torch
+import torch.nn.functional as F
+
+def diffusion_train_loss(noise_net, obs, clean_actions, alpha_bar):
+    # 1) 정답 행동 덩어리에 무작위 노이즈를 섞음
+    noise = torch.randn_like(clean_actions)
+    k = torch.randint(0, len(alpha_bar), (obs.size(0),))
+    a_bar = alpha_bar[k].view(-1, 1, 1)
+    noisy_actions = a_bar.sqrt() * clean_actions + (1 - a_bar).sqrt() * noise
+    # 2) 카메라 화면(obs)과 오염된 행동을 보고 "얼마나 노이즈가 섞였는지" 맞히기!
+    pred_noise = noise_net(obs, noisy_actions, k)
+    return F.mse_loss(pred_noise, noise)
+
+@torch.no_grad()
+def diffusion_sample(noise_net, obs, shape, K=20, step_size=0.15):
+    actions = torch.randn(shape)                  # 완전한 무작위 노이즈에서 출발
+    for k in reversed(range(K)):                  # K -> 0 반복하며 노이즈를 조금씩 깎아냄
+        actions = actions - step_size * noise_net(obs, actions, k)
+    return actions                                # 충돌 없는 깔끔한 궤적 1개 완성!
+```
 
 ## 한눈에 보는 입출력 치트시트
 

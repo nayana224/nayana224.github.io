@@ -69,9 +69,15 @@ class Pi0FlowScene(Scene):
         ).move_to([3.15, -1.25, 0]))
 
         cap2 = caption_bar("2단계 Flow Matching: 직선 속도장을 따라 소수 스텝만으로 50Hz 연속 동작 뭉치(Chunk) 생성!")
-        self.play(Transform(cap, cap2), FadeIn(fm_lbl), FadeIn(fm_mob), FadeIn(chunk_tag), run_time=0.6)
+        self.wait(1.4)
+        self.play(FadeOut(cap, shift=DOWN * 0.06), run_time=0.22)
+        cap = cap2
+        self.play(FadeIn(cap, shift=UP * 0.06), FadeIn(fm_lbl), FadeIn(fm_mob), FadeIn(chunk_tag), run_time=0.6)
         self.play(t_trk.animate.set_value(1.0), run_time=2.5, rate_func=smooth)
 
         cap3 = caption_bar("결과: OpenVLA(6Hz 이산)의 한계를 돌파해 빨래 개기·양팔 14-DoF 정밀 조작까지 50Hz로 구현!")
-        self.play(Transform(cap, cap3), run_time=0.6)
-        self.wait(2.2)
+        self.wait(1.4)
+        self.play(FadeOut(cap, shift=DOWN * 0.06), run_time=0.22)
+        cap = cap3
+        self.play(FadeIn(cap, shift=UP * 0.06), run_time=0.35)
+        self.wait(2.8)

@@ -34,9 +34,9 @@ class WorldModelsDreamScene(Scene):
         z_tag = T("$z_t$", 16, BLUE).next_to(a_vm, UP, buff=0.06)
         h_tag = T("$z_t, h_t$", 15, PURPLE).next_to(a_mc, UP, buff=0.06)
 
-        # Action feedback arrow from C back to Env (real loop)
-        real_fb = CurvedArrow(c_box.get_bottom() + DOWN * 0.05, env.get_bottom() + DOWN * 0.05, angle=-0.28, color=ORANGE, stroke_width=2.2)
-        real_fb_lbl = T("행동 $a_t$ (실제 환경 상호작용)", 15, ORANGE).next_to(real_fb, DOWN, buff=0.08)
+        # Action feedback arrow routed cleanly BELOW wm_frame so it never grazes V or M boxes
+        real_fb = CurvedArrow(c_box.get_bottom() + DOWN * 0.12, env.get_bottom() + DOWN * 0.12, angle=-0.46, color=ORANGE, stroke_width=2.4)
+        real_fb_lbl = T("행동 $a_t$ (실제 환경 상호작용)", 15, ORANGE).next_to(real_fb, DOWN, buff=0.10)
 
         cap = caption_bar("1단계 월드 모델 학습: V가 장면을 32개 숫자로 압축하고, M이 다음 장면의 확률 분포를 배움")
         self.play(
@@ -54,8 +54,11 @@ class WorldModelsDreamScene(Scene):
         dream_lbl = T("꿈속 훈련 루프: $a_t \\to M \\to \\hat{z}_{t+1} \\to C$ (안전·초고속!)", 16, GREEN).next_to(wm_frame, DOWN, buff=0.22).shift(RIGHT * 1.4)
 
         cap2 = caption_bar("2단계 꿈속 훈련(Training Inside a Dream): 실제 환경을 끄고 M이 만든 가상 꿈속에서 C를 수만 번 훈련!")
+        self.wait(1.4)
+        self.play(FadeOut(cap, shift=DOWN * 0.06), run_time=0.22)
+        cap = cap2
         self.play(
-            Transform(cap, cap2),
+            FadeIn(cap, shift=UP * 0.06),
             env.animate.set_opacity(0.25),
             a_ev.animate.set_opacity(0.18),
             FadeOut(real_fb), FadeOut(real_fb_lbl),
@@ -71,4 +74,4 @@ class WorldModelsDreamScene(Scene):
             self.play(MoveAlongPath(pulse, a_mc), run_time=0.55)
             self.play(MoveAlongPath(pulse, dream_fb), run_time=0.75)
         self.play(FadeOut(pulse), run_time=0.2)
-        self.wait(1.8)
+        self.wait(2.8)

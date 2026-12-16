@@ -50,7 +50,10 @@ class ViTPatchScene(Scene):
         seq = VGroup(cls_tok, *tokens).arrange(RIGHT, buff=0.14).move_to([1.65, 0.55, 0])
 
         cap2 = caption_bar("2단계 일렬 펼치기(Linear Projection) + 맨 앞에 요약 상자 [CLS] 토큰 추가")
-        self.play(Transform(cap, cap2), run_time=0.4)
+        self.wait(1.4)
+        self.play(FadeOut(cap, shift=DOWN * 0.06), run_time=0.22)
+        cap = cap2
+        self.play(FadeIn(cap, shift=UP * 0.06), run_time=0.35)
 
         flying = patches.copy()
         self.play(
@@ -65,7 +68,10 @@ class ViTPatchScene(Scene):
             for i in range(10)
         ])
         cap3 = caption_bar("3단계 위치 번호표(+p0~p9) 부착: 원래 어느 자리 조각이었는지 Transformer에 알려줌")
-        self.play(Transform(cap, cap3), FadeIn(pos_tags, shift=UP * 0.15), run_time=0.8)
+        self.wait(1.4)
+        self.play(FadeOut(cap, shift=DOWN * 0.06), run_time=0.22)
+        cap = cap3
+        self.play(FadeIn(cap, shift=UP * 0.06), FadeIn(pos_tags, shift=UP * 0.15), run_time=0.8)
         self.wait(0.6)
 
         # Transformer Encoder box below + Global attention arcs above
@@ -79,10 +85,13 @@ class ViTPatchScene(Scene):
         arc_lbl = T("1층부터 왼쪽 끝(1) ↔ 오른쪽 끝(9) 직통 Attention!", 16, ORANGE).next_to(arc1, UP, buff=0.06)
 
         cap4 = caption_bar("CNN은 좁은 이웃만 보지만, ViT는 1층부터 전체 화면을 전역 연결 → VLM·VLA 시각 백본 표준!")
+        self.wait(1.4)
+        self.play(FadeOut(cap, shift=DOWN * 0.06), run_time=0.22)
+        cap = cap4
         self.play(
-            Transform(cap, cap4),
+            FadeIn(cap, shift=UP * 0.06),
             Create(down_a), FadeIn(enc_box),
             Create(arc1), Create(arc2), Create(arc3), FadeIn(arc_lbl),
             run_time=1.3,
         )
-        self.wait(2.2)
+        self.wait(2.8)

@@ -48,7 +48,10 @@ class ACTChunkingScene(Scene):
         gt_curve_b = DashedVMobject(VMobject(color=GREEN, stroke_width=2.2).set_points_smoothly(gt_pts_b), num_dashes=22)
 
         cap2 = caption_bar("2단계 Action Chunking: CVAE+Transformer가 한 번에 미래 $k$스텝 행동 뭉치를 통째로 예측!")
-        self.play(Transform(cap, cap2), FadeIn(bot_lbl), Create(gt_curve_b), run_time=0.7)
+        self.wait(1.3)
+        self.play(FadeOut(cap, shift=DOWN * 0.06), run_time=0.22)
+        cap = cap2
+        self.play(FadeIn(cap, shift=UP * 0.06), FadeIn(bot_lbl), Create(gt_curve_b), run_time=0.7)
 
         # Show 3 overlapping chunks (indices 0..3, 1..4, 2..5)
         chunk_cols = [BLUE, PURPLE, YELLOW]
@@ -67,5 +70,8 @@ class ACTChunkingScene(Scene):
         ens_line = VMobject(color=TEAL, stroke_width=4.2).set_points_smoothly(ens_pts)
         ens_tag = T("매끄러운 실행!", 15, TEAL).next_to(ens_pts[-1], RIGHT, buff=0.12)
         cap3 = caption_bar("3단계 Temporal Ensemble: 겹치는 Chunk들을 지수 가중 평균 → 떨림 없이 정밀 양팔 조작 성공!")
-        self.play(Transform(cap, cap3), Create(ens_line), FadeIn(ens_tag), run_time=1.0)
-        self.wait(2.2)
+        self.wait(1.3)
+        self.play(FadeOut(cap, shift=DOWN * 0.06), run_time=0.22)
+        cap = cap3
+        self.play(FadeIn(cap, shift=UP * 0.06), Create(ens_line), FadeIn(ens_tag), run_time=1.0)
+        self.wait(2.8)

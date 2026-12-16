@@ -33,7 +33,9 @@
     <article class="note-article">
       <div class="note-meta">
         {% if page.step %}<span class="step-badge">{{ page.step }}</span>{% endif %}
-        {% if page.date %}<time>{{ page.date | date: "%Y.%m.%d" }}</time>{% endif %}
+        {% unless page.channel contains 'foundations-' %}
+          {% if page.date %}<time>{{ page.date | date: "%Y.%m.%d" }}</time>{% endif %}
+        {% endunless %}
         {% if page.channel_label %}<span class="channel-pill" data-ch="{{ page.channel }}">{{ page.channel_label }}</span>{% endif %}
         {% if page.tags %}
           {% for t in page.tags %}
@@ -120,9 +122,9 @@
       if (h2Count < 4) return;
       var usedIds = {};
       var details = document.createElement('details');
-      details.open = headings.length <= 8;
+      details.open = false;
       var summary = document.createElement('summary');
-      summary.textContent = '목차 (' + headings.length + ')';
+      summary.textContent = '목차 펼쳐보기 (' + headings.length + '개 섹션)';
       var ul = document.createElement('ul');
       headings.forEach(function (h, idx) {
         if (!h.id) {

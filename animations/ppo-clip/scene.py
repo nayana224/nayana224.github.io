@@ -83,6 +83,9 @@ class PPOClipScene(Scene):
         ).move_to([3.3, -2.25, 0]))
 
         cap2 = caption_bar("실수한 행동($A<0$)도 $r=0.80$ 아래로는 더 깎지 않아 기존 잘하던 동작 붕괴를 방지!")
-        self.play(Transform(cap, cap2), FadeIn(dot_r), FadeIn(readout_r), run_time=0.5)
+        self.wait(1.4)
+        self.play(FadeOut(cap, shift=DOWN * 0.06), run_time=0.22)
+        cap = cap2
+        self.play(FadeIn(cap, shift=UP * 0.06), FadeIn(dot_r), FadeIn(readout_r), run_time=0.5)
         self.play(r_trk2.animate.set_value(0.55), run_time=2.2, rate_func=linear)
-        self.wait(2.0)
+        self.wait(2.8)

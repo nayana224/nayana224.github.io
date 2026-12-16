@@ -79,11 +79,14 @@ class SACEntropyScene(Scene):
 
         over_tag = T("거품 과대평가!", 14, RED).next_to(r_bars[0], UP, buff=0.18)
         cap2 = caption_bar("2단계 Double-Q: 두 Critic 중 더 보수적인 최솟값(3.4)만 채택 → 실물 로봇에서도 안정 수렴!")
+        self.wait(1.4)
+        self.play(FadeOut(cap, shift=DOWN * 0.06), run_time=0.22)
+        cap = cap2
         self.play(
-            Transform(cap, cap2),
+            FadeIn(cap, shift=UP * 0.06),
             FadeIn(dq_title), Create(b_line),
             LaggedStart(*[FadeIn(b, shift=UP * 0.2) for b in r_bars], lag_ratio=0.25),
             FadeIn(over_tag),
             run_time=1.3,
         )
-        self.wait(2.2)
+        self.wait(2.8)

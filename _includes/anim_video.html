@@ -1,10 +1,11 @@
+{% assign poster_src = include.poster | default: include.src | replace: '.mp4', '.jpg' %}
 <figure class="anim-figure">
   <div class="anim-header">
     <span class="anim-badge">MANIM ANIMATION</span>
     {% if include.title %}<span class="anim-title">{{ include.title }}</span>{% endif %}
   </div>
   <div class="anim-frame">
-    <video class="anim-video" autoplay loop muted playsinline controls preload="metadata"{% if include.poster %} poster="{{ include.poster }}"{% endif %}>
+    <video class="anim-video" autoplay loop muted playsinline controls preload="metadata" poster="{{ poster_src }}">
       <source src="{{ include.src }}" type="video/mp4">
       브라우저가 HTML5 비디오를 지원하지 않습니다.
     </video>

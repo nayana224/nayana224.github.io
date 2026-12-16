@@ -31,7 +31,10 @@ class DQNReplayScene(Scene):
         q_target = box_label("Target Q-Net ($\\theta^-$)", 2.8, 0.72, PURPLE, 0.18, 17, "일정 주기마다 고정 복사").move_to([0.0, -0.85, 0])
 
         cap2 = caption_bar("2단계 무작위 미니배치 추출: 연속 상관관계를 깨고 과거 경험을 여러 번 재활용!")
-        self.play(Transform(cap, cap2), FadeIn(q_online), FadeIn(q_target), run_time=0.7)
+        self.wait(1.4)
+        self.play(FadeOut(cap, shift=DOWN * 0.06), run_time=0.22)
+        cap = cap2
+        self.play(FadeIn(cap, shift=UP * 0.06), FadeIn(q_online), FadeIn(q_target), run_time=0.7)
 
         # Highlight 3 non-adjacent cards (0, 3, 5) and send arrows
         picked = [cards[0], cards[3], cards[5]]
@@ -76,11 +79,14 @@ class DQNReplayScene(Scene):
         base_line = Line([2.55, base_y, 0], [5.75, base_y, 0], color=GRID, stroke_width=2)
 
         cap3 = caption_bar("3단계 벨만 업데이트: 고정된 Target Net이 주는 목표점(4.6)을 향해 Q(s, 오른쪽) 수렴!")
+        self.wait(1.4)
+        self.play(FadeOut(cap, shift=DOWN * 0.06), run_time=0.22)
+        cap = cap3
         self.play(
-            Transform(cap, cap3),
+            FadeIn(cap, shift=UP * 0.06),
             FadeIn(ax_title), FadeIn(target_eq), Create(base_line),
             Create(tgt_line), FadeIn(tgt_lbl), FadeIn(bars),
             run_time=0.8,
         )
         self.play(t_prog.animate.set_value(1.0), run_time=2.0, rate_func=smooth)
-        self.wait(2.0)
+        self.wait(2.8)
