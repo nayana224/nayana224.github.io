@@ -51,10 +51,10 @@ class UNetSkipScene(Scene):
         self.play(Create(up_arrows[1]), FadeIn(dec2), run_time=0.4)
         self.play(Create(up_arrows[2]), FadeIn(dec1), run_time=0.4)
 
-        # Show blurry blob neatly inside center window (between skip1 y=1.35 and skip2 y=0.15)
-        mask_box = RoundedRectangle(width=2.3, height=0.84, corner_radius=0.1, stroke_color=GRID, fill_color=SURFACE, fill_opacity=0.92).move_to([0, 0.78, 0])
-        blur_circle = Circle(radius=0.28, fill_color=ORANGE, fill_opacity=0.35, stroke_color=ORANGE, stroke_width=6, stroke_opacity=0.4).move_to([0, 0.78, 0])
-        mask_lbl = T("Skip 없음: 경계 흐림", 14, ORANGE).next_to(mask_box, DOWN, buff=0.22)
+        # Show blurry blob + label side-by-side inside center pill (clear of skip1 y=1.35 and skip2 y=0.15)
+        mask_box = RoundedRectangle(width=4.0, height=0.78, corner_radius=0.12, stroke_color=GRID, fill_color=SURFACE, fill_opacity=0.94).move_to([0, 0.75, 0])
+        blur_circle = Circle(radius=0.23, fill_color=ORANGE, fill_opacity=0.35, stroke_color=ORANGE, stroke_width=6, stroke_opacity=0.4).move_to([-1.42, 0.75, 0])
+        mask_lbl = T("Skip 없음: 경계 흐림", 15, ORANGE).move_to([0.36, 0.75, 0])
         self.play(FadeIn(mask_box), FadeIn(blur_circle), FadeIn(mask_lbl), run_time=0.7)
         self.wait(0.8)
 
@@ -75,7 +75,12 @@ class UNetSkipScene(Scene):
         )
 
         # Snap blurry circle into crisp cell boundary
-        sharp_circle = Circle(radius=0.27, fill_color=TEAL, fill_opacity=0.28, stroke_color=GREEN, stroke_width=3.0).move_to([0, 0.78, 0])
-        sharp_lbl = T("Skip 결합: 정밀 경계 복원!", 14, GREEN).next_to(mask_box, DOWN, buff=0.22)
-        self.play(Transform(blur_circle, sharp_circle), Transform(mask_lbl, sharp_lbl), run_time=0.9)
+        sharp_circle = Circle(radius=0.23, fill_color=TEAL, fill_opacity=0.28, stroke_color=GREEN, stroke_width=3.0).move_to([-1.42, 0.75, 0])
+        sharp_lbl = T("Skip 결합: 정밀 경계 복원!", 15, GREEN).move_to([0.36, 0.75, 0])
+        self.play(
+            Transform(blur_circle, sharp_circle),
+            FadeOut(mask_lbl, shift=DOWN * 0.05),
+            run_time=0.45,
+        )
+        self.play(FadeIn(sharp_lbl, shift=UP * 0.05), run_time=0.45)
         self.wait(2.8)
