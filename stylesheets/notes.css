@@ -2186,11 +2186,11 @@ body[data-notes-lang="en"] .ui-en {
 }
 
 /* VS Code Dark+ style code editor blocks */
-.note-content .highlighter-rouge {
+.note-content div.highlighter-rouge {
   margin:24px 0 28px;
 }
 
-.note-content .highlighter-rouge .highlight {
+.note-content div.highlighter-rouge > div.highlight {
   background:transparent;
 }
 
@@ -2326,8 +2326,8 @@ body[data-notes-lang="en"] .ui-en {
   font:13px/1.65 "JetBrains Mono","Fira Code","Cascadia Code",ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Noto Sans KR","Apple SD Gothic Neo",monospace;
 }
 
-.code-window .highlighter-rouge,
-.code-window .highlight {
+.code-window div.highlighter-rouge,
+.code-window div.highlight {
   flex:1 1 auto;
   min-width:0;
   margin:0;
@@ -2337,7 +2337,8 @@ body[data-notes-lang="en"] .ui-en {
   background:transparent;
 }
 
-.code-window pre {
+.code-window pre,
+.code-window pre.highlight {
   flex:1 1 auto;
   min-width:0;
   margin:0;
@@ -2465,7 +2466,8 @@ body[data-notes-lang="en"] .ui-en {
     padding:12px 8px 12px 6px;
     font-size:12px;
   }
-  .code-window pre {
+  .code-window pre,
+  .code-window pre.highlight {
     padding:12px 14px;
     font-size:12px;
   }

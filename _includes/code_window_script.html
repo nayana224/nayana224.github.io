@@ -4,11 +4,11 @@
     if (!content) return;
 
     var blocks = [];
-    Array.prototype.slice.call(content.querySelectorAll('.highlighter-rouge')).forEach(function (el) {
-      blocks.push(el);
+    Array.prototype.slice.call(content.querySelectorAll('div.highlighter-rouge')).forEach(function (el) {
+      if (el.querySelector('pre')) blocks.push(el);
     });
     Array.prototype.slice.call(content.querySelectorAll('pre')).forEach(function (pre) {
-      if (!pre.closest('.highlighter-rouge') && !pre.closest('.code-window')) {
+      if (!pre.closest('div.highlighter-rouge') && !pre.closest('.code-window')) {
         blocks.push(pre);
       }
     });
