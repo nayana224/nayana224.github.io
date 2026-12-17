@@ -191,7 +191,7 @@ $$F(x) = \sum_k c_k \, \sigma\!\left(\sum_{i=1}^n w_{ik} x_i + b_k\right)$$
 #### 2) L1 vs L2 Regularization (가중치 벌점)
 가중치가 커질수록 입력의 작은 변화에도 출력이 민감하게 흔들리므로, 손실 함수에 가중치 크기 벌점($$\lambda$$)을 더합니다.
 
-- **L1 Regularization (Lasso)**: $$C_{L1} = C + \frac{\lambda}{N}\sum_i |w_i|$$ → 불필요한 작은 가중치를 **정확히 0**으로 만들어 희소성(feature selection)을 유도.
+- **L1 Regularization (Lasso)**: $$C_{L1} = C + \frac{\lambda}{N}\sum_i \lvert w_i \rvert$$ → 불필요한 작은 가중치를 **정확히 0**으로 만들어 희소성(feature selection)을 유도.
 - **L2 Regularization (Ridge / Weight Decay)**: $$C_{L2} = C + \frac{\lambda}{2N}\sum_i w_i^2$$ → 업데이트 식이 $$w_i(t+1) = \left(1 - \frac{\eta\lambda}{N}\right)w_i(t) - \eta\frac{\partial C}{\partial w_i}$$가 되어 매 스텝 가중치를 일정 비율로 부드럽게 감쇠.
 
 #### 3) 입력 전처리: Normalization vs Standardization
@@ -477,13 +477,15 @@ RNN/LSTM의 시간축 연결에 매 스텝 다른 일반 Dropout을 걸면 장�
 
 ### 5.2 Variational Auto-Encoder (VAE)와 Reparameterization Trick
 
-일반 AE는 입력 $$x$$를 잠재 공간의 **단일 점 $$z$$**로 매핑해 잠재 공간이 불규칙하게 흩어져 있어, 임의의 점을 뽑아 새 데이터를 생성하기 어렵습니다. **VAE**는 인코더가 입력 $$x$$를 **확률 분포의 평균 $$\mu_x$$와 표준편차 $$\sigma_x$$**로 출력해 근사 사후분포 $$q_\phi(z|x) = \mathcal{N}(\mu_x, \sigma_x^2)$$를 학습하는 **생성 모델**입니다.
+일반 AE는 입력 $$x$$를 잠재 공간의 **단일 점 $$z$$**로 매핑해 잠재 공간이 불규칙하게 흩어져 있어, 임의의 점을 뽑아 새 데이터를 생성하기 어렵습니다. **VAE**는 인코더가 입력 $$x$$를 **확률 분포의 평균 $$\mu_x$$와 표준편차 $$\sigma_x$$**로 출력해 근사 사후분포 $$q_\phi(z \mid x) = \mathcal{N}(\mu_x, \sigma_x^2)$$를 학습하는 **생성 모델**입니다.
 
 #### VAE의 두 가지 목표와 손실 함수
 1. **원본 복원 (Reconstruction)**: 디코더가 샘플링된 $$z$$로부터 원본 $$x$$를 잘 복원하도록 유도.
-2. **잠재 공간 정돈 (Regularization)**: 사후분포 $$q_\phi(z|x)$$가 기준 분포 $$\mathcal{N}(0, I)$$에서 너무 벗어나지 않도록 **KL Divergence**로 규제해 매끄럽게 샘플링 가능한 공간을 만듭니다.
+2. **잠재 공간 정돈 (Regularization)**: 사후분포 $$q_\phi(z \mid x)$$가 기준 분포 $$\mathcal{N}(0, I)$$에서 너무 벗어나지 않도록 **KL Divergence**로 규제해 매끄럽게 샘플링 가능한 공간을 만듭니다.
 
-$$D_{KL}(P \,\|\, Q) = \int p(x)\log\frac{p(x)}{q(x)}\,dx, \qquad L_{\text{VAE}} = L_{\text{recon}}(\hat{y}, x) + \beta \, D_{KL}\!\left(\mathcal{N}(\mu_x, \sigma_x^2) \,\|\, \mathcal{N}(0, I)\right)$$
+$$D_{KL}(P \,\parallel\, Q) = \int p(x)\log\frac{p(x)}{q(x)}\,dx$$
+
+$$L_{\text{VAE}} = L_{\text{recon}}(\hat{y}, x) + \beta \, D_{KL}\!\left(\mathcal{N}(\mu_x, \sigma_x^2) \,\parallel\, \mathcal{N}(0, I)\right)$$
 
 - $$\beta$$가 작으면 복원 품질에 집중하고, $$\beta$$가 크면 잠재 분포 정돈(정규화)에 더 집중합니다.
 
