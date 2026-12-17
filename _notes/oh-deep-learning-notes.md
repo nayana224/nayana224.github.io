@@ -1,0 +1,527 @@
+---
+layout: note
+title: "딥러닝 핵심 이론 총정리 — DNN·최적화·CNN·RNN/LSTM·Attention·VAE"
+date: 2026-09-26
+library_type: concept
+blog_category: "Research"
+category: Concepts & Theory
+category_ko: 개념 & 이론
+category_en: Concepts & Theory
+topic: Deep Learning
+topic_ko: Deep Learning
+topic_en: Deep Learning
+summary: "고려대학교 오승상 교수님 딥러닝 강의(1~37강) 필기와 교재를 바탕으로 순전파·역전파, 최적화·정규화·BatchNorm·초기화, CNN 아키텍처, RNN·BPTT·LSTM·Attention, Auto-Encoder·VAE까지 딥러닝의 핵심 원리와 수식을 한 편으로 정제해 정리합니다."
+source_language: ko
+---
+
+<div class="note-callout note-callout-primary">
+  <strong>글의 범위와 출처</strong>
+  <p>고려대학교 수학과·데이터과학과 오승상 교수님의 <b>딥러닝 강의(1~37강, OhDeepLearning.pdf)</b>를 수강하며 직접 정리한 68쪽 필기 노트를 개념의 흐름과 수식이 한눈에 읽히도록 재구성·정제한 기록입니다. 기초 신경망의 수학적 원리에서 출발해 CNN, 시퀀스 모델(RNN·LSTM·Attention), 생성 모델의 출발점인 VAE까지 5개 파트로 이어집니다.</p>
+</div>
+
+<div class="concept-grid">
+  <div class="concept-card"><span class="concept-kicker">PART 1 · 1~10강</span><h3>DNN과 역전파</h3><p>Perceptron, 순전파 행렬식, 손실함수, 경사하강법, Chain Rule, 기울기 소실, 보편 근사 정리</p></div>
+  <div class="concept-card"><span class="concept-kicker">PART 2 · 11~18강</span><h3>최적화와 일반화</h3><p>활성화 함수, Momentum~Adam, Bias-Variance, Dropout, L1/L2, BatchNorm, 가중치 초기화</p></div>
+  <div class="concept-card"><span class="concept-kicker">PART 3 · 19~26강</span><h3>CNN과 비전 구조</h3><p>Convolution, Kernel vs Filter, VGG·Inception·ResNet·SENet, Dilated/Depthwise Conv, U-Net</p></div>
+  <div class="concept-card"><span class="concept-kicker">PART 4 · 27~33강</span><h3>RNN · LSTM · Attention</h3><p>TDNN vs RNN, BPTT·Truncated BPTT, Stateful, LSTM/GRU, Visual Attention, Attention LSTM</p></div>
+</div>
+
+> **Part 5 (34~37강)**에서는 비지도 표현 학습의 기초인 **Auto-Encoder(AE)**(PCA 비교, Tied Weight, Denoising, Stacked AE)와 확률적 생성 모델의 출발점인 **Variational Auto-Encoder(VAE)**(KL Divergence, Reparameterization Trick)까지 마무리합니다.
+
+---
+
+## Part 1. 딥러닝 기초와 신경망의 학습 원리
+
+### 1.1 AI · ML · DL과 학습의 세 갈래
+
+- **AI (Artificial Intelligence)**: 사람 수준의 지능적 작업을 수행하는 기계를 만드는 분야(1956년 다트머스 회의에서 출발).
+- **ML (Machine Learning)**: 규칙을 사람이 직접 코딩하지 않고, 데이터와 알고리즘을 통해 기계가 패턴을 학습하게 하는 접근.
+- **DL (Deep Learning)**: 깊은 인공신경망(Deep Neural Network)을 이용해 원시 데이터에서 저수준 → 고수준 특징(feature)을 계층적으로 자동 추출하는 ML 기법.
+
+| 학습 유형 | 데이터 형태 | 핵심 목표 | 대표 과제 |
+| :--- | :--- | :--- | :--- |
+| **지도학습 (Supervised)** | 입력 $$x$$ + 정답(label) $$y$$ | 입력과 정답 사이의 함수 $$f$$ 학습 | 회귀(Regression), 분류(Classification) |
+| **비지도학습 (Unsupervised)** | label 없는 입력 $$x$$ | 데이터의 숨은 구조·패턴 파악 | 군집화(Clustering), 차원 축소(AE) |
+| **강화학습 (Reinforcement)** | 환경과의 상호작용 | 상태(state)별 행동(action)으로 누적 보상(reward)을 극대화하는 정책(policy) 학습 | 게임, 로봇 제어 |
+
+---
+
+### 1.2 Perceptron, XOR 문제, 그리고 MLP → DNN
+
+**Perceptron**(Frank Rosenblatt, 1957)은 입력 벡터 $$x = (x_1, \dots, x_K)^T$$에 가중치 $$w$$를 곱해 더한 뒤(선형 결합), 비선형 활성화 함수 $$\sigma$$를 통과시켜 출력 $$\hat{y}$$를 만드는 가장 작은 뉴런 단위입니다.
+
+$$\hat{y} = \sigma(z) = \sigma\!\left(\sum_{i=1}^{K} w_i x_i + b\right) = \sigma(w^T x + b)$$
+
+- **XOR 문제 (1차 AI 겨울)**: 단일 Perceptron은 공간을 **직선 하나**로만 나눌 수 있어 XOR처럼 선형 분리가 불가능한 데이터를 풀지 못했습니다(Minsky & Papert, 1969).
+- **MLP (Multilayer Perceptron)**: 입력층과 출력층 사이에 여러 은닉층(hidden layer)을 두고 각 노드에 **비선형 활성화 함수**를 적용하면 비선형 경계를 만들어 XOR 문제를 해결할 수 있습니다.
+- **DNN (Deep Neural Network)**: 은닉층을 깊게 쌓은 신경망입니다. 앞쪽 층의 단순한 특징(선·모서리)을 뒤쪽 층에서 조합해 복잡한 개념을 표현할 수 있어, 같은 파라미터 수라도 넓고 얕은 망(Shallow)보다 **깊은 망(Deep)**이 훨씬 강력합니다.
+
+---
+
+### 1.3 순전파(Forward Pass)와 행렬 표기 규칙
+
+층이 $$L$$개인 DNN에서 $$l$$번째 층의 출력 벡터 $$a^{(l)}$$는 이전 층 출력에 가중치 행렬 $$W^{(l)}$$을 곱하고 편향 $$b^{(l)}$$을 더한 뒤 비선형 활성화 함수 $$\sigma$$를 거쳐 계산됩니다.
+
+$$z^{(l)} = W^{(l)} a^{(l-1)} + b^{(l)}, \qquad a^{(l)} = \sigma\!\left(z^{(l)}\right)$$
+
+$$\hat{y} = f(x) = \sigma\!\left(W^{(L)} \cdots \sigma\!\left(W^{(2)} \sigma\!\left(W^{(1)} x + b^{(1)}\right) + b^{(2)}\right) \cdots + b^{(L)}\right)$$
+
+> **가중치 첨자 규칙 $$w_{jk}^{(l)}$$**: 위첨자 $$(l)$$은 몇 번째 층인지, 아래첨자 $$j$$는 **도착 노드(destination)**, $$k$$는 **출발 노드(source)** 인덱스입니다. 덕분에 $$z^{(l)} = W^{(l)} a^{(l-1)} + b^{(l)}$$ 행렬 곱이 깔끔하게 맞아떨어집니다. (예: 입력 3개 → 1번째 은닉층 노드 2개라면 $$W^{(1)} \in \mathbb{R}^{2 \times 3}$$)
+
+다중 분류의 출력층에서는 보통 **Softmax**를 사용해 각 클래스의 원시 점수(logit) $$z_i$$를 총합이 1인 확률 분포로 바꿉니다.
+
+$$\hat{y}_i = \operatorname{softmax}(z)_i = \frac{e^{z_i}}{\sum_j e^{z_j}}$$
+
+일반 Sigmoid는 각 노드가 독립적으로 0~1 값을 내므로 여러 클래스가 동시에 높은 값을 가질 수 있지만, Softmax는 상대적인 크기를 경쟁시켜 **“어느 클래스일 확률이 가장 높은가”**를 확률 분포로 표현합니다.
+
+---
+
+### 1.4 손실 함수(Cost)와 경사하강법(Gradient Descent)
+
+신경망의 모든 학습 가능한 파라미터를 $$\theta = \{W^1, b^1, \dots, W^L, b^L\}$$이라 할 때, 전체 데이터 $$N$$개에 대한 오차 합을 **Total Cost** $$C(\theta) = \sum_{n=1}^{N} L^n(\theta)$$로 정의하고 이를 최소화하는 최적 파라미터 $$\theta^*$$를 찾습니다.
+
+- **Derivative vs Gradient**: Derivative는 변수 **하나**에 대한 순간 변화율(스칼라)이고, Gradient $$\nabla_\theta C(\theta)$$는 모든 파라미터 각각에 대한 편미분을 모아 놓은 **벡터**로, 함수값이 가장 가파르게 증가하는 방향을 가리킵니다.
+- 따라서 음의 기울기 방향 $$- \nabla_\theta C(\theta^t)$$에 학습률(learning rate) $$\eta$$를 곱해 반복 이동합니다.
+
+$$\theta^{t+1} = \theta^t - \eta \nabla_\theta C(\theta^t)$$
+
+#### 경사하강법 3가지 변형 비교
+
+| 방식 | 1회 업데이트에 쓰는 데이터 | 장점 | 단점 |
+| :--- | :--- | :--- | :--- |
+| **Batch GD** | 전체 훈련 데이터 $$N$$개 | 기울기가 정확하고 안정적 수렴 | 메모리 소모 크고 1 step이 매우 느림 |
+| **SGD (Stochastic GD)** | 무작위 샘플 1개 | 업데이트가 매우 빠름, 온라인 학습 가능 | 샘플 1개 노이즈에 가중치가 심하게 진동 |
+| **Mini-batch GD** | 무작위 묶음(batch size $$m$$개) | 빠른 GPU 병렬 연산 + 노이즈 완화(실무 표준) | Batch size가 추가 하이퍼파라미터 |
+
+- **용어 정리**: `Batch size`(1회 기울기 계산에 쓰는 샘플 수), `Iteration`(파라미터 1회 업데이트), `Epoch`(전체 훈련 데이터를 1바퀴 모두 사용한 단위). 예: 데이터 10,000개, batch size 100 → 1 epoch = 100 iterations.
+
+---
+
+### 1.5 역전파(Backpropagation)와 기울기 소실(Vanishing Gradient)
+
+수백만 개의 파라미터에 대한 편미분 $$\frac{\partial C}{\partial w}$$를 효율적으로 구하는 알고리즘이 **역전파(Backpropagation)**이며, 수학적 핵심은 **연쇄 법칙(Chain Rule)**입니다.
+
+![단일 층 역전파 계산 그래프와 Chain Rule 유도](/images/blog/oh-dl-backprop.png)
+
+> *출처: 고려대학교 오승상 교수님 딥러닝 강의 (OhDeepLearning.pdf, p.29)*
+
+단일 층(Sigmoid + MSE $$C = \frac{1}{2}\sum_n (\hat{y}^n - y^n)^2$$)에서 가중치 $$w_i$$의 기울기는 결국 입력·출력·정답의 **단순한 사칙연산**으로 정리됩니다.
+
+$$\frac{\partial C}{\partial w_i} = \sum_{n=1}^{N} \frac{\partial z^n}{\partial w_i} \frac{d\hat{y}^n}{dz^n} \frac{\partial C}{\partial \hat{y}^n} = \sum_{n=1}^{N} x_i^n \, \hat{y}^n (1 - \hat{y}^n)(\hat{y}^n - y^n)$$
+
+다층 신경망($$w_{ij} \to z_j \to \hat{y}_j \to z_k \to \hat{y}_k \to C$$)으로 확장하면 뒷층에서 넘어온 오차 신호를 받아 각 층의 국소 미분을 연쇄적으로 곱합니다.
+
+$$\frac{\partial C}{\partial w_{ij}} = \sum_n x_i^n \, \frac{d\hat{y}_j^n}{dz_j^n} \sum_k w_{jk} \frac{d\hat{y}_k^n}{dz_k^n} \frac{\partial C}{\partial \hat{y}_k^n}$$
+
+#### 왜 Sigmoid 깊은 망에서 기울기 소실이 발생하는가?
+
+- Sigmoid의 출력은 $$0 < \sigma(z) < 1$$이므로 도함수 $$\sigma'(z) = \sigma(z)(1-\sigma(z))$$는 아무리 커도 최댓값이 **$$0.25$$**($$\sigma(z)=0.5$$일 때)를 넘지 못합니다.
+- 예컨대 층마다 $$\sigma'(z) \approx 0.2$$라면 5층만 거슬러 올라가도 $$0.2^5 = 0.00032$$, 10층이면 $$0.2^{10} \approx 10^{-7}$$로 기울기가 사라집니다.
+- **치명적인 이유**: 앞쪽 층이 먼저 엣지·모양 같은 기초 특징을 잘 뽑아야 뒤쪽 층이 의미 있는 조합을 학습할 수 있는데, 정작 앞쪽 층일수록 역전파 경로가 길어 기울기가 0에 가까워져 거의 랜덤 상태로 멈춰 버립니다(2차 AI 겨울).
+- **2가지 돌파구**: ① 양수 영역 미분값이 항상 **1**인 **ReLU** 활성화 함수(Hinton, 2010), ② 곱셈 사슬에 **덧셈 지름길($$+1$$)**을 열어주는 **ResNet Skip Connection**(2015).
+
+---
+
+### 1.6 회귀 vs 이진 분류 vs 다중 분류
+
+| 문제 유형 | 출력층 활성화 | 손실 함수 (Loss) | 핵심 수식 |
+| :--- | :--- | :--- | :--- |
+| **선형 회귀 (Linear Regression)** | 없음 (항등) | MSE | $$C = \frac{1}{2N}\sum_{n=1}^N (W^T x^n - y^n)^2$$ |
+| **이진 분류 (Logistic Regression)** | Sigmoid $$\sigma(z)$$ | Binary Cross-Entropy (BCE) | $$CE = -\frac{1}{N}\sum_{n=1}^N \bigl[y^n \log \hat{y}^n + (1-y^n)\log(1-\hat{y}^n)\bigr]$$ |
+| **다중 분류 (Softmax Classification)** | Softmax | Categorical Cross-Entropy (CCE) | $$CCE = -\frac{1}{N}\sum_{n=1}^N \sum_{j=1}^K y_j^n \log \hat{y}_j^n$$ |
+
+> **Q. 이진 분류도 확률인데 왜 Softmax 대신 Sigmoid를 쓰나?**
+> 클래스가 2개($$\{0, 1\}$$)일 때는 양성 확률 $$p = \sigma(z)$$ 하나만 알면 음성 확률은 자동으로 $$1-p$$이므로 Sigmoid 하나로 충분합니다. 클래스가 3개 이상일 때만 Softmax와 One-hot label을 사용합니다.
+
+---
+
+### 1.7 보편 근사 정리(Universal Approximation Theorem)와 Deep의 힘
+
+**Cybenko–Hornik–Funahashi 정리**에 따르면, **단 하나의 은닉층**과 비선형 활성화 함수만 있어도 은닉 노드 수가 충분히 많다면 $$[0, 1]^n$$ 위의 임의의 연속 함수 $$F(x)$$를 원하는 정밀도로 근사할 수 있습니다.
+
+$$F(x) = \sum_k c_k \, \sigma\!\left(\sum_{i=1}^n w_{ik} x_i + b_k\right)$$
+
+- **직관적 이해**: Sigmoid에서 가중치 $$w$$를 매우 크게 키우면(예: $$\sigma(100(x - 0.4))$$) 특정 위치 $$s = -b/w$$에서 뚝 끊기는 **계단 함수(step function)**가 되고, 계단 함수 두 개를 빼면 원하는 구간·높이의 **사각 기둥(bump function)**을 만들 수 있습니다. 이런 기둥을 촘촘히 합치면 어떤 연속 곡선도 근사할 수 있습니다.
+- **그럼 왜 Shallow 대신 Deep을 쓰나?**: 이론상 1층으로 가능해도 현실에서는 기하급수적으로 많은 노드가 필요합니다. 같은 **75개 가중치**를 쓰더라도 `4→15→1`(Shallow)은 경로 15개·비선형성 2회인 반면, `4→5→5→5→1`(Deep)은 경로 **125개·비선형성 4회**로 표현력이 압도적으로 높습니다.
+- **Hinton의 핵심 결론**: 깊은 망을 실제로 학습시키려면 ① 무작정 랜덤 초기화하지 말고 적절한 **가중치 초기화**(Xavier/He)를 쓰고, ② Sigmoid 대신 **ReLU** 계열 비선형 함수를 써야 합니다.
+
+---
+
+## Part 2. 학습 최적화와 일반화 기법
+
+### 2.1 활성화 함수(Activation Functions) 총정리
+
+| 활성화 함수 | 출력 범위 | 핵심 성질 및 수식 | 주로 쓰는 이유 / 주의점 |
+| :--- | :--- | :--- | :--- |
+| **Sigmoid** | $$(0, 1)$$ | $$\sigma(z)=\frac{1}{1+e^{-z}}$$, $$\sigma'=\sigma(1-\sigma)$$ | 이진 분류 출력·LSTM Gate / 깊은 은닉층에서는 기울기 소실 |
+| **tanh** | $$(-1, 1)$$ | $$2\sigma(2z)-1$$, 0 중심 대칭 | 음수·양수 부호 표현이 필요한 RNN/LSTM state·candidate |
+| **ReLU** | $$[0, \infty)$$ | $$\max(0, z)$$, 양수 기울기 $$=1$$ | 은닉층 표준 / 음수 영역이 0으로 굳는 **Dying ReLU**(일종의 thinner network 효과) |
+| **Leaky ReLU** | $$(-\infty, \infty)$$ | 음수에도 작은 기울기(예: $$0.01z$$) 유지 | Dying ReLU 완화 |
+| **GELU** | $$(-\infty, \infty)$$ | 입력 크기에 따라 부드럽게 통과 | Transformer 계열 표준 활성화 |
+| **Maxout** | $$(-\infty, \infty)$$ | $$\max_{j=1..k}(w_{ij}^T x + b_{ij})$$ | ReLU의 일반화, 파라미터가 $$k$$배 증가 |
+| **Softmax** | 각 $$(0,1)$$, 합 $$=1$$ | $$e^{z_i} / \sum_j e^{z_j}$$ | 다중 분류 출력, Attention weight 계산 |
+
+---
+
+### 2.2 Learning Rate와 Gradient Descent Optimizer 진화
+
+학습률 $$\eta$$가 너무 작으면 수렴이 한없이 느리고, 너무 크면 최솟값을 뛰어넘어 발산합니다. 단순 SGD는 좁고 긴 골짜기(ravine)에서 경사면 사이를 좌우로 진동하며 느리게 내려가므로, 이를 해결하기 위해 Optimizer가 발전했습니다.
+
+| Optimizer | 핵심 아이디어 | 업데이트 규칙 | 장단점 |
+| :--- | :--- | :--- | :--- |
+| **Momentum** | 이전 이동 방향(관성 $$v^t$$)을 $$\gamma \approx 0.9$$만큼 유지 | $$v^{t+1} = \gamma v^t - \eta \nabla C$$<br>$$\theta^{t+1} = \theta^t + v^{t+1}$$ | 진동 억제 + 중요 방향 가속, 작은 local minimum 탈출 |
+| **AdaGrad** | 파라미터별 과거 기울기 제곱합 $$G^t$$로 학습률 자동 조절 | $$\theta^{t+1} = \theta^t - \frac{\eta}{\sqrt{G^t + \epsilon}}\nabla C$$ | 희소(sparse) 피처에 강함 / $$G^t$$가 계속 누적돼 후반 학습 정체 |
+| **RMSProp** | 누적 합 대신 최근 기울기 제곱의 **지수 이동 평균** 사용 | $$G^t = \gamma G^{t-1} + (1-\gamma)(\nabla C)^2$$ | AdaGrad의 학습률 0 수렴 문제 해결 |
+| **Adam** | **Momentum(1차 모멘트) + RMSProp(2차 모멘트) + 초기 편향 보정** | $$\hat{m} = \frac{m^{t+1}}{1-\beta_1^{t+1}}, \; \hat{G} = \frac{G^{t+1}}{1-\beta_2^{t+1}}$$<br>$$\theta^{t+1} = \theta^t - \eta \frac{\hat{m}}{\sqrt{\hat{G} + \epsilon}}$$ | 대부분 딥러닝 과제의 기본 선택($$\beta_1=0.9, \beta_2=0.999, \epsilon=10^{-8}$$) |
+
+---
+
+### 2.3 데이터 분할, Bias–Variance Tradeoff, 그리고 과적합 방지
+
+- **데이터 분할**: 무작위 셔플 후 **Training set**(가중치 학습), **Validation set**(학습률·층 수·구조 등 하이퍼파라미터 선택), **Test set**(최종 일반화 성능 평가)으로 나눕니다. 데이터가 적으면 **$$k$$-fold Cross-Validation**으로 $$k$$개 분할을 번갈아 검증에 활용합니다.
+- **Bias vs Variance**:
+  - **High Bias (Underfitting)**: 모델이 너무 단순해 평균 예측 자체가 정답과 멀어짐.
+  - **High Variance (Overfitting)**: 모델이 너무 복잡해 훈련 데이터의 **노이즈**까지 외워버려 데이터가 조금만 바뀌어도 예측이 요동침.
+
+#### 1) Dropout (Hinton, 2012)
+- 훈련 시 매 미니배치마다 각 은닉 노드를 확률 $$p$$로 무작위 제거해 노드끼리 지나치게 의존하는 **공동 적응(Co-adaptation)**을 막습니다.
+- 노드가 $$N$$개면 이론상 $$2^N$$개의 부분 네트워크를 하나의 가중치로 공유 학습하는 **암묵적 앙상블** 효과가 생깁니다.
+- **테스트 시**: Dropout을 끄고 모든 노드를 쓰되, 훈련 시와 기댓값 스케일을 맞추기 위해 가중치에 유지 확률 $$(1 - p)$$를 곱합니다(현대 프레임워크는 훈련 시 $$1/(1-p)$$로 미리 나누는 Inverted Dropout을 사용).
+
+#### 2) L1 vs L2 Regularization (가중치 벌점)
+가중치가 커질수록 입력의 작은 변화에도 출력이 민감하게 흔들리므로, 손실 함수에 가중치 크기 벌점($$\lambda$$)을 더합니다.
+
+- **L1 Regularization (Lasso)**: $$C_{L1} = C + \frac{\lambda}{N}\sum_i |w_i|$$ → 불필요한 작은 가중치를 **정확히 0**으로 만들어 희소성(feature selection)을 유도.
+- **L2 Regularization (Ridge / Weight Decay)**: $$C_{L2} = C + \frac{\lambda}{2N}\sum_i w_i^2$$ → 업데이트 식이 $$w_i(t+1) = \left(1 - \frac{\eta\lambda}{N}\right)w_i(t) - \eta\frac{\partial C}{\partial w_i}$$가 되어 매 스텝 가중치를 일정 비율로 부드럽게 감쇠.
+
+#### 3) 입력 전처리: Normalization vs Standardization
+나이(20~60)와 연봉(수천만 원)처럼 피처 스케일이 다르면 손실 등고선이 납작한 타원이 되어 경사하강법이 심하게 지그재그로 움직입니다.
+- **Normalization (Min-Max)**: $$x' = \frac{x - \min(x)}{\max(x) - \min(x)} \in [0, 1]$$
+- **Standardization (Z-score)**: $$x' = \frac{x - \mu}{\sigma}$$ (평균 0, 표준편차 1) → 분포 형태를 유지하며 **이상치(outlier)에 더 강인**합니다.
+
+---
+
+### 2.4 Batch Normalization (BN)
+
+앞쪽 층의 가중치가 업데이트되면 뒤쪽 층으로 들어오는 입력 분포가 매 스텝 흔들립니다(**Internal Covariate Shift**). 특히 Sigmoid 같은 포화(saturating) 활성화 함수는 입력 스케일이 커지면 곧장 평평한 포화 구간에 빠져 기울기가 죽어버립니다.
+
+![Batch Normalization 변환 알고리즘과 노드 적용 위치](/images/blog/oh-dl-bn.png)
+
+> *출처: 고려대학교 오승상 교수님 딥러닝 강의 (OhDeepLearning.pdf, p.69)*
+
+BN은 미니배치 단위로 활성화 값을 정규화한 뒤, 각 노드마다 학습 가능한 **scale $$\gamma$$와 shift $$\beta$$**를 적용해 네트워크가 작업에 가장 유리한 분포를 스스로 복원하게 합니다.
+
+1. 미니배치 통계량: $$\mu_B = \frac{1}{m}\sum_{i=1}^m x_i, \quad \sigma_B^2 = \frac{1}{m}\sum_{i=1}^m (x_i - \mu_B)^2$$
+2. 정규화: $$\hat{x}_i = \frac{x_i - \mu_B}{\sqrt{\sigma_B^2 + \epsilon}}$$
+3. Scale & Shift: $$y_i = \gamma \hat{x}_i + \beta$$ (초기값 보통 $$\gamma=1, \beta=0$$)
+
+- **학습 vs 추론의 핵심 차이**: 추론 시에는 샘플 1개가 들어올 수도 있으므로 현재 배치 통계량을 쓰지 않고, 훈련 중 **지수 이동 평균(EMA, 보통 $$\delta = 0.99$$)**으로 누적해 둔 `running mean`과 `running variance`를 고정 사용해 단순한 1차 선형(Affine) 변환으로 계산합니다.
+- 즉, BN은 노드당 **학습 파라미터 2개($$\gamma, \beta$$)**와 **비학습 통계량 2개($$E[x], \operatorname{Var}[x]$$)**를 가집니다. 큰 학습률을 쓸 수 있게 해주고, 초기화 민감도를 낮추며 자체적인 정규화 효과도 제공합니다.
+
+```python
+import torch
+import torch.nn as nn
+
+class SimpleBatchNorm1d(nn.Module):
+    def __init__(self, dim, momentum=0.01, eps=1e-5):
+        super().__init__()
+        self.gamma = nn.Parameter(torch.ones(dim))      # 학습 파라미터: scale
+        self.beta = nn.Parameter(torch.zeros(dim))      # 학습 파라미터: shift
+        self.register_buffer("run_mean", torch.zeros(dim))
+        self.register_buffer("run_var", torch.ones(dim))
+        self.momentum, self.eps = momentum, eps
+
+    def forward(self, x):
+        if self.training:
+            mean = x.mean(dim=0)
+            var = x.var(dim=0, unbiased=False)
+            self.run_mean = (1 - self.momentum) * self.run_mean + self.momentum * mean
+            self.run_var = (1 - self.momentum) * self.run_var + self.momentum * var
+        else:
+            mean, var = self.run_mean, self.run_var     # 추론 시 고정 통계량 사용
+        x_hat = (x - mean) / torch.sqrt(var + self.eps)
+        return self.gamma * x_hat + self.beta
+```
+
+---
+
+### 2.5 가중치 초기화 (Weight Initialization)
+
+- **Zero / Same 초기화 금지**: 모든 노드가 똑같은 출력과 기울기를 갖게 되어(대칭성) 층을 아무리 넓혀도 노드 1개짜리와 다를 바 없이 학습이 실패합니다.
+- **핵심 아이디어**: 한 노드로 들어오는 입력 연결 수 $$n_{\text{in}}$$이 많을수록 각 가중치의 분산을 줄여, 층을 거쳐도 활성화 값의 분산이 폭발하거나 0으로 죽지 않게 맞춥니다.
+
+| 초기화 방식 | 권장 활성화 함수 | 정규분포 $$N(0, \sigma^2)$$ | 균등분포 $$U[-a, a]$$ |
+| :--- | :--- | :--- | :--- |
+| **LeCun** | SELU 계열 | $$\sigma = \sqrt{\frac{1}{n_{\text{in}}}}$$ | $$a = \sqrt{\frac{1}{n_{\text{in}}}}$$ *(표준은 $$\sqrt{\frac{3}{n_{\text{in}}}}$$)* |
+| **Xavier (Glorot)** | Sigmoid, tanh | $$\sigma = \sqrt{\frac{2}{n_{\text{in}} + n_{\text{out}}}}$$ | $$a = \sqrt{\frac{6}{n_{\text{in}} + n_{\text{out}}}}$$ |
+| **He (Kaiming)** | ReLU 계열 | $$\sigma = \sqrt{\frac{2}{n_{\text{in}}}}$$ | $$a = \sqrt{\frac{6}{n_{\text{in}}}}$$ |
+
+> **왜 He 초기화 분자에 2가 붙나?** ReLU는 음수 절반을 0으로 잘라 분산이 반토막 나므로, 분산을 유지하기 위해 초기 가중치 분산에 2배를 보상합니다.
+
+---
+
+## Part 3. 컴퓨터 비전의 핵심, CNN과 현대 아키텍처
+
+### 3.1 왜 이미지에 MLP 대신 CNN을 쓰는가?
+
+이미지를 1차원으로 펼쳐 MLP에 넣으면 ① 파라미터가 폭증하고($$1000\times 1000$$ 이미지 + 은닉노드 $$10{,}000$$개 = **$$10^{10}$$개**), ② 픽셀 간 공간적 인접성(locality)이 깨지며, ③ 물체가 몇 픽셀만 이동해도 완전히 다른 입력으로 취급됩니다.
+
+CNN은 두 가지 핵심 성질로 이를 해결합니다.
+1. **Weight Sharing (가중치 공유)**: 작은 필터(예: $$3\times 3$$) 하나를 이미지 전체에 슬라이딩하며 재사용해, 이미지 해상도와 무관하게 파라미터 수를 극적으로 줄입니다(위 예시에서 $$10^{10} \to 10^4$$개).
+2. **Translation Invariance (평행이동 불변성)**: Convolution과 Max Pooling을 거치면 물체가 위치·크기·왜곡이 조금 변해도 비슷한 특징을 안정적으로 검출합니다.
+
+---
+
+### 3.2 Convolution 연산, Kernel vs Filter, 출력 크기 공식
+
+> **가장 자주 헷갈리는 구분**:
+> - **Kernel**: 공간적 창의 2D 크기(예: $$3\times 3$$).
+> - **Filter**: 입력 채널 전체를 감싸는 하나의 완전한 3D 가중치 묶음(예: 입력이 RGB 3채널이면 필터 1개의 실제 shape은 $$3\times 3\times 3$$).
+> - **★ 핵심 법칙**: **Filter의 깊이(depth)는 입력 채널 수를 자동으로 따라가며, Filter의 개수가 곧 출력 feature map의 채널 수가 됩니다.**
+
+예시: 입력 $$32\times 32\times 3$$에 $$3\times 3\times 3$$ 필터 6개를 적용(padding=0, stride=1)하면 출력은 $$30\times 30\times 6$$이 됩니다. (총 학습 파라미터 = $$(3\times 3\times 3 + 1)\times 6 = 168$$개)
+
+#### Convolution 4대 하이퍼파라미터 & 출력 크기 공식
+1. **Filter 개수**(= 출력 채널 수), 2. **Kernel size** $$K$$, 3. **Stride** $$S$$, 4. **Padding** $$P$$ (`valid`: no-padding, `same`: 입출력 spatial size 유지)
+
+$$H_{\text{out}} = \left\lfloor \frac{H_{\text{in}} + 2P - K_H}{S_H} \right\rfloor + 1, \qquad W_{\text{out}} = \left\lfloor \frac{W_{\text{in}} + 2P - K_W}{S_W} \right\rfloor + 1$$
+
+- **왜 큰 커널($$7\times 7$$) 1층 대신 작은 커널($$3\times 3$$) 3층을 쌓는가?**
+  - **Receptive Field**(한 출력 픽셀이 원본 이미지에서 참조하는 영역)는 둘 다 $$7\times 7$$로 같지만, 파라미터 수는 $$49F^2$$ vs **$$27F^2$$**로 크게 줄고, 비선형 활성화(ReLU)를 1번이 아닌 **3번** 통과해 표현력이 더 높습니다.
+- **Max Pooling**: 보통 $$2\times 2$$ 영역에서 최댓값만 취해 해상도를 절반으로 줄입니다(각 채널마다 독립 적용). 계산량·FC 파라미터를 줄이고 작은 이동에 둔감하게 만듭니다.
+- **CNN 계층적 표현**: 낮은 층은 엣지·선 → 중간 층은 눈·코·입 같은 부품 → 높은 층은 객체 전체 의미(high-level semantic feature)를 학습합니다.
+
+---
+
+### 3.3 대표 CNN 아키텍처 계보: VGG → GoogLeNet → ResNet → SENet
+
+- **VGG-16**: $$3\times 3$$ Conv를 규칙적으로 쌓고 $$2\times 2$$ Max Pooling으로 해상도를 줄인 단순·명확한 구조(학습 가능한 Conv 13층 + FC 3층 = 16층).
+- **GoogLeNet (Inception-v1 ~ v4)**: 한 가지 커널 크기만 고집하지 않고, **$$1\times 1$$, $$3\times 3$$, $$5\times 5$$, Pooling 경로를 병렬로 실행한 뒤 채널 방향으로 이어 붙이는(Filter Concatenation) Inception Module**을 도입했습니다.
+  - 이때 병렬 연산으로 폭증하는 계산량을 막는 비결이 바로 **$$1\times 1$$ Bottleneck**입니다. 채널을 먼저 절반으로 압축한 뒤 $$3\times 3$$을 적용하고 다시 복원하면 파라미터가 **$$9F^2 \to 3.25F^2$$**로 급감하고 비선형성까지 늘어납니다.
+
+![1x1 Bottleneck을 이용한 Convolution 파라미터 절감 비교](/images/blog/oh-dl-1x1-bottleneck.png)
+
+> *출처: 고려대학교 오승상 교수님 딥러닝 강의 (OhDeepLearning.pdf, p.100)*
+
+- **ResNet (152층, ILSVRC 2015 우승 · Top-5 error 3.57%)**:
+  - 블록 출력을 $$y = F(x) + x$$로 설계해, 입력 $$x$$에서 고쳐야 할 변화량(잔차, Residual)만 학습합니다.
+  - 층을 여러 개 쌓으면 $$x_K = x_k + \sum_{i=k}^{K-1} F(x_i)$$가 되어 역전파 시 다음과 같이 **`+ 1` 항**이 항상 살아남아 기울기 소실을 막습니다.
+
+$$\frac{\partial C}{\partial x_k} = \frac{\partial C}{\partial x_K}\left(1 + \frac{\partial}{\partial x_k}\sum_{i=k}^{K-1} F(x_i)\right)$$
+
+- **SENet (Squeeze-and-Excitation Network)**: 채널마다 중요도가 다르다는 점에 착안한 채널 어텐션 모듈.
+  1. **Squeeze**: 각 채널을 Global Average Pooling으로 숫자 1개로 요약($$z_c = \frac{1}{HW}\sum_{i,j} u_c(i,j)$$).
+  2. **Excitation**: 병목 MLP($$C \to C/r \to C$$)와 Sigmoid로 채널별 중요도 $$s = \sigma(W_2 \operatorname{ReLU}(W_1 z)) \in (0, 1)$$ 계산.
+  3. **Recalibration**: 원래 채널에 중요도 스칼라를 곱해 강조/억제($$\tilde{u}_c = s_c u_c$$).
+
+---
+
+### 3.4 특수 Convolution, Conv Dropout, 그리고 Up-sampling · U-Net
+
+#### 1) Dilated Convolution (확장 합성곱)
+커널 내부 샘플링 간격(dilation rate)을 벌려 파라미터나 해상도 손실 없이 **Receptive Field를 지수적으로 확장**합니다(1-dilated $$3\times 3 \to$$ 2-dilated $$7\times 7 \to$$ 4-dilated $$15\times 15$$). 넓은 문맥과 정밀한 해상도가 모두 필요한 **Semantic Segmentation**의 핵심입니다.
+
+#### 2) Depthwise Separable Convolution (경량화 핵심)
+표준 Convolution을 ① 채널별 독립 공간 필터(**Depthwise**, $$K^2 C$$)와 ② 채널 간 결합(**Pointwise $$1\times 1$$**, $$CF$$)으로 분리해 파라미터를 $$K^2 C F \longrightarrow K^2 C + C F$$로 대폭 줄입니다(모바일/온디바이스 CNN 핵심).
+
+```python
+import torch.nn as nn
+
+class DepthwiseSeparableConv(nn.Module):
+    def __init__(self, in_ch, out_ch, k=3, pad=1):
+        super().__init__()
+        # 1) 채널별 독립 공간 연산 (groups=in_ch) -> K*K*C
+        self.depthwise = nn.Conv2d(
+            in_ch, in_ch, k, padding=pad, groups=in_ch, bias=False
+        )
+        # 2) 1x1 Conv로 채널 간 정보 혼합 -> C*F
+        self.pointwise = nn.Conv2d(in_ch, out_ch, kernel_size=1, bias=False)
+
+    def forward(self, x):
+        return self.pointwise(self.depthwise(x))
+```
+
+#### 3) CNN에서의 Dropout 변형
+CNN feature map은 인접 픽셀끼리 강한 상관관계가 있어 일반 픽셀 단위 Dropout은 효과가 떨어집니다.
+- **Spatial Dropout**: feature map **채널 한 장 전체**를 통째로 0으로 제거해 특정 채널 의존 방지.
+- **Cutout**: 입력 이미지의 넓은 사각 영역을 가려 일부가 가려져도 추론하도록 정규화.
+- **Max-pooling Dropout**: pooling 시 항상 최댓값만 선택되지 않도록 확률적으로 마스킹.
+
+#### 4) Up-sampling과 U-Net
+Segmentation은 줄어든 해상도를 원본 크기로 복원해야 합니다.
+- **Transposed Convolution**: 일반 Conv가 `many-to-one`($$y = Ax$$)이라면, 전치된 형태 행렬로 `one-to-many`($$y = A^T x$$)를 수행하되 **새로운 학습 가중치**로 업샘플링합니다.
+- **Fractionally-strided Convolution**: 입력 픽셀 사이사이에 0을 삽입해 늘린 뒤 stride 1 Conv를 적용(원본 기준 $$\frac{1}{2}$$-stride 효과).
+- **U-Net**: 왼쪽 **Contracting Path**(문맥 압축)와 오른쪽 **Expanding Path**(해상도 복원)를 대칭 배치하고, 핵심인 **Copy and Crop**으로 인코더의 고해상도 경계 특징을 디코더에 채널 방향으로 이어 붙여(concatenate) 정밀한 픽셀 경계를 복원합니다.
+
+---
+
+## Part 4. 시퀀스 모델링: RNN, BPTT, LSTM/GRU와 Attention
+
+### 4.1 FFNN · TDNN의 한계와 RNN의 등장
+
+- **FFNN**: 현재 출력이 현재 입력에만 의존해 순서 정보를 담지 못합니다.
+- **TDNN (Time Delay NN)**: 고정 길이 sliding window $$[x_t, x_{t-1}, x_{t-2}, x_{t-3}]$$를 FFNN(또는 1D Conv)에 넣지만, ① window 크기가 하이퍼파라미터이고, ② 가변 길이 시퀀스와 장기 기억에 취약합니다.
+- **RNN (Recurrent Neural Network)**: 과거 정보를 압축한 **hidden state** $$h_{t-1}$$를 현재 입력 $$x_t$$와 함께 받아 다음 상태 $$h_t$$를 갱신하며, **모든 시점에서 동일한 가중치($$W_{xh}, W_{hh}, W_{hy}$$)**를 공유합니다.
+
+$$h_t = \tanh\!\left(W_{xh} x_t + W_{hh} h_{t-1} + b_h\right), \qquad y_t = W_{hy} h_t + b_y$$
+
+입출력 형태에 따라 **One-to-Many**(이미지 캡셔닝), **Many-to-One**(감성 분석), **Many-to-Many**(기계 번역)에 유연하게 적용됩니다.
+
+---
+
+### 4.2 BPTT, Truncated BPTT, 그리고 Stateful vs Stateless
+
+- **BPTT (Backpropagation Through Time)**: 시간축으로 펼친 RNN을 하나의 깊은 FFNN으로 보고 각 시점의 기울기를 구해 공유 가중치별로 합산($$\frac{\partial C}{\partial U} = \sum_i \frac{\partial C}{\partial U_i}$$)해 업데이트합니다.
+- **Truncated BPTT**: 시퀀스가 매우 길면 메모리·연산량 폭증과 기울기 소실이 생기므로, 일정 구간(**lookback**)만큼만 잘라 근사 기울기로 역전파합니다. 입력 텐서 형태는 보통 `(batch_size, timesteps, input_dim)`입니다.
+- **Stateless vs Stateful**:
+  - **Stateless (기본)**: 각 subsequence가 끝나면 hidden state를 끊고 다음 샘플은 새 초기 상태에서 시작.
+  - **Stateful**: 이전 배치의 $$i$$번째 샘플 마지막 hidden state를 다음 배치 $$i$$번째 샘플의 초기 상태로 그대로 이어 받아 하나의 긴 시퀀스처럼 처리(**셔플 금지·배치 크기 고정 필수**).
+
+#### 왜 Simple RNN은 장기 기억(Long-term Dependency)을 잃는가?
+역전파를 한 스텝 거슬러 올라갈 때마다 다음과 같이 $$\tanh'(a_t) \cdot W_{hh}$$가 반복해서 곱해집니다.
+
+$$\frac{\partial L}{\partial h_{t-1}} = \frac{\partial L}{\partial h_t} \cdot \tanh'(a_t) \cdot W_{hh}$$
+
+시점 간격 $$k$$가 길어지면 같은 행렬 거듭제곱이 누적되어 기울기가 **0으로 소실(Vanishing)**되거나 **무한대로 폭발(Exploding)**합니다.
+
+---
+
+### 4.3 LSTM과 GRU: 기억의 고속도로
+
+**LSTM (Long Short-Term Memory)**은 단기 계산용 **hidden state $$h_t$$**와 별개로, 장기 기억을 실어 나르는 **cell state $$c_t$$**를 분리하고 3개의 Sigmoid Gate(0=차단, 1=통과)로 기억의 출입을 정밀 제어합니다.
+
+![LSTM 셀 내부 구조와 6개 핵심 방정식](/images/blog/oh-dl-lstm-cell.png)
+
+> *출처: 고려대학교 오승상 교수님 딥러닝 강의 (OhDeepLearning.pdf, p.127)*
+
+- **★ 핵심 포인트**: **Forget gate($$f_t$$), Input gate($$i_t$$), Output gate($$o_t$$), Candidate($$g_t$$)는 같은 입력 $$(x_t, h_{t-1})$$을 받지만 각각 독립된 가중치 행렬을 따로 학습**합니다.
+- **왜 LSTM은 기울기가 멀리까지 살아남나?**: Cell state 업데이트 식 $$c_t = f_t \odot c_{t-1} + i_t \odot g_t$$에서 핵심 편미분이 행렬 곱이 아닌 원소별 곱 **$$\frac{\partial c_t}{\partial c_{t-1}} = f_t$$**입니다. 따라서 중요한 기억에 대해 Forget gate가 $$f_t \approx 1$$로 학습되면 기울기가 먼 과거까지 거의 감쇠 없이 직통 전달됩니다.
+
+```python
+import torch
+import torch.nn as nn
+
+class SimpleLSTMCell(nn.Module):
+    def __init__(self, in_dim, hid_dim):
+        super().__init__()
+        # 4개 경로(i, f, o, g)의 독립 가중치를 한 번의 행렬 곱으로 병렬 계산
+        self.gates = nn.Linear(in_dim + hid_dim, 4 * hid_dim)
+
+    def forward(self, x_t, h_prev, c_prev):
+        i, f, o, g = self.gates(torch.cat([x_t, h_prev], dim=-1)).chunk(4, dim=-1)
+        i, f, o = torch.sigmoid(i), torch.sigmoid(f), torch.sigmoid(o)
+        g = torch.tanh(g)
+        c_t = f * c_prev + i * g                 # Cell state: 기억 유지 + 새 기억 추가
+        h_t = o * torch.tanh(c_t)                # Hidden state: 필요한 부분만 출력
+        return h_t, c_t
+```
+
+- **GRU (Gated Recurrent Unit)**: LSTM의 $$c_t, h_t$$를 하나의 $$h_t$$로 통합하고, Forget/Input을 하나의 **Update gate $$z_t$$**로 합치며 **Reset gate $$r_t$$**만 둔 경량 변형입니다.
+
+$$z_t = \sigma(W_z x_t + U_z h_{t-1} + b_z), \qquad r_t = \sigma(W_r x_t + U_r h_{t-1} + b_r)$$
+
+$$\tilde{h}_t = \tanh\!\left(W_h x_t + U_h(r_t \odot h_{t-1}) + b_h\right), \qquad h_t = (1 - z_t) \odot h_{t-1} + z_t \odot \tilde{h}_t$$
+
+- **확장 구조**: 앞·뒤 문맥을 모두 보는 **Bidirectional LSTM**($$y_t = \sigma(\overrightarrow{W}_{hy}\overrightarrow{h}_t + \overleftarrow{W}_{hy}\overleftarrow{h}_t + b_y)$$, 정방향/역방향 별도 파라미터)과, 시간축과 층축을 동시에 쌓아 추상도를 높이는 **Stacked LSTM**.
+
+#### LSTM에서의 Dropout 6종 비교
+RNN/LSTM의 시간축 연결에 매 스텝 다른 일반 Dropout을 걸면 장기 기억이 깨집니다.
+
+| 방법 | Dropout 적용 위치 | 핵심 아이디어 |
+| :--- | :--- | :--- |
+| **Non-recurrent Dropout** | 층간 입력 연결 $$h_t^{l-1} \odot m_t$$ | 시간축 recurrent 경로 보호 |
+| **RNN Drop** | 완성된 cell state $$c_t \odot m$$ | 시퀀스 전체에서 **동일 마스크 $$m$$** 유지 |
+| **Variational Dropout** | 입력 $$x_t \odot m^x$$ + 은닉 $$h_{t-1} \odot m^h$$ | 시퀀스 전체에 고정된 동일 마스크 적용 |
+| **Weight-dropped LSTM** | 순환 가중치 $$(W_{hh} \odot M)h_{t-1}$$ | Activation이 아닌 가중치 자체를 DropConnect |
+| **Recurrent Dropout** | 후보 업데이트 $$i_t \odot g_t \odot m$$ | 기존 장기 기억 경로 $$f_t \odot c_{t-1}$$ 보호 |
+| **Zoneout** | $$c_t, h_t$$ 업데이트 자체 | 0으로 지우는 대신 확률적으로 **이전 state 그대로 유지** |
+
+---
+
+### 4.4 Visual Attention과 Attention LSTM (그리고 Transformer로)
+
+#### 1) CNN–LSTM Image Captioning & Visual Attention
+- **기본 CNN–LSTM**: 사전학습 CNN(분류 softmax 제거)으로 이미지를 하나의 벡터로 인코딩한 뒤, LSTM 디코더가 `<start>`부터 단어 임베딩($$E \in \mathbb{R}^{V \times d}$$)을 되먹이며 문장을 생성합니다(첫 셀에만 이미지 주입 vs 긴 캡션을 위해 매 셀에 주입).
+- **왜 Visual Attention은 마지막 FC(4096) 벡터를 못 쓰나?**: 1차원 벡터로 압축하면 **공간 위치 정보**가 사라집니다. 따라서 중간 Convolution feature map(예: $$7\times 7\times 512 \to 49$$개 위치 벡터 $$x_i$$)을 유지하고, 현재 디코더 상태 $$h_{t-1}$$와 각 위치를 비교해 매 단어마다 다른 영역에 집중합니다.
+  - **Soft Attention (미분 가능·역전파 학습)**: $$\alpha_{ti} = \operatorname{softmax}(a_{ti})$$로 가중합 $$z_t = \sum_i \alpha_{ti} x_i$$ 계산.
+  - **Hard Attention (강화학습)**: 이산 위치 1곳만 샘플링($$s_{ti} \in \{0, 1\}$$).
+
+#### 2) Seq2Seq 병목과 Attention LSTM
+기계 번역용 Seq2Seq는 긴 입력 문장 전체를 인코더의 **마지막 벡터 하나($$h_T$$)**에 모두 구겨 넣어야 해서 정보 손실이 큽니다. **Attention LSTM**은 디코더가 단어를 만들 때마다 인코더의 모든 중간 상태 $$h_i$$를 직접 참조합니다.
+
+1. **Query** $$Q = s_{t-1}$$ (디코더 직전 상태), **Key / Value** $$K_i = V_i = h_i$$ (인코더 각 시점 상태)
+2. **Score 계산 방식**: Dot-product($$s_{t-1}^T h_i$$), General($$s_{t-1}^T W h_i$$), Concat($$v^T \tanh(W[s_{t-1}; h_i])$$)
+3. **가중합 컨텍스트**: $$\alpha_{ti} = \operatorname{softmax}(e_{ti}) \;\Rightarrow\; a_t = \sum_j \alpha_{tj} h_j \;\Rightarrow\; s_t = f(s_{t-1}, a_t, y_{t-1})$$
+
+- **남은 한계와 Transformer**: Attention으로 병목은 해소됐지만 여전히 LSTM 기반이라 $$t-1$$이 끝나야 $$t$$를 계산하는 **순차 계산(병렬화 불가)** 문제가 남았습니다. 이를 해결하기 위해 순환 구조를 완전히 걷어내고 Self-Attention만으로 모든 토큰을 한 번에 병렬 처리하는 **Transformer**로 진화하게 됩니다.
+
+---
+
+## Part 5. 표현 학습과 생성 모델의 출발: Auto-Encoder & VAE
+
+### 5.1 Auto-Encoder (AE)와 차원 축소 (PCA vs AE)
+
+**Auto-Encoder**는 입력 $$x$$를 인코더로 저차원 **latent vector $$z$$**(병목, bottleneck)에 압축한 뒤, 디코더로 다시 원본 $$x$$와 비슷하게 복원($$\hat{x} \approx x$$)하도록 학습하는 **비지도 학습** 모델입니다.
+
+- **손실 함수**: 실수 데이터는 **MSE**($$\frac{1}{2}\sum_i (\hat{y}_i - x_i)^2$$), 이진 데이터는 **Cross-Entropy**를 사용합니다.
+- **3가지 성질**: 차원 축소(Dimensionality reduction), 학습 데이터 분포에 특화(Data-specific), 손실 압축(Lossy).
+- **PCA vs Auto-Encoder**: PCA는 데이터를 가장 잘 설명하는 **선형 부분공간**만 찾지만, AE는 비선형 활성화를 통해 S자 곡면 같은 **비선형 다양체(manifold)** 구조까지 학습해 훨씬 선명한 표현과 군집 분리를 만듭니다.
+
+#### AE의 주요 변형과 실전 활용
+- **Tied Weight AE**: 디코더 가중치를 인코더 가중치의 전치($$W_{\text{dec}} = W_{\text{enc}}^T$$)로 공유해 파라미터를 절반으로 줄이고 과적합을 방지.
+- **Denoising AE**: 입력에 의도적으로 노이즈(예: Gaussian noise)를 섞은 $$\tilde{x}$$를 넣고 **깨끗한 원본 $$x$$**를 복원하게 해 강건한 특징을 학습.
+- **Stacked AE (Deep AE)**: 얕은 AE를 층별로 순차 사전학습($$1000\to 300 \to 100$$)한 뒤 쌓아 전체를 Fine-tuning.
+- **활용 3가지**: ① **분류기 사전학습**(인코더 재사용 + FC/Softmax 지도학습), ② **준지도 학습**(라벨 없는 대량 데이터로 인코더 학습 후 소량 라벨로 Fine-tuning), ③ **이상 탐지(Anomaly Detection)**(정상 데이터로만 학습해 복원 오차가 크면 이상치로 판별).
+
+---
+
+### 5.2 Variational Auto-Encoder (VAE)와 Reparameterization Trick
+
+일반 AE는 입력 $$x$$를 잠재 공간의 **단일 점 $$z$$**로 매핑해 잠재 공간이 불규칙하게 흩어져 있어, 임의의 점을 뽑아 새 데이터를 생성하기 어렵습니다. **VAE**는 인코더가 입력 $$x$$를 **확률 분포의 평균 $$\mu_x$$와 표준편차 $$\sigma_x$$**로 출력해 근사 사후분포 $$q_\phi(z|x) = \mathcal{N}(\mu_x, \sigma_x^2)$$를 학습하는 **생성 모델**입니다.
+
+#### VAE의 두 가지 목표와 손실 함수
+1. **원본 복원 (Reconstruction)**: 디코더가 샘플링된 $$z$$로부터 원본 $$x$$를 잘 복원하도록 유도.
+2. **잠재 공간 정돈 (Regularization)**: 사후분포 $$q_\phi(z|x)$$가 기준 분포 $$\mathcal{N}(0, I)$$에서 너무 벗어나지 않도록 **KL Divergence**로 규제해 매끄럽게 샘플링 가능한 공간을 만듭니다.
+
+$$D_{KL}(P \,\|\, Q) = \int p(x)\log\frac{p(x)}{q(x)}\,dx, \qquad L_{\text{VAE}} = L_{\text{recon}}(\hat{y}, x) + \beta \, D_{KL}\!\left(\mathcal{N}(\mu_x, \sigma_x^2) \,\|\, \mathcal{N}(0, I)\right)$$
+
+- $$\beta$$가 작으면 복원 품질에 집중하고, $$\beta$$가 크면 잠재 분포 정돈(정규화)에 더 집중합니다.
+
+#### 핵심 해결책: Reparameterization Trick
+잠재 벡터를 확률 노드 $$z \sim \mathcal{N}(\mu, \sigma^2)$$에서 직접 샘플링하면 미분이 불가능해 역전파 기울기가 인코더($$\mu, \sigma$$)로 흐르지 못합니다.
+
+![VAE Reparameterization Trick 역전파 경로 분리](/images/blog/oh-dl-vae-reparam.png)
+
+> *출처: 고려대학교 오승상 교수님 딥러닝 강의 (OhDeepLearning.pdf, p.157)*
+
+이를 해결하기 위해 무작위성만 외부 상수 노이즈 $$\epsilon \sim \mathcal{N}(0, I)$$로 빼내고, $$z$$는 결정적(deterministic) 수식으로 계산합니다.
+
+$$z = \mu + \sigma \odot \epsilon \qquad (\epsilon \sim \mathcal{N}(0, I))$$
+
+이제 $$\epsilon$$은 상수 취급되므로 $$\frac{\partial z}{\partial \mu} = 1$$, $$\frac{\partial z}{\partial \sigma} = \epsilon$$으로 미분이 깔끔하게 정의되어 디코더에서 인코더 끝까지 역전파가 완벽히 이어집니다.
+
+```python
+import torch
+import torch.nn.functional as F
+
+def vae_step(mu, logvar, x_recon, x, beta=1.0):
+    std = torch.exp(0.5 * logvar)
+    eps = torch.randn_like(std)                  # 외부 무작위 노이즈 ~ N(0, I)
+    z = mu + std * eps                           # Reparameterization Trick!
+    recon_loss = F.mse_loss(x_recon, x, reduction="sum")
+    # N(mu, sigma^2) 와 N(0, I) 사이의 닫힌 형태 KL Divergence
+    kl_loss = -0.5 * torch.sum(1 + logvar - mu.pow(2) - logvar.exp())
+    return z, recon_loss + beta * kl_loss
+```
+
+---
+
+<div class="related-notes">
+  <h3>함께 읽으면 좋은 기초 논문 로드맵 (Research Feed)</h3>
+  <ul>
+    <li><a href="/research-feed/2026-11-10-dl-01-resnet/">ResNet (2015): 지름길 화살표 하나(Skip Connection)로 152층 딥러닝의 길을 열다</a> — 애니메이션 &amp; PyTorch 코드</li>
+    <li><a href="/research-feed/2026-11-10-dl-02-unet/">U-Net (2015): Encoder-Decoder와 Skip Connection으로 픽셀 경계를 되살리다</a> — 애니메이션 &amp; PyTorch 코드</li>
+    <li><a href="/research-feed/2026-11-10-dl-03-deeplabv3plus/">DeepLabV3+ (2018): Dilated Convolution(ASPP)과 Depthwise Separable Conv의 완성</a></li>
+    <li><a href="/research-feed/2026-11-10-dl-02-transformer/">Attention Is All You Need (2017): RNN을 버리고 Self-Attention으로 시퀀스를 정복한 Transformer</a></li>
+  </ul>
+</div>
