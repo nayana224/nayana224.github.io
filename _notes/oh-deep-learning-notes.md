@@ -1,6 +1,6 @@
 ---
 layout: note
-title: "딥러닝 핵심 이론 총정리 (1부) — DNN·최적화·CNN·RNN/LSTM·Attention·VAE"
+title: "딥러닝 핵심 이론 총정리 — DNN·CNN·RNN·VAE·GAN·NLP·GNN·성능 지표"
 date: 2026-09-26
 library_type: concept
 blog_category: "Research"
@@ -10,29 +10,109 @@ category_en: Concepts & Theory
 topic: Deep Learning
 topic_ko: Deep Learning
 topic_en: Deep Learning
-summary: "고려대학교 오승상 교수님 딥러닝 강의 1~37강(p.1~159) 필기와 원본 교재를 바탕으로 순전파·역전파, 최적화·정규화·BatchNorm·초기화, CNN 아키텍처, RNN·BPTT·LSTM·Attention, Auto-Encoder·VAE까지 핵심 원리와 수식·애니메이션·PyTorch 코드로 정리한 1부입니다."
+summary: "고려대학교 오승상 교수님 딥러닝 강의 필기(1~37강)와 원본 교재(OhDeepLearning.pdf, 279슬라이드) 전 범위를 DNN·최적화·CNN·RNN/LSTM·Attention·AE/VAE·GAN·NLP/BERT·GNN·성능 평가 지표까지 9개 파트, 23개 도표, 7개 애니메이션, 8개 PyTorch 코드로 한 편에 완결 정리합니다."
 source_language: ko
 ---
 
 <div class="note-callout note-callout-primary">
-  <strong>시리즈 안내 · 1부 (교재 p.1~159, 1~37강)</strong>
-  <p>고려대학교 수학과·데이터과학과 오승상 교수님의 <b>딥러닝 강의(OhDeepLearning.pdf)</b> 전반부(1~37강) 68쪽 필기와 원본 교재를 함께 정제한 1부입니다. 교재 후반부(p.160~279: <b>GAN · NLP/Word2Vec/BERT · GNN · 모델 성능 평가 지표</b>)는 <a href="/blog/oh-deep-learning-notes-part2/" style="color:var(--accent);text-decoration:underline;"><b>딥러닝 핵심 이론 총정리 (2부) →</b></a>로 이어집니다.</p>
+  <strong>글의 범위와 출처 (교재 279슬라이드 전 범위 통합본)</strong>
+  <p>고려대학교 수학과·데이터과학과 오승상 교수님의 <b>딥러닝 강의(OhDeepLearning.pdf, p.1~279)</b> 전체와 직접 작성한 1~37강 삼성노트 필기(68쪽)를 한 편으로 정제·통합했습니다. 아래 목차에서 원하는 파트나 소주제를 클릭하면 해당 위치로 바로 이동합니다.</p>
 </div>
 
-<div class="concept-grid">
-  <div class="concept-card"><span class="concept-kicker">PART 1 · 1~10강</span><h3>DNN과 역전파</h3><p>Perceptron, 순전파 행렬식, 손실함수, 경사하강법, Chain Rule, 기울기 소실, 보편 근사 정리</p></div>
-  <div class="concept-card"><span class="concept-kicker">PART 2 · 11~18강</span><h3>최적화와 일반화</h3><p>활성화 함수, Momentum~Adam, Bias-Variance, Dropout, L1/L2, BatchNorm, 가중치 초기화</p></div>
-  <div class="concept-card"><span class="concept-kicker">PART 3 · 19~26강</span><h3>CNN과 비전 구조</h3><p>Convolution, Kernel vs Filter, VGG·Inception·ResNet·SENet, Dilated/Depthwise Conv, U-Net</p></div>
-  <div class="concept-card"><span class="concept-kicker">PART 4 · 27~33강</span><h3>RNN · LSTM · Attention</h3><p>TDNN vs RNN, BPTT·Truncated BPTT, Stateful, LSTM/GRU, Visual Attention, Attention LSTM</p></div>
-</div>
-
-> **Part 5 (34~37강)**에서는 비지도 표현 학습의 기초인 **Auto-Encoder(AE)**(PCA 비교, Tied Weight, Denoising, Stacked AE)와 확률적 생성 모델의 출발점인 **Variational Auto-Encoder(VAE)**(KL Divergence, Reparameterization Trick)까지 마무리합니다.
+<nav class="study-toc" id="toc" aria-label="목차">
+  <div class="study-toc-head">
+    <span class="study-toc-eyebrow">TABLE OF CONTENTS · PART 1 – PART 9</span>
+    <span class="study-toc-hint">항목을 클릭하면 해당 섹션으로 바로 이동합니다</span>
+  </div>
+  <div class="study-toc-grid">
+    <div class="study-toc-card">
+      <a class="study-toc-part" href="#part-1"><span>Part 1</span>딥러닝 기초와 신경망의 학습 원리</a>
+      <ul class="study-toc-list">
+        <li><a href="#sec-1-1">1.1 AI · ML · DL과 학습의 세 갈래</a></li>
+        <li><a href="#sec-1-2">1.2 Perceptron, XOR 문제, MLP → DNN</a></li>
+        <li><a href="#sec-1-3">1.3 순전파(Forward Pass)와 행렬 표기</a></li>
+        <li><a href="#sec-1-4">1.4 손실 함수와 경사하강법(GD/SGD/Mini-batch)</a></li>
+        <li><a href="#sec-1-5">1.5 역전파(Backprop)와 기울기 소실</a></li>
+        <li><a href="#sec-1-6">1.6 회귀 vs 이진 분류 vs 다중 분류</a></li>
+        <li><a href="#sec-1-7">1.7 보편 근사 정리와 Deep의 힘</a></li>
+      </ul>
+    </div>
+    <div class="study-toc-card">
+      <a class="study-toc-part" href="#part-2"><span>Part 2</span>학습 최적화와 일반화 기법</a>
+      <ul class="study-toc-list">
+        <li><a href="#sec-2-1">2.1 활성화 함수 7종 총정리</a></li>
+        <li><a href="#sec-2-2">2.2 Learning Rate와 Optimizer (SGD~Adam)</a></li>
+        <li><a href="#sec-2-3">2.3 Bias–Variance, Dropout, L1/L2, 전처리</a></li>
+        <li><a href="#sec-2-4">2.4 Batch Normalization (BN)</a></li>
+        <li><a href="#sec-2-5">2.5 가중치 초기화 (LeCun · Xavier · He)</a></li>
+      </ul>
+    </div>
+    <div class="study-toc-card">
+      <a class="study-toc-part" href="#part-3"><span>Part 3</span>컴퓨터 비전의 핵심, CNN과 아키텍처</a>
+      <ul class="study-toc-list">
+        <li><a href="#sec-3-1">3.1 왜 이미지에 MLP 대신 CNN을 쓰는가?</a></li>
+        <li><a href="#sec-3-2">3.2 Convolution, Kernel vs Filter, Max Pooling</a></li>
+        <li><a href="#sec-3-3">3.3 VGG → GoogLeNet → ResNet → SENet</a></li>
+        <li><a href="#sec-3-4">3.4 Dilated·Depthwise Conv, Conv Dropout, U-Net</a></li>
+      </ul>
+    </div>
+    <div class="study-toc-card">
+      <a class="study-toc-part" href="#part-4"><span>Part 4</span>시퀀스 모델링: RNN · LSTM · Attention</a>
+      <ul class="study-toc-list">
+        <li><a href="#sec-4-1">4.1 FFNN · TDNN의 한계와 RNN</a></li>
+        <li><a href="#sec-4-2">4.2 BPTT, Truncated BPTT, Stateful vs Stateless</a></li>
+        <li><a href="#sec-4-3">4.3 LSTM · GRU와 LSTM Dropout 6종</a></li>
+        <li><a href="#sec-4-4">4.4 Visual Attention과 Attention LSTM → Transformer</a></li>
+      </ul>
+    </div>
+    <div class="study-toc-card">
+      <a class="study-toc-part" href="#part-5"><span>Part 5</span>표현 학습과 생성 모델: AE &amp; VAE</a>
+      <ul class="study-toc-list">
+        <li><a href="#sec-5-1">5.1 Auto-Encoder와 차원 축소 (PCA vs AE)</a></li>
+        <li><a href="#sec-5-2">5.2 VAE, KL Divergence, Reparameterization Trick</a></li>
+      </ul>
+    </div>
+    <div class="study-toc-card">
+      <a class="study-toc-part" href="#part-6"><span>Part 6</span>Generative Adversarial Network (GAN)</a>
+      <ul class="study-toc-list">
+        <li><a href="#sec-6-1">6.1 생성자(G) vs 판별자(D) Minimax 게임</a></li>
+        <li><a href="#sec-6-2">6.2 GAN 학습의 3대 난제 (Mode Collapse 등)</a></li>
+        <li><a href="#sec-6-3">6.3 DCGAN · CycleGAN · WGAN · InfoGAN</a></li>
+      </ul>
+    </div>
+    <div class="study-toc-card">
+      <a class="study-toc-part" href="#part-7"><span>Part 7</span>자연어 처리: Word2Vec · Transformer · BERT</a>
+      <ul class="study-toc-list">
+        <li><a href="#sec-7-1">7.1 통계 언어모델(n-gram)에서 Word Embedding으로</a></li>
+        <li><a href="#sec-7-2">7.2 Word2Vec (CBOW · Skip-gram · Negative Sampling)</a></li>
+        <li><a href="#sec-7-3">7.3 Text CNN · Transformer · BERT (MLM · NSP)</a></li>
+      </ul>
+    </div>
+    <div class="study-toc-card">
+      <a class="study-toc-part" href="#part-8"><span>Part 8</span>Graph Neural Network (GNN)</a>
+      <ul class="study-toc-list">
+        <li><a href="#sec-8-1">8.1 그래프 데이터와 Node Embedding (DeepWalk)</a></li>
+        <li><a href="#sec-8-2">8.2 GCN (Graph Convolutional Network)</a></li>
+        <li><a href="#sec-8-3">8.3 GraphSAGE · Gated GNN · GAT</a></li>
+      </ul>
+    </div>
+    <div class="study-toc-card">
+      <a class="study-toc-part" href="#part-9"><span>Part 9</span>모델 성능 평가 지표 (Performance Measures)</a>
+      <ul class="study-toc-list">
+        <li><a href="#sec-9-1">9.1 Confusion Matrix와 Accuracy의 함정</a></li>
+        <li><a href="#sec-9-2">9.2 Precision · Recall · F1 · ROC/AUC · PR Tradeoff</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
 
 ---
 
 ## Part 1. 딥러닝 기초와 신경망의 학습 원리
+{: #part-1 }
 
 ### 1.1 AI · ML · DL과 학습의 세 갈래
+{: #sec-1-1 }
 
 - **AI (Artificial Intelligence)**: 사람 수준의 지능적 작업을 수행하는 기계를 만드는 분야(1956년 다트머스 회의에서 출발).
 - **ML (Machine Learning)**: 규칙을 사람이 직접 코딩하지 않고, 데이터와 알고리즘을 통해 기계가 패턴을 학습하게 하는 접근.
@@ -47,6 +127,7 @@ source_language: ko
 ---
 
 ### 1.2 Perceptron, XOR 문제, 그리고 MLP → DNN
+{: #sec-1-2 }
 
 **Perceptron**(Frank Rosenblatt, 1957)은 입력 벡터 $$x = (x_1, \dots, x_K)^T$$에 가중치 $$w$$를 곱해 더한 뒤(선형 결합), 비선형 활성화 함수 $$\sigma$$를 통과시켜 출력 $$\hat{y}$$를 만드는 가장 작은 뉴런 단위입니다.
 
@@ -59,6 +140,7 @@ $$\hat{y} = \sigma(z) = \sigma\!\left(\sum_{i=1}^{K} w_i x_i + b\right) = \sigma
 ---
 
 ### 1.3 순전파(Forward Pass)와 행렬 표기 규칙
+{: #sec-1-3 }
 
 층이 $$L$$개인 DNN에서 $$l$$번째 층의 출력 벡터 $$a^{(l)}$$는 이전 층 출력에 가중치 행렬 $$W^{(l)}$$을 곱하고 편향 $$b^{(l)}$$을 더한 뒤 비선형 활성화 함수 $$\sigma$$를 거쳐 계산됩니다.
 
@@ -77,6 +159,7 @@ $$\hat{y}_i = \operatorname{softmax}(z)_i = \frac{e^{z_i}}{\sum_j e^{z_j}}$$
 ---
 
 ### 1.4 손실 함수(Cost)와 경사하강법(Gradient Descent)
+{: #sec-1-4 }
 
 신경망의 모든 학습 가능한 파라미터를 $$\theta = \{W^1, b^1, \dots, W^L, b^L\}$$이라 할 때, 전체 데이터 $$N$$개에 대한 오차 합을 **Total Cost** $$C(\theta) = \sum_{n=1}^{N} L^n(\theta)$$로 정의하고 이를 최소화하는 최적 파라미터 $$\theta^*$$를 찾습니다.
 
@@ -98,6 +181,7 @@ $$\theta^{t+1} = \theta^t - \eta \nabla_\theta C(\theta^t)$$
 ---
 
 ### 1.5 역전파(Backpropagation)와 기울기 소실(Vanishing Gradient)
+{: #sec-1-5 }
 
 수백만 개의 파라미터에 대한 편미분 $$\frac{\partial C}{\partial w}$$를 효율적으로 구하는 알고리즘이 **역전파(Backpropagation)**이며, 수학적 핵심은 **연쇄 법칙(Chain Rule)**입니다.
 
@@ -128,6 +212,7 @@ $$\frac{\partial C}{\partial w_{ij}} = \sum_n x_i^n \, \frac{d\hat{y}_j^n}{dz_j^
 ---
 
 ### 1.6 회귀 vs 이진 분류 vs 다중 분류
+{: #sec-1-6 }
 
 | 문제 유형 | 출력층 활성화 | 손실 함수 (Loss) | 핵심 수식 |
 | :--- | :--- | :--- | :--- |
@@ -141,6 +226,7 @@ $$\frac{\partial C}{\partial w_{ij}} = \sum_n x_i^n \, \frac{d\hat{y}_j^n}{dz_j^
 ---
 
 ### 1.7 보편 근사 정리(Universal Approximation Theorem)와 Deep의 힘
+{: #sec-1-7 }
 
 **Cybenko–Hornik–Funahashi 정리**에 따르면, **단 하나의 은닉층**과 비선형 활성화 함수만 있어도 은닉 노드 수가 충분히 많다면 $$[0, 1]^n$$ 위의 임의의 연속 함수 $$F(x)$$를 원하는 정밀도로 근사할 수 있습니다.
 
@@ -155,9 +241,13 @@ $$F(x) = \sum_k c_k \, \sigma\!\left(\sum_{i=1}^n w_{ik} x_i + b_k\right)$$
 
 ---
 
+<div class="back-to-toc"><a href="#toc">↑ 목차로</a></div>
+
 ## Part 2. 학습 최적화와 일반화 기법
+{: #part-2 }
 
 ### 2.1 활성화 함수(Activation Functions) 총정리
+{: #sec-2-1 }
 
 | 활성화 함수 | 출력 범위 | 핵심 성질 및 수식 | 주로 쓰는 이유 / 주의점 |
 | :--- | :--- | :--- | :--- |
@@ -172,6 +262,7 @@ $$F(x) = \sum_k c_k \, \sigma\!\left(\sum_{i=1}^n w_{ik} x_i + b_k\right)$$
 ---
 
 ### 2.2 Learning Rate와 Gradient Descent Optimizer 진화
+{: #sec-2-2 }
 
 학습률 $$\eta$$가 너무 작으면 수렴이 한없이 느리고, 너무 크면 최솟값을 뛰어넘어 발산합니다. 단순 SGD는 좁고 긴 골짜기(ravine)에서 경사면 사이를 좌우로 진동하며 느리게 내려가므로, 이를 해결하기 위해 Optimizer가 발전했습니다.
 
@@ -188,6 +279,7 @@ $$F(x) = \sum_k c_k \, \sigma\!\left(\sum_{i=1}^n w_{ik} x_i + b_k\right)$$
 ---
 
 ### 2.3 데이터 분할, Bias–Variance Tradeoff, 그리고 과적합 방지
+{: #sec-2-3 }
 
 - **데이터 분할**: 무작위 셔플 후 **Training set**(가중치 학습), **Validation set**(학습률·층 수·구조 등 하이퍼파라미터 선택), **Test set**(최종 일반화 성능 평가)으로 나눕니다. 데이터가 적으면 **$$k$$-fold Cross-Validation**으로 $$k$$개 분할을 번갈아 검증에 활용합니다.
 - **Bias vs Variance**:
@@ -219,6 +311,7 @@ $$F(x) = \sum_k c_k \, \sigma\!\left(\sum_{i=1}^n w_{ik} x_i + b_k\right)$$
 ---
 
 ### 2.4 Batch Normalization (BN)
+{: #sec-2-4 }
 
 앞쪽 층의 가중치가 업데이트되면 뒤쪽 층으로 들어오는 입력 분포가 매 스텝 흔들립니다(**Internal Covariate Shift**). 특히 Sigmoid 같은 포화(saturating) 활성화 함수는 입력 스케일이 커지면 곧장 평평한 포화 구간에 빠져 기울기가 죽어버립니다.
 
@@ -263,6 +356,7 @@ class SimpleBatchNorm1d(nn.Module):
 ---
 
 ### 2.5 가중치 초기화 (Weight Initialization)
+{: #sec-2-5 }
 
 - **Zero / Same 초기화 금지**: 모든 노드가 똑같은 출력과 기울기를 갖게 되어(대칭성) 층을 아무리 넓혀도 노드 1개짜리와 다를 바 없이 학습이 실패합니다.
 - **핵심 아이디어**: 한 노드로 들어오는 입력 연결 수 $$n_{\text{in}}$$이 많을수록 각 가중치의 분산을 줄여, 층을 거쳐도 활성화 값의 분산이 폭발하거나 0으로 죽지 않게 맞춥니다.
@@ -280,9 +374,13 @@ class SimpleBatchNorm1d(nn.Module):
 
 ---
 
+<div class="back-to-toc"><a href="#toc">↑ 목차로</a></div>
+
 ## Part 3. 컴퓨터 비전의 핵심, CNN과 현대 아키텍처
+{: #part-3 }
 
 ### 3.1 왜 이미지에 MLP 대신 CNN을 쓰는가?
+{: #sec-3-1 }
 
 이미지를 1차원으로 펼쳐 MLP에 넣으면 ① 파라미터가 폭증하고($$1000\times 1000$$ 이미지 + 은닉노드 $$10{,}000$$개 = **$$10^{10}$$개**), ② 픽셀 간 공간적 인접성(locality)이 깨지며, ③ 물체가 몇 픽셀만 이동해도 완전히 다른 입력으로 취급됩니다.
 
@@ -293,6 +391,7 @@ CNN은 두 가지 핵심 성질로 이를 해결합니다.
 ---
 
 ### 3.2 Convolution 연산, Kernel vs Filter, 출력 크기 공식
+{: #sec-3-2 }
 
 > **가장 자주 헷갈리는 구분**:
 > - **Kernel**: 공간적 창의 2D 크기(예: $$3\times 3$$).
@@ -316,6 +415,7 @@ $$H_{\text{out}} = \left\lfloor \frac{H_{\text{in}} + 2P - K_H}{S_H} \right\rflo
 ---
 
 ### 3.3 대표 CNN 아키텍처 계보: VGG → GoogLeNet → ResNet → SENet
+{: #sec-3-3 }
 
 - **VGG-16**: $$3\times 3$$ Conv를 규칙적으로 쌓고 $$2\times 2$$ Max Pooling으로 해상도를 줄인 단순·명확한 구조(학습 가능한 Conv 13층 + FC 3층 = 16층).
 - **GoogLeNet (Inception-v1 ~ v4)**: 한 가지 커널 크기만 고집하지 않고, **$$1\times 1$$, $$3\times 3$$, $$5\times 5$$, Pooling 경로를 병렬로 실행한 뒤 채널 방향으로 이어 붙이는(Filter Concatenation) Inception Module**을 도입했습니다.
@@ -343,6 +443,7 @@ $$\frac{\partial C}{\partial x_k} = \frac{\partial C}{\partial x_K}\left(1 + \fr
 ---
 
 ### 3.4 특수 Convolution, Conv Dropout, 그리고 Up-sampling · U-Net
+{: #sec-3-4 }
 
 #### 1) Dilated Convolution (확장 합성곱)
 커널 내부 샘플링 간격(dilation rate)을 벌려 파라미터나 해상도 손실 없이 **Receptive Field를 지수적으로 확장**합니다(1-dilated $$3\times 3 \to$$ 2-dilated $$7\times 7 \to$$ 4-dilated $$15\times 15$$). 넓은 문맥과 정밀한 해상도가 모두 필요한 **Semantic Segmentation**의 핵심입니다.
@@ -393,9 +494,13 @@ Segmentation은 줄어든 해상도를 원본 크기로 복원해야 합니다.
 
 ---
 
+<div class="back-to-toc"><a href="#toc">↑ 목차로</a></div>
+
 ## Part 4. 시퀀스 모델링: RNN, BPTT, LSTM/GRU와 Attention
+{: #part-4 }
 
 ### 4.1 FFNN · TDNN의 한계와 RNN의 등장
+{: #sec-4-1 }
 
 - **FFNN**: 현재 출력이 현재 입력에만 의존해 순서 정보를 담지 못합니다.
 - **TDNN (Time Delay NN)**: 고정 길이 sliding window $$[x_t, x_{t-1}, x_{t-2}, x_{t-3}]$$를 FFNN(또는 1D Conv)에 넣지만, ① window 크기가 하이퍼파라미터이고, ② 가변 길이 시퀀스와 장기 기억에 취약합니다.
@@ -412,6 +517,7 @@ $$h_t = \tanh\!\left(W_{xh} x_t + W_{hh} h_{t-1} + b_h\right), \qquad y_t = W_{h
 ---
 
 ### 4.2 BPTT, Truncated BPTT, 그리고 Stateful vs Stateless
+{: #sec-4-2 }
 
 - **BPTT (Backpropagation Through Time)**: 시간축으로 펼친 RNN을 하나의 깊은 FFNN으로 보고 각 시점의 기울기를 구해 공유 가중치별로 합산($$\frac{\partial C}{\partial U} = \sum_i \frac{\partial C}{\partial U_i}$$)해 업데이트합니다.
 - **Truncated BPTT**: 시퀀스가 매우 길면 메모리·연산량 폭증과 기울기 소실이 생기므로, 일정 구간(**lookback**)만큼만 잘라 근사 기울기로 역전파합니다. 입력 텐서 형태는 보통 `(batch_size, timesteps, input_dim)`입니다.
@@ -429,6 +535,7 @@ $$\frac{\partial L}{\partial h_{t-1}} = \frac{\partial L}{\partial h_t} \cdot \t
 ---
 
 ### 4.3 LSTM과 GRU: 기억의 고속도로
+{: #sec-4-3 }
 
 **LSTM (Long Short-Term Memory)**은 단기 계산용 **hidden state $$h_t$$**와 별개로, 장기 기억을 실어 나르는 **cell state $$c_t$$**를 분리하고 3개의 Sigmoid Gate(0=차단, 1=통과)로 기억의 출입을 정밀 제어합니다.
 
@@ -481,6 +588,7 @@ RNN/LSTM의 시간축 연결에 매 스텝 다른 일반 Dropout을 걸면 장�
 ---
 
 ### 4.4 Visual Attention과 Attention LSTM (그리고 Transformer로)
+{: #sec-4-4 }
 
 #### 1) CNN–LSTM Image Captioning & Visual Attention
 - **기본 CNN–LSTM**: 사전학습 CNN(분류 softmax 제거)으로 이미지를 하나의 벡터로 인코딩한 뒤, LSTM 디코더가 `<start>`부터 단어 임베딩($$E \in \mathbb{R}^{V \times d}$$)을 되먹이며 문장을 생성합니다(첫 셀에만 이미지 주입 vs 긴 캡션을 위해 매 셀에 주입).
@@ -503,9 +611,13 @@ RNN/LSTM의 시간축 연결에 매 스텝 다른 일반 Dropout을 걸면 장�
 
 ---
 
+<div class="back-to-toc"><a href="#toc">↑ 목차로</a></div>
+
 ## Part 5. 표현 학습과 생성 모델의 출발: Auto-Encoder & VAE
+{: #part-5 }
 
 ### 5.1 Auto-Encoder (AE)와 차원 축소 (PCA vs AE)
+{: #sec-5-1 }
 
 **Auto-Encoder**는 입력 $$x$$를 인코더로 저차원 **latent vector $$z$$**(병목, bottleneck)에 압축한 뒤, 디코더로 다시 원본 $$x$$와 비슷하게 복원($$\hat{x} \approx x$$)하도록 학습하는 **비지도 학습** 모델입니다.
 
@@ -526,6 +638,7 @@ RNN/LSTM의 시간축 연결에 매 스텝 다른 일반 Dropout을 걸면 장�
 ---
 
 ### 5.2 Variational Auto-Encoder (VAE)와 Reparameterization Trick
+{: #sec-5-2 }
 
 일반 AE는 입력 $$x$$를 잠재 공간의 **단일 점 $$z$$**로 매핑해 잠재 공간이 불규칙하게 흩어져 있어, 임의의 점을 뽑아 새 데이터를 생성하기 어렵습니다. **VAE**는 인코더가 입력 $$x$$를 **확률 분포의 평균 $$\mu_x$$와 표준편차 $$\sigma_x$$**로 출력해 근사 사후분포 $$q_\phi(z \mid x) = \mathcal{N}(\mu_x, \sigma_x^2)$$를 학습하는 **생성 모델**입니다.
 
@@ -573,13 +686,338 @@ def vae_step(mu, logvar, x_recon, x, beta=1.0):
 
 ---
 
+---
+
+<div class="back-to-toc"><a href="#toc">↑ 목차로</a></div>
+
+## Part 6. Generative Adversarial Network (GAN)
+{: #part-6 }
+
+### 6.1 적대적 생성 신경망의 구조와 Minimax 게임
+{: #sec-6-1 }
+
+**GAN**(Ian Goodfellow, 2014)은 **위조지폐범(Generator $$G$$)**과 **감별사(Discriminator $$D$$)** 두 신경망이 서로 경쟁하며 동시에 실력을 키우는 생성 모델입니다.
+
+- **Generator $$G(z)$$**: 무작위 노이즈 벡터 $$z \sim p_z(z)$$를 입력받아 진짜 같은 가짜 샘플을 만들어 $$D$$를 속이려 합니다.
+- **Discriminator $$D(x)$$**: 샘플 $$x$$가 진짜 데이터인지(1), $$G$$가 만든 가짜인지(0) 확률로 판별합니다.
+- 학습이 끝나면 보통 $$D$$는 버리고, 진짜 분포를 완벽히 익힌 $$G$$만 생성기로 사용합니다.
+
+![GAN의 생성자(G)와 판별자(D) 적대적 학습 구조](/images/blog/oh-dl-gan-arch.png)
+
+> *출처: 고려대학교 오승상 교수님 딥러닝 강의 (OhDeepLearning.pdf, p.163)*
+
+#### Minimax 목적함수와 Nash Equilibrium (내시 균형)
+
+$$\min_{G} \max_{D} V(D, G) = \mathbb{E}_{x \sim p_{\text{data}}(x)}[\log D(x)] + \mathbb{E}_{z \sim p_z(z)}[\log(1 - D(G(z)))]$$
+
+- **$$D$$의 입장(최대화)**: 진짜 샘플에는 $$D(x) \to 1$$, 가짜 샘플에는 $$D(G(z)) \to 0$$을 출력해 $$V(D, G)$$를 키웁니다. 고정된 $$G$$에 대한 이론적 최적 판별자는 다음과 같습니다.
+
+$$D^*_G(x) = \frac{p_{\text{data}}(x)}{p_{\text{data}}(x) + p_g(x)}$$
+
+- **$$G$$의 입장(최소화)**: $$D(G(z)) \to 1$$이 되도록 $$p_g$$를 $$p_{\text{data}}$$에 밀착시킵니다.
+- **전역 최적점 (Nash Equilibrium)**: 결국 **$$p_g = p_{\text{data}}$$**에 도달하면 최적 판별자도 모든 샘플에 대해 **$$D^*(x) = \frac{1}{2}$$**(동전 던지기 수준)밖에 낼 수 없게 되며, 이때 $$V(D^*, G^*) = -\log 4$$입니다.
+
+{% include anim_video.html src="/assets/animations/dl-gan-minimax.mp4" title="GAN 적대적 학습: 생성 분포 p_g가 진짜 분포 p_data를 따라잡아 내시 균형(D=0.5)에 도달하는 과정" caption="초기에는 p_g와 p_data가 떨어져 있어 D가 완벽히 구별하지만, G가 분포를 점차 일치시키면 결국 D(x)=0.5 평형에 도달합니다." %}
+
+```python
+import torch
+import torch.nn.functional as F
+
+def gan_step(G, D, opt_G, opt_D, real_x, z_dim):
+    B = real_x.size(0)
+    # 1) Discriminator 업데이트: 진짜 -> 1, 가짜 -> 0
+    z = torch.randn(B, z_dim, device=real_x.device)
+    fake_x = G(z).detach()                       # D 학습 시 G로 역전파 차단
+    loss_D = (
+        F.binary_cross_entropy(D(real_x), torch.ones(B, 1, device=real_x.device))
+        + F.binary_cross_entropy(D(fake_x), torch.zeros(B, 1, device=real_x.device))
+    )
+    opt_D.zero_grad(); loss_D.backward(); opt_D.step()
+
+    # 2) Generator 업데이트: 가짜를 D가 진짜(1)로 착각하도록 유도
+    z = torch.randn(B, z_dim, device=real_x.device)
+    loss_G = F.binary_cross_entropy(D(G(z)), torch.ones(B, 1, device=real_x.device))
+    opt_G.zero_grad(); loss_G.backward(); opt_G.step()
+    return loss_D.item(), loss_G.item()
+```
+
+---
+
+### 6.2 GAN 학습의 3대 난제
+{: #sec-6-2 }
+
+1. **Diminished Gradient (초기 기울기 소실)**: 학습 초반에 $$D$$가 너무 빨리 완벽해지면 $$D(G(z)) \approx 0$$이 되어 $$\log(1 - D(G(z)))$$의 기울기가 거의 0으로 죽습니다. 실무에서는 $$G$$가 $$\log(1 - D(G(z)))$$를 최소화하는 대신 **$$-\log D(G(z))$$를 최소화**(Non-saturating loss)합니다.
+2. **Mode Collapse (모드 붕괴)**: $$G$$가 데이터 전체의 다양성을 배우지 않고, $$D$$를 가장 쉽게 속이는 **특정 몇 가지 패턴만 반복 생성**하는 현상입니다(예: MNIST 0~9 중 `1`만 계속 생성).
+3. **Non-convergence (불안정한 진동)**: 두 플레이어가 동시에 파라미터를 바꾸므로 경사하강법이 균형점에 수렴하지 못하고 빙빙 돌기 쉽습니다.
+
+---
+
+### 6.3 핵심 GAN 패밀리 총정리 (DCGAN ~ InfoGAN)
+{: #sec-6-3 }
+
+| 모델 | 핵심 아이디어 | 주요 성과 · 활용 |
+| :--- | :--- | :--- |
+| **DCGAN** | MLP 대신 **Transposed Conv($$G$$) + Strided Conv($$D$$) + BatchNorm** 결합 | 안정적 이미지 생성, 잠재 공간 벡터 연산(안경 낀 남자 − 남자 + 여자 = 안경 낀 여자) |
+| **PGGAN** | $$4\times 4$$ 저해상도에서 시작해 층을 점진적으로 쌓아 **$$1024\times 1024$$**까지 성장 | 초고해상도 얼굴 생성 안정화 |
+| **cGAN (Conditional)** | $$G(z, y)$$와 $$D(x, y)$$에 **클래스 라벨 $$y$$**를 조건으로 함께 주입 | 원하는 클래스(예: 숫자 `7`) 지정 생성 |
+| **Pix2Pix** | cGAN + **L1 복원 손실**로 **쌍(Paired)** 이미지 변환 | 스케치 → 사진, 흑백 → 컬러, 위성 → 지도 |
+| **CycleGAN** | 쌍이 없는(**Unpaired**) 두 도메인 $$X \leftrightarrow Y$$에 **Cycle Consistency Loss** 도입 | 말 ↔ 얼룩말, 여름 ↔ 겨울, 사진 ↔ 모네 화풍 |
+| **SGAN (Semi-supervised)** | $$D$$를 $$K$$개 실제 클래스 + 1개 가짜 클래스(총 $$K+1$$) 분류기로 확장 | 라벨이 극소수인 데이터에서도 높은 분류 성능 |
+| **WGAN** | JS 발산 대신 **Wasserstein(Earth-Mover) 거리** 도입 + Critic 가중치 클리핑 | 겹치지 않는 분포에서도 기울기 유지, **Loss 크기가 생성 품질과 비례** |
+| **InfoGAN** | 잠재 코드 $$c$$와 생성 이미지 $$G(z, c)$$의 **상호정보량 $$I(c; G(z, c))$$** 극대화 | 비지도 방식으로 회전 각도·굵기 등 **해석 가능한 잠재 변수** 분리 학습 |
+
+![Pix2Pix(Paired) vs CycleGAN(Unpaired) 구조와 Cycle Consistency Loss](/images/blog/oh-dl-cyclegan.png)
+
+> *출처: 고려대학교 오승상 교수님 딥러닝 강의 (OhDeepLearning.pdf, p.185)*
+
+#### 왜 WGAN(Wasserstein GAN)이 혁신적인가?
+기존 GAN은 사실상 $$p_{\text{data}}$$와 $$p_g$$ 사이의 **Jensen–Shannon(JS) Divergence**를 최소화합니다. 그런데 고차원 공간에서 두 분포가 전혀 겹치지 않으면 JS 발산은 거리가 얼마나 멀든 **항상 상수 $$\log 2$$**가 되어 미분(기울기)이 `0`이 됩니다.
+
+반면 **Wasserstein (Earth-Mover) Distance**는 한 분포의 흙더미를 다른 분포 모양으로 옮기는 **최소 운반 비용**으로 거리를 재므로, 두 분포가 떨어져 있어도 거리에 비례하는 매끄러운 기울기를 제공합니다.
+
+$$W(P, Q) = \inf_{\gamma \in \Pi(P, Q)} \mathbb{E}_{(x, y) \sim \gamma}\bigl[\lVert x - y \rVert\bigr] = \int_0^1 \lvert F_P^{-1}(y) - F_Q^{-1}(y) \rvert \, dy$$
+
+![Wasserstein(Earth-Mover) 거리의 최적 수송 직관과 CDF 면적 표현](/images/blog/oh-dl-wgan.png)
+
+> *출처: 고려대학교 오승상 교수님 딥러닝 강의 (OhDeepLearning.pdf, p.193)*
+
+실제 WGAN 구현에서는 판별자(Critic $$f_w$$) 마지막의 Sigmoid를 제거하고 1-Lipschitz 제약을 위해 가중치를 $$[-c, c]$$로 클리핑하며, $$G$$ 1회당 Critic을 $$n_{\text{critic}}=5$$회 학습합니다.
+
+---
+
+<div class="back-to-toc"><a href="#toc">↑ 목차로</a></div>
+
+## Part 7. 자연어 처리(NLP): Word2Vec · Transformer · BERT
+{: #part-7 }
+
+### 7.1 통계 언어모델(n-gram)에서 분산 의미 표현(Word Embedding)으로
+{: #sec-7-1 }
+
+- **통계 언어모델 (SLM / $$n$$-gram)**: 직전 $$n-1$$개 단어만 보고 다음 단어 확률을 빈도수로 추정합니다. 문맥 길이가 커지면 조합이 기하급수적으로 늘어나 **데이터 희소성(Sparsity)** 문제가 심각합니다.
+- **One-hot Vector의 한계**: 어휘 수 $$V$$가 10만 개면 10만 차원 희소 벡터가 되고, `cat`과 `dog`의 내적이 0이라 단어 간 **의미적 유사도**를 전혀 표현하지 못합니다.
+- **분포 가설 (Distributional Hypothesis)**: *“비슷한 문맥에 함께 등장하는 단어는 비슷한 의미를 가진다.”* 이를 저차원 실수 벡터로 압축한 것이 **Word Embedding**입니다.
+
+---
+
+### 7.2 Word2Vec: CBOW vs Skip-gram & Negative Sampling
+{: #sec-7-2 }
+
+**Word2Vec**(Mikolov, 2013)은 은닉층 1개짜리 얕은 신경망으로 주변 단어 예측 과제를 풀면서, 그 부산물인 **입력-은닉 가중치 행렬 $$W$$**를 단어 임베딩으로 얻습니다.
+
+![Word2Vec의 두 가지 구조 비교: CBOW vs Skip-gram](/images/blog/oh-dl-word2vec.png)
+
+> *출처: 고려대학교 오승상 교수님 딥러닝 강의 (OhDeepLearning.pdf, p.213)*
+
+| 구조 | 입력 → 출력 | 특징 | 권장 Window 크기 |
+| :--- | :--- | :--- | :--- |
+| **CBOW** (Continuous Bag-of-Words) | 주변 문맥 단어들의 합/평균 → **중심 단어 $$w(t)$$** 예측 | 학습 속도가 빠름, 자주 나오는 단어 표현에 유리 | 보통 `5` |
+| **Skip-gram** | **중심 단어 $$w(t)$$** → 주변 문맥 단어들 예측 | 느리지만 **드문 단어(희귀어)**와 세밀한 의미 포착에 우수 | 보통 `10` |
+
+{% include anim_video.html src="/assets/animations/dl-word2vec-skipgram.mp4" title="Word2Vec: Skip-gram 학습 쌍 추출과 임베딩 벡터 연산 (King − Man + Woman ≈ Queen)" caption="중심 단어로 주변 문맥을 예측하도록 학습하면, 비슷한 문맥의 단어들이 가까이 모이며 벡터의 방향 자체가 '성별·수도·시제' 같은 의미를 담게 됩니다." %}
+
+#### 거대 Softmax 병목 해결책: Hierarchical Softmax & Negative Sampling
+어휘 크기 $$V$$가 수십만 개이면 매 스텝마다 전체 어휘에 대해 Softmax 분모를 계산하는 비용 $$O(V)$$가 너무 큽니다.
+1. **Hierarchical Softmax**: 어휘를 이진 트리(Huffman tree)의 리프 노드에 배치해 계산량을 $$O(V) \to O(\log_2 V)$$로 줄입니다.
+2. **Negative Sampling (실무 핵심)**: 전체 어휘 대신 **진짜 문맥 단어 1개(양성)**와 무작위로 뽑은 **가짜 단어 $$k$$개(음성, 보통 5~20개)**만 이진 분류(Sigmoid)로 구별해 계산을 극적으로 가속합니다.
+
+```python
+import torch
+import torch.nn.functional as F
+
+def skipgram_neg_sampling_loss(center_vec, pos_vec, neg_vecs):
+    # center_vec, pos_vec: [B, D], neg_vecs: [B, K, D]
+    # 1) 진짜 주변 단어 쌍의 내적 -> 1에 가깝게 (log sigmoid(u^T v))
+    pos_score = (center_vec * pos_vec).sum(dim=-1)
+    pos_loss = -F.logsigmoid(pos_score)
+    # 2) 무작위 가짜 단어 K개와의 내적 -> 0에 가깝게 (log sigmoid(-u^T v_neg))
+    neg_score = torch.bmm(neg_vecs, center_vec.unsqueeze(-1)).squeeze(-1)
+    neg_loss = -F.logsigmoid(-neg_score).sum(dim=-1)
+    return (pos_loss + neg_loss).mean()
+```
+
+---
+
+### 7.3 Text CNN · Transformer · BERT
+{: #sec-7-3 }
+
+- **Text CNN**: 사전학습된 단어 임베딩 행렬 위에 높이 2·3·4짜리 1D/2D 커널을 슬라이딩해 n-gram 구문 특징을 병렬 추출하고 Max-over-time Pooling으로 문장 분류를 수행합니다.
+- **Transformer (2017)**: RNN의 순차 계산 병목을 완전히 없애고 **Self-Attention**과 **Multi-Head Attention**, 그리고 순서 정보를 주입하는 **Positional Encoding**만으로 시퀀스 전체를 병렬 처리합니다. *(상세 수식과 원리는 [Attention vs Multi-Head Attention](/blog/scaled-dot-product-vs-multi-head-attention/) 및 [Transformer 기초 가이드](/research-feed/2026-11-10-dl-02-transformer/) 참조)*
+- **BERT (Bidirectional Encoder Representations from Transformers, Google 2018)**:
+  - **구조**: Transformer **Encoder**만 깊게 쌓은 양방향 모델(`BERT-base`: 12층·110M, `BERT-large`: 24층·340M). GPT가 왼쪽 문맥만 보는 단방향(Causal)인 반면, BERT는 **좌우 양쪽 문맥**을 동시에 참조합니다.
+  - **입력 표현**: WordPiece 토큰(3만 어휘)에 **`Token Embedding + Segment Embedding(문장 A/B 구분) + Position Embedding`**을 더해 입력하며, 문장 맨 앞에 분류용 `[CLS]`, 문장 구분용 `[SEP]` 토큰을 붙입니다.
+  - **2가지 비지도 사전학습 과제** (BooksCorpus + Wikipedia):
+    1. **MLM (Masked Language Model)**: 입력 토큰의 15%를 `[MASK]` 등으로 가리고 양방향 문맥을 보고 원래 단어를 맞히는 빈칸 추론.
+    2. **NSP (Next Sentence Prediction)**: 두 문장 A, B가 실제로 이어지는 문장인지(`IsNext` / `NotNext`) 판별.
+  - **강점**: 한 번 대규모 사전학습을 해두면 출력층만 살짝 바꿔 감성 분석·질의응답(Q&A)·개체명 인식 등 다양한 하위 과제에 소량 데이터로 빠르게 **Fine-tuning**할 수 있습니다.
+
+![BERT 입력 임베딩 구조: Token + Segment + Position Embeddings](/images/blog/oh-dl-bert.png)
+
+> *출처: 고려대학교 오승상 교수님 딥러닝 강의 (OhDeepLearning.pdf, p.233)*
+
+---
+
+<div class="back-to-toc"><a href="#toc">↑ 목차로</a></div>
+
+## Part 8. Graph Neural Network (GNN)
+{: #part-8 }
+
+### 8.1 왜 그래프에는 CNN과 RNN을 그대로 쓰지 못하는가?
+{: #sec-8-1 }
+
+이미지는 격자(Grid), 텍스트는 1차원 사슬(Sequence)처럼 구조가 규칙적이지만, 소셜 네트워크·분자 구조·추천 시스템 같은 **그래프 $$G = (V, E)$$**는 다음 특징을 가집니다.
+- 노드마다 연결된 이웃 개수가 제각각이고,
+- **노드 순서가 고정되어 있지 않으며(Permutation Invariant)**,
+- 크기와 위상(Topology)이 고정되어 있지 않습니다.
+
+#### 초기 Node Embedding (Shallow Encoder)
+- **Encoder–Decoder 프레임워크**: 각 노드 $$v$$를 저차원 벡터 $$z_v$$로 매핑해 그래프에서 가까운 노드끼리 내적 $$z_u^T z_v$$가 커지도록 학습합니다.
+- **Matrix Factorization** 및 **DeepWalk (Random Walk)**: 그래프 위에서 무작위 보행(Random Walk)을 수행해 얻은 노드 방문 시퀀스를 문장처럼 보고 Word2Vec(Skip-gram + Hierarchical Softmax)으로 노드 임베딩을 학습합니다.
+- **한계**: ① 노드마다 고유 임베딩을 따로 외워야 해 파라미터가 $$O(\lvert V \rvert)$$로 크고, ② **학습 때 보지 못한 새 노드에는 적용 불가(Transductive)**하며, ③ 노드 자체의 속성 특징(feature)을 활용하지 못합니다.
+
+---
+
+### 8.2 GCN (Graph Convolutional Network, Kipf & Welling 2016)
+{: #sec-8-2 }
+
+**GCN**은 노드 특징 행렬 $$X$$와 그래프 연결 구조를 담은 인접 행렬 $$A$$를 함께 입력받아, 각 노드가 **자신과 이웃 노드들의 특징을 모아(Aggregate) 갱신**하는 신경망입니다.
+
+1. 기본 식 $$H^{(l+1)} = \sigma(A H^{(l)} W^{(l)})$$의 두 가지 문제: ① 자기 자신 특징이 빠짐 → **자기 루프 추가($$\tilde{A} = A + I$$)**, ② 이웃이 많은 허브 노드는 값이 폭발함 → **차수 행렬 $$\tilde{D}$$로 대칭 정규화**.
+2. 완성된 **GCN 레이어 전파 공식**:
+
+$$H^{(l+1)} = \sigma\!\left(\tilde{D}^{-1/2} \tilde{A} \tilde{D}^{-1/2} H^{(l)} W^{(l)}\right)$$
+
+- 단 **2층 GCN**만 쌓아도 각 노드가 2-hop 이웃의 구조와 특징까지 흡수하므로, Zachary's Karate Club(34명)처럼 소수 노드에만 라벨이 주어진 **반지도 노드 분류(Semi-supervised Node Classification)**에서 탁월한 성능을 보입니다(Weisfeiler–Lehman 그래프 동형 검사와 밀접).
+
+```python
+import torch
+import torch.nn as nn
+
+class SimpleGCNLayer(nn.Module):
+    def __init__(self, in_dim, out_dim):
+        super().__init__()
+        self.linear = nn.Linear(in_dim, out_dim, bias=False)
+
+    def forward(self, X, A):
+        # 1) 자기 연결 추가: A_tilde = A + I
+        A_tilde = A + torch.eye(A.size(0), device=A.device)
+        # 2) 대칭 차수 정규화: D^{-1/2} A_tilde D^{-1/2}
+        deg_inv_sqrt = A_tilde.sum(dim=1).pow(-0.5)
+        A_norm = deg_inv_sqrt.unsqueeze(1) * A_tilde * deg_inv_sqrt.unsqueeze(0)
+        # 3) 이웃 메시지 집계 + 선형 변환 + 비선형 활성화
+        return torch.relu(A_norm @ self.linear(X))
+```
+
+---
+
+### 8.3 GraphSAGE · Gated GNN · GAT (Graph Attention Network)
+{: #sec-8-3 }
+
+- **Transductive vs Inductive**:
+  - **Transductive (예: 기본 GCN)**: 전체 고정 그래프의 인접 행렬 $$A$$를 미리 알아야 하며, 새로운 노드가 추가되면 다시 학습해야 합니다.
+  - **Inductive (예: GraphSAGE, GAT)**: 특정 노드 ID가 아니라 **“이웃 특징을 집계하는 함수 자체”**를 학습하므로, 처음 보는 새로운 노드나 완전히 다른 그래프에도 즉시 일반화됩니다.
+
+![GraphSAGE의 계층적 이웃 특징 집계(Neighborhood Aggregation) 계산 트리](/images/blog/oh-dl-gnn-agg.png)
+
+> *출처: 고려대학교 오승상 교수님 딥러닝 강의 (OhDeepLearning.pdf, p.259)*
+
+- **GraphSAGE**: 각 층에서 노드 $$v$$의 이웃 특징을 순서에 무관한(Permutation-invariant) **Aggregator**(Mean / Max-Pool / LSTM)로 요약한 뒤, 자기 자신의 이전 벡터와 이어 붙여 갱신합니다. 모든 노드가 같은 집계 가중치를 공유합니다.
+- **Gated GNN (GGNN)**: 이웃 메시지 집계 후 업데이트 단계에 **GRU 게이트**를 도입해 여러 스텝 전파 시 장기 의존성을 안정화합니다.
+- **GAT (Graph Attention Network, 2017)**: GCN은 연결 차수만으로 이웃 가중치를 고정하지만, **GAT는 이웃 노드 $$u$$가 중심 노드 $$v$$에 얼마나 중요한지 어텐션 가중치 $$\alpha_{vu}$$를 동적으로 학습**합니다.
+
+$$\alpha_{vu} = \frac{\exp\!\left(\operatorname{LeakyReLU}\!\left(a^T [W h_v \parallel W h_u]\right)\right)}{\sum_{k \in \mathcal{N}(v) \cup \{v\}} \exp\!\left(\operatorname{LeakyReLU}\!\left(a^T [W h_v \parallel W h_k]\right)\right)}, \qquad h'_v = \sigma\!\left(\sum_{u \in \mathcal{N}(v) \cup \{v\}} \alpha_{vu} W h_u\right)$$
+
+- Transformer처럼 $$M$$개의 독립 헤드를 병렬 계산해 이어 붙이는 **Multi-Head Graph Attention**으로 학습 안정성과 해석 가능성(어떤 이웃 엣지가 결정적이었는지 시각화)을 함께 높입니다.
+
+{% include anim_video.html src="/assets/animations/dl-gnn-message-passing.mp4" title="GNN Message Passing 비교: GCN(차수 기반 균등 집계) vs GAT(이웃별 어텐션 가중치 동적 학습)" caption="이웃 노드 B·C·D·E의 특징이 중심 노드 A로 모여 표현이 갱신될 때, GCN은 구조 기반 고정 가중치를 쓰지만 GAT는 중요한 이웃(B: 0.55)에 더 큰 가중치를 부여합니다." %}
+
+---
+
+<div class="back-to-toc"><a href="#toc">↑ 목차로</a></div>
+
+## Part 9. 모델 성능 평가 지표 (Performance Measures)
+{: #part-9 }
+
+### 9.1 Confusion Matrix와 정확도(Accuracy)의 함정
+{: #sec-9-1 }
+
+이진 분류 모델의 예측 결과는 실제 정답과 예측값의 조합으로 4칸 표(**Confusion Matrix**)에 정리됩니다.
+
+![Confusion Matrix와 주요 분류 성능 평가 지표 총정리](/images/blog/oh-dl-confusion.png)
+
+> *출처: 고려대학교 오승상 교수님 딥러닝 강의 (OhDeepLearning.pdf, p.272)*
+
+- **TP (True Positive)**: 양성을 양성으로 맞춤 / **TN (True Negative)**: 음성을 음성으로 맞춤
+- **FP (False Positive, Type I Error / 오탐)**: 실제 음성인데 양성으로 잘못 경보
+- **FN (False Negative, Type II Error / 미탐)**: 실제 양성인데 놓침
+
+> **왜 Accuracy만 보면 위험한가?**
+> 전체 10,000명 중 희귀 질환 환자가 10명(0.1%)뿐인 불균형 데이터에서, 무조건 “전부 정상(Negative)”만 찍는 엉터리 모델도 **Accuracy가 99.9%**나 나옵니다. 따라서 불균형 문제에서는 Precision, Recall, F1, ROC–AUC를 반드시 함께 봐야 합니다.
+
+---
+
+### 9.2 Precision · Recall · F1 Score · ROC Curve & AUC
+{: #sec-9-2 }
+
+| 지표 | 수식 | 직관적 의미 |
+| :--- | :--- | :--- |
+| **Accuracy (정확도)** | $$\frac{TP + TN}{TP + TN + FP + FN}$$ | 전체 중 맞춘 비율 (클래스 균형일 때 유효) |
+| **Precision (정밀도, PPV)** | $$\frac{TP}{TP + FP}$$ | 모델이 **양성이라 예측한 것 중** 진짜 양성 비율 (오탐 줄이기) |
+| **Recall (재현율, TPR / Sensitivity)** | $$\frac{TP}{TP + FN}$$ | **실제 양성 중** 모델이 놓치지 않고 잡아낸 비율 (미탐 줄이기) |
+| **Specificity (특이도, TNR)** | $$\frac{TN}{TN + FP}$$ | 실제 음성 중 음성으로 올바르게 걸러낸 비율 ($$FPR = 1 - \text{Specificity}$$) |
+| **F1 Score** | $$\frac{2 \cdot \text{Precision} \cdot \text{Recall}}{\text{Precision} + \text{Recall}}$$ | Precision과 Recall의 **조화평균** (둘 중 하나라도 낮으면 크게 하락) |
+
+#### ROC Curve & AUC (Area Under Curve)
+분류 임계값(Threshold $$T$$)을 0에서 1까지 연속으로 바꾸며 **가로축 FPR(오탐률)** 대비 **세로축 TPR(재현율)**을 그린 곡선이 **ROC Curve**입니다. 곡선이 왼쪽 위 모서리($$(0, 1)$$)에 가까울수록 우수하며, 곡선 아래 면적 **AUC**가 `1.0`이면 완벽한 분류기, `0.5`(대각 점선)면 무작위 추측과 같습니다.
+
+![다중 클래스 ROC Curve와 AUC(Area Under Curve) 비교](/images/blog/oh-dl-roc.png)
+
+> *출처: 고려대학교 오승상 교수님 딥러닝 강의 (OhDeepLearning.pdf, p.275)*
+
+#### Precision–Recall Tradeoff: 실전 임계값 선택
+임계값을 높이면 확실한 것만 양성으로 찍어 **Precision은 오르지만 Recall은 떨어지고**, 임계값을 낮추면 반대가 됩니다. 과제 성격에 따라 우선순위를 정해야 합니다.
+- **Precision 중시 예 (어린이 안전 영상 필터)**: 괜찮은 영상을 좀 걸러내더라도(낮은 Recall) 유해 영상이 절대 통과하지 않게 확실히 안전한 영상만 노출(높은 Precision).
+- **Recall 중시 예 (매장 도난 감시·암 검진)**: 오경보가 조금 울리더라도(낮은 Precision) 실제 도둑이나 암 환자를 절대 놓치지 않는 것이 최우선(높은 Recall).
+
+![임계값(Threshold) 변화에 따른 Precision–Recall Tradeoff 직관](/images/blog/oh-dl-pr-tradeoff.png)
+
+> *출처: 고려대학교 오승상 교수님 딥러닝 강의 (OhDeepLearning.pdf, p.279)*
+
+```python
+import torch
+
+def classification_metrics(y_true, y_prob, threshold=0.5, eps=1e-8):
+    y_pred = (y_prob >= threshold).long()
+    tp = ((y_pred == 1) & (y_true == 1)).sum().float()
+    fp = ((y_pred == 1) & (y_true == 0)).sum().float()
+    fn = ((y_pred == 0) & (y_true == 1)).sum().float()
+    tn = ((y_pred == 0) & (y_true == 0)).sum().float()
+
+    precision = tp / (tp + fp + eps)
+    recall = tp / (tp + fn + eps)                # TPR (Sensitivity)
+    fpr = fp / (fp + tn + eps)                   # 1 - Specificity
+    f1 = 2 * precision * recall / (precision + recall + eps)
+    return {
+        "precision": precision.item(),
+        "recall": recall.item(),
+        "fpr": fpr.item(),
+        "f1": f1.item(),
+    }
+```
+
+---
+
+<div class="back-to-toc"><a href="#toc">↑ 목차로</a></div>
+
+---
+
 <div class="related-notes">
-  <h3>다음 편 &amp; 함께 읽으면 좋은 기초 논문</h3>
+  <h3>함께 읽으면 좋은 심화 정리 &amp; 기초 논문 로드맵</h3>
   <ul>
-    <li><a href="/blog/oh-deep-learning-notes-part2/"><strong>→ 딥러닝 핵심 이론 총정리 (2부): GAN · NLP/Word2Vec/BERT · GNN · 성능 평가 지표 (교재 p.160~279)</strong></a></li>
+    <li><a href="/blog/scaled-dot-product-vs-multi-head-attention/">Scaled Dot-Product Attention과 Multi-Head Attention은 무엇이 다른가</a></li>
     <li><a href="/research-feed/2026-11-10-dl-01-resnet/">ResNet (2015): 지름길 화살표 하나(Skip Connection)로 152층 딥러닝의 길을 열다</a> — 애니메이션 &amp; PyTorch 코드</li>
     <li><a href="/research-feed/2026-11-10-dl-02-unet/">U-Net (2015): Encoder-Decoder와 Skip Connection으로 픽셀 경계를 되살리다</a> — 애니메이션 &amp; PyTorch 코드</li>
     <li><a href="/research-feed/2026-11-10-dl-03-deeplabv3plus/">DeepLabV3+ (2018): Dilated Convolution(ASPP)과 Depthwise Separable Conv의 완성</a></li>
     <li><a href="/research-feed/2026-11-10-dl-02-transformer/">Attention Is All You Need (2017): RNN을 버리고 Self-Attention으로 시퀀스를 정복한 Transformer</a></li>
+    <li><a href="/research-feed/2026-11-10-dl-06-clip/">CLIP (2021): 대조학습으로 이미지와 텍스트를 하나의 임베딩 공간에 정렬하다</a></li>
   </ul>
 </div>

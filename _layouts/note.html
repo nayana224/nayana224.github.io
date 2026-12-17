@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="{{ '/stylesheets/notes.css?v=20261217-2' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/stylesheets/notes.css?v=20261217-3' | relative_url }}">
   <script>
     window.MathJax = {
       tex: {
@@ -105,10 +105,10 @@
 
       applyLanguage(lang);
 
-      // Auto-build compact TOC for long articles with 3+ h2 sections
+      // Auto-build compact TOC for long articles with 3+ h2 sections (skip if article has custom .study-toc)
       var content = document.querySelector('.note-content');
       var toc = document.getElementById('note-toc');
-      if (content && toc) {
+      if (content && toc && !content.querySelector('.study-toc')) {
         var headings = Array.prototype.slice.call(content.querySelectorAll('h2, h3')).filter(function (h) {
           return !h.closest('.concept-card, .compare-card, .related-notes');
         });
