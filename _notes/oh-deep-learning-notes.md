@@ -118,6 +118,11 @@ $$\frac{\partial C}{\partial w_{ij}} = \sum_n x_i^n \, \frac{d\hat{y}_j^n}{dz_j^
 - Sigmoid의 출력은 $$0 < \sigma(z) < 1$$이므로 도함수 $$\sigma'(z) = \sigma(z)(1-\sigma(z))$$는 아무리 커도 최댓값이 **$$0.25$$**($$\sigma(z)=0.5$$일 때)를 넘지 못합니다.
 - 예컨대 층마다 $$\sigma'(z) \approx 0.2$$라면 5층만 거슬러 올라가도 $$0.2^5 = 0.00032$$, 10층이면 $$0.2^{10} \approx 10^{-7}$$로 기울기가 사라집니다.
 - **치명적인 이유**: 앞쪽 층이 먼저 엣지·모양 같은 기초 특징을 잘 뽑아야 뒤쪽 층이 의미 있는 조합을 학습할 수 있는데, 정작 앞쪽 층일수록 역전파 경로가 길어 기울기가 0에 가까워져 거의 랜덤 상태로 멈춰 버립니다(2차 AI 겨울).
+
+![깊은 신경망에서 순전파와 달리 역전파 신호가 입력층으로 갈수록 희미해지는 기울기 소실 현상](/images/blog/oh-dl-vanishing-grad.png)
+
+> *출처: 고려대학교 오승상 교수님 딥러닝 강의 (OhDeepLearning.pdf, p.33)*
+
 - **2가지 돌파구**: ① 양수 영역 미분값이 항상 **1**인 **ReLU** 활성화 함수(Hinton, 2010), ② 곱셈 사슬에 **덧셈 지름길($$+1$$)**을 열어주는 **ResNet Skip Connection**(2015).
 
 ---
@@ -142,6 +147,9 @@ $$\frac{\partial C}{\partial w_{ij}} = \sum_n x_i^n \, \frac{d\hat{y}_j^n}{dz_j^
 $$F(x) = \sum_k c_k \, \sigma\!\left(\sum_{i=1}^n w_{ik} x_i + b_k\right)$$
 
 - **직관적 이해**: Sigmoid에서 가중치 $$w$$를 매우 크게 키우면(예: $$\sigma(100(x - 0.4))$$) 특정 위치 $$s = -b/w$$에서 뚝 끊기는 **계단 함수(step function)**가 되고, 계단 함수 두 개를 빼면 원하는 구간·높이의 **사각 기둥(bump function)**을 만들 수 있습니다. 이런 기둥을 촘촘히 합치면 어떤 연속 곡선도 근사할 수 있습니다.
+
+{% include anim_video.html src="/assets/animations/dl-uat-bump.mp4" title="보편 근사 정리: Sigmoid → Step → Bump 기둥으로 연속 곡선 근사하기" caption="가중치 w를 키워 Sigmoid를 계단(Step)으로 만들고, 두 계단의 차로 기둥(Bump)을 만든 뒤 기둥 개수를 늘려 임의의 목표 곡선 f(x)에 정밀하게 근사하는 과정입니다." %}
+
 - **그럼 왜 Shallow 대신 Deep을 쓰나?**: 이론상 1층으로 가능해도 현실에서는 기하급수적으로 많은 노드가 필요합니다. 같은 **75개 가중치**를 쓰더라도 `4→15→1`(Shallow)은 경로 15개·비선형성 2회인 반면, `4→5→5→5→1`(Deep)은 경로 **125개·비선형성 4회**로 표현력이 압도적으로 높습니다.
 - **Hinton의 핵심 결론**: 깊은 망을 실제로 학습시키려면 ① 무작정 랜덤 초기화하지 말고 적절한 **가중치 초기화**(Xavier/He)를 쓰고, ② Sigmoid 대신 **ReLU** 계열 비선형 함수를 써야 합니다.
 
@@ -174,6 +182,8 @@ $$F(x) = \sum_k c_k \, \sigma\!\left(\sum_{i=1}^n w_{ik} x_i + b_k\right)$$
 | **RMSProp** | 누적 합 대신 최근 기울기 제곱의 **지수 이동 평균** 사용 | $$G^t = \gamma G^{t-1} + (1-\gamma)(\nabla C)^2$$ | AdaGrad의 학습률 0 수렴 문제 해결 |
 | **Adam** | **Momentum(1차 모멘트) + RMSProp(2차 모멘트) + 초기 편향 보정** | $$\hat{m} = \frac{m^{t+1}}{1-\beta_1^{t+1}}, \; \hat{G} = \frac{G^{t+1}}{1-\beta_2^{t+1}}$$<br>$$\theta^{t+1} = \theta^t - \eta \frac{\hat{m}}{\sqrt{\hat{G} + \epsilon}}$$ | 대부분 딥러닝 과제의 기본 선택($$\beta_1=0.9, \beta_2=0.999, \epsilon=10^{-8}$$) |
 
+{% include anim_video.html src="/assets/animations/dl-optimizer-ravine.mp4" title="Optimizer 3종 비교: 좁은 손실 골짜기(Ravine)에서의 수렴 경로" caption="세로 방향 경사가 가파른 타원형 손실 지형에서 SGD는 벽면 사이를 심하게 진동하지만, Momentum은 진동을 상쇄하고, Adam은 축별 보폭까지 조절해 최솟값에 가장 빠르게 도달합니다." %}
+
 ---
 
 ### 2.3 데이터 분할, Bias–Variance Tradeoff, 그리고 과적합 방지
@@ -198,6 +208,10 @@ $$F(x) = \sum_k c_k \, \sigma\!\left(\sum_{i=1}^n w_{ik} x_i + b_k\right)$$
 나이(20~60)와 연봉(수천만 원)처럼 피처 스케일이 다르면 손실 등고선이 납작한 타원이 되어 경사하강법이 심하게 지그재그로 움직입니다.
 - **Normalization (Min-Max)**: $$x' = \frac{x - \min(x)}{\max(x) - \min(x)} \in [0, 1]$$
 - **Standardization (Z-score)**: $$x' = \frac{x - \mu}{\sigma}$$ (평균 0, 표준편차 1) → 분포 형태를 유지하며 **이상치(outlier)에 더 강인**합니다.
+
+![Normalization으로 손실 등고선이 원형에 가까워지는 효과와 Standardization z-score 분포 변환](/images/blog/oh-dl-norm-std.png)
+
+> *출처: 고려대학교 오승상 교수님 딥러닝 강의 (OhDeepLearning.pdf, p.67)*
 
 ---
 
@@ -291,6 +305,8 @@ $$H_{\text{out}} = \left\lfloor \frac{H_{\text{in}} + 2P - K_H}{S_H} \right\rflo
 - **Max Pooling**: 보통 $$2\times 2$$ 영역에서 최댓값만 취해 해상도를 절반으로 줄입니다(각 채널마다 독립 적용). 계산량·FC 파라미터를 줄이고 작은 이동에 둔감하게 만듭니다.
 - **CNN 계층적 표현**: 낮은 층은 엣지·선 → 중간 층은 눈·코·입 같은 부품 → 높은 층은 객체 전체 의미(high-level semantic feature)를 학습합니다.
 
+{% include anim_video.html src="/assets/animations/dl-conv-pooling.mp4" title="CNN 핵심 연산: 3×3 Convolution 슬라이딩과 2×2 Max Pooling" caption="동일한 3×3 필터(가중치 공유)가 4×4 입력 위를 이동하며 원소별 곱의 합으로 2×2 Feature Map을 만들고, 2×2 Max Pooling이 최댓값(6)만 남겨 해상도를 압축합니다." %}
+
 ---
 
 ### 3.3 대표 CNN 아키텍처 계보: VGG → GoogLeNet → ResNet → SENet
@@ -314,6 +330,10 @@ $$\frac{\partial C}{\partial x_k} = \frac{\partial C}{\partial x_K}\left(1 + \fr
   2. **Excitation**: 병목 MLP($$C \to C/r \to C$$)와 Sigmoid로 채널별 중요도 $$s = \sigma(W_2 \operatorname{ReLU}(W_1 z)) \in (0, 1)$$ 계산.
   3. **Recalibration**: 원래 채널에 중요도 스칼라를 곱해 강조/억제($$\tilde{u}_c = s_c u_c$$).
 
+![SENet의 Squeeze-Excitation-Recalibration 흐름과 SE-ResNet 블록 결합 구조](/images/blog/oh-dl-senet.png)
+
+> *출처: 고려대학교 오승상 교수님 딥러닝 강의 (OhDeepLearning.pdf, p.105)*
+
 ---
 
 ### 3.4 특수 Convolution, Conv Dropout, 그리고 Up-sampling · U-Net
@@ -321,8 +341,16 @@ $$\frac{\partial C}{\partial x_k} = \frac{\partial C}{\partial x_K}\left(1 + \fr
 #### 1) Dilated Convolution (확장 합성곱)
 커널 내부 샘플링 간격(dilation rate)을 벌려 파라미터나 해상도 손실 없이 **Receptive Field를 지수적으로 확장**합니다(1-dilated $$3\times 3 \to$$ 2-dilated $$7\times 7 \to$$ 4-dilated $$15\times 15$$). 넓은 문맥과 정밀한 해상도가 모두 필요한 **Semantic Segmentation**의 핵심입니다.
 
+![Dilated Convolution 1·2·4단계에서 Receptive Field가 3×3에서 15×15로 지수 확장되는 과정](/images/blog/oh-dl-dilated-conv.png)
+
+> *출처: 고려대학교 오승상 교수님 딥러닝 강의 (OhDeepLearning.pdf, p.106)*
+
 #### 2) Depthwise Separable Convolution (경량화 핵심)
 표준 Convolution을 ① 채널별 독립 공간 필터(**Depthwise**, $$K^2 C$$)와 ② 채널 간 결합(**Pointwise $$1\times 1$$**, $$CF$$)으로 분리해 파라미터를 $$K^2 C F \longrightarrow K^2 C + C F$$로 대폭 줄입니다(모바일/온디바이스 CNN 핵심).
+
+![Standard Convolution vs Depthwise + Pointwise Separable Convolution 파라미터·연산량 비교](/images/blog/oh-dl-depthwise.png)
+
+> *출처: 고려대학교 오승상 교수님 딥러닝 강의 (OhDeepLearning.pdf, p.107)*
 
 ```python
 import torch.nn as nn
@@ -347,6 +375,10 @@ CNN feature map은 인접 픽셀끼리 강한 상관관계가 있어 일반 픽�
 - **Cutout**: 입력 이미지의 넓은 사각 영역을 가려 일부가 가려져도 추론하도록 정규화.
 - **Max-pooling Dropout**: pooling 시 항상 최댓값만 선택되지 않도록 확률적으로 마스킹.
 
+![CNN에서의 4가지 Dropout 기법 비교: Standard, Spatial, Cutout, Max-pooling Dropout](/images/blog/oh-dl-conv-dropout.png)
+
+> *출처: 고려대학교 오승상 교수님 딥러닝 강의 (OhDeepLearning.pdf, p.108)*
+
 #### 4) Up-sampling과 U-Net
 Segmentation은 줄어든 해상도를 원본 크기로 복원해야 합니다.
 - **Transposed Convolution**: 일반 Conv가 `many-to-one`($$y = Ax$$)이라면, 전치된 형태 행렬로 `one-to-many`($$y = A^T x$$)를 수행하되 **새로운 학습 가중치**로 업샘플링합니다.
@@ -366,6 +398,10 @@ Segmentation은 줄어든 해상도를 원본 크기로 복원해야 합니다.
 $$h_t = \tanh\!\left(W_{xh} x_t + W_{hh} h_{t-1} + b_h\right), \qquad y_t = W_{hy} h_t + b_y$$
 
 입출력 형태에 따라 **One-to-Many**(이미지 캡셔닝), **Many-to-One**(감성 분석), **Many-to-Many**(기계 번역)에 유연하게 적용됩니다.
+
+![RNN의 순환 구조를 시간축으로 펼친(Unrolled through time) 계산 흐름](/images/blog/oh-dl-rnn-unroll.png)
+
+> *출처: 고려대학교 오승상 교수님 딥러닝 강의 (OhDeepLearning.pdf, p.118)*
 
 ---
 
@@ -453,6 +489,10 @@ RNN/LSTM의 시간축 연결에 매 스텝 다른 일반 Dropout을 걸면 장�
 2. **Score 계산 방식**: Dot-product($$s_{t-1}^T h_i$$), General($$s_{t-1}^T W h_i$$), Concat($$v^T \tanh(W[s_{t-1}; h_i])$$)
 3. **가중합 컨텍스트**: $$\alpha_{ti} = \operatorname{softmax}(e_{ti}) \;\Rightarrow\; a_t = \sum_j \alpha_{tj} h_j \;\Rightarrow\; s_t = f(s_{t-1}, a_t, y_{t-1})$$
 
+![Attention LSTM 번역 예시: Decoder 상태 s_{t-1}로 Encoder hidden state들의 가중합 a_t를 계산해 결합](/images/blog/oh-dl-attention-lstm.png)
+
+> *출처: 고려대학교 오승상 교수님 딥러닝 강의 (OhDeepLearning.pdf, p.142)*
+
 - **남은 한계와 Transformer**: Attention으로 병목은 해소됐지만 여전히 LSTM 기반이라 $$t-1$$이 끝나야 $$t$$를 계산하는 **순차 계산(병렬화 불가)** 문제가 남았습니다. 이를 해결하기 위해 순환 구조를 완전히 걷어내고 Self-Attention만으로 모든 토큰을 한 번에 병렬 처리하는 **Transformer**로 진화하게 됩니다.
 
 ---
@@ -466,6 +506,10 @@ RNN/LSTM의 시간축 연결에 매 스텝 다른 일반 Dropout을 걸면 장�
 - **손실 함수**: 실수 데이터는 **MSE**($$\frac{1}{2}\sum_i (\hat{y}_i - x_i)^2$$), 이진 데이터는 **Cross-Entropy**를 사용합니다.
 - **3가지 성질**: 차원 축소(Dimensionality reduction), 학습 데이터 분포에 특화(Data-specific), 손실 압축(Lossy).
 - **PCA vs Auto-Encoder**: PCA는 데이터를 가장 잘 설명하는 **선형 부분공간**만 찾지만, AE는 비선형 활성화를 통해 S자 곡면 같은 **비선형 다양체(manifold)** 구조까지 학습해 훨씬 선명한 표현과 군집 분리를 만듭니다.
+
+![선형 차원 축소(PCA)와 비선형 차원 축소(Auto-Encoder)의 곡선 근사·복원·2D 군집 분리 비교](/images/blog/oh-dl-pca-vs-ae.png)
+
+> *출처: 고려대학교 오승상 교수님 딥러닝 강의 (OhDeepLearning.pdf, p.148)*
 
 #### AE의 주요 변형과 실전 활용
 - **Tied Weight AE**: 디코더 가중치를 인코더 가중치의 전치($$W_{\text{dec}} = W_{\text{enc}}^T$$)로 공유해 파라미터를 절반으로 줄이고 과적합을 방지.
@@ -488,6 +532,8 @@ $$D_{KL}(P \,\parallel\, Q) = \int p(x)\log\frac{p(x)}{q(x)}\,dx$$
 $$L_{\text{VAE}} = L_{\text{recon}}(\hat{y}, x) + \beta \, D_{KL}\!\left(\mathcal{N}(\mu_x, \sigma_x^2) \,\parallel\, \mathcal{N}(0, I)\right)$$
 
 - $$\beta$$가 작으면 복원 품질에 집중하고, $$\beta$$가 크면 잠재 분포 정돈(정규화)에 더 집중합니다.
+
+{% include anim_video.html src="/assets/animations/dl-ae-vs-vae.mp4" title="AE vs VAE 잠재 공간 비교: 왜 VAE는 새로운 데이터를 자연스럽게 생성할까?" caption="AE는 입력을 고립된 점으로 압축해 빈 공간을 샘플링하면 깨진 출력이 나오지만, VAE는 KL Divergence로 잠재 분포를 N(0, I) 안에 겹치도록 정돈해 어디서 샘플링해도 매끄러운 새 데이터를 생성합니다." %}
 
 #### 핵심 해결책: Reparameterization Trick
 잠재 벡터를 확률 노드 $$z \sim \mathcal{N}(\mu, \sigma^2)$$에서 직접 샘플링하면 미분이 불가능해 역전파 기울기가 인코더($$\mu, \sigma$$)로 흐르지 못합니다.
