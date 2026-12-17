@@ -1,0 +1,142 @@
+<script>
+  (function () {
+    var content = document.querySelector('.note-content');
+    if (!content) return;
+
+    var headings = Array.prototype.slice.call(content.querySelectorAll('h2, h3')).filter(function (h) {
+      return !h.closest('.concept-card, .compare-card, .related-notes, .study-toc');
+    });
+    var h2Count = headings.filter(function (h) { return h.tagName === 'H2'; }).length;
+    if (h2Count < 3) return;
+
+    var usedIds = {};
+    headings.forEach(function (h, idx) {
+      if (!h.id) {
+        var slug = h.textContent.trim().toLowerCase()
+          .replace(/[^\w가-힣\s-]/g, '')
+          .replace(/\s+/g, '-') || ('sec-' + idx);
+        var unique = slug;
+        var n = 2;
+        while (usedIds[unique] || document.getElementById(unique)) {
+          unique = slug + '-' + (n++);
+        }
+        h.id = unique;
+      }
+      usedIds[h.id] = true;
+    });
+
+    var aside = document.createElement('aside');
+    aside.className = 'side-toc';
+    aside.setAttribute('aria-label', 'On this page');
+
+    var head = document.createElement('div');
+    head.className = 'side-toc-head';
+    var title = document.createElement('span');
+    title.className = 'side-toc-title';
+    title.textContent = '목차 · ON THIS PAGE';
+
+    var toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'side-toc-toggle';
+    toggle.setAttribute('aria-expanded', 'true');
+    toggle.textContent = '접기';
+    toggle.addEventListener('click', function () {
+      var collapsed = aside.classList.toggle('is-collapsed');
+      toggle.setAttribute('aria-expanded', String(!collapsed));
+      toggle.textContent = collapsed ? '목차 ▾' : '접기';
+    });
+
+    head.appendChild(title);
+    head.appendChild(toggle);
+
+    var scrollWrap = document.createElement('div');
+    scrollWrap.className = 'side-toc-scroll';
+
+    var ul = document.createElement('ul');
+    ul.className = 'side-toc-list';
+
+    var linkById = {};
+    headings.forEach(function (h) {
+      var li = document.createElement('li');
+      li.className = h.tagName === 'H2' ? 'is-h2' : 'is-h3';
+      var a = document.createElement('a');
+      a.href = '#' + h.id;
+      var txt = h.textContent.trim();
+      a.textContent = txt;
+      a.title = txt;
+      li.appendChild(a);
+      ul.appendChild(li);
+      linkById[h.id] = a;
+    });
+    scrollWrap.appendChild(ul);
+
+    var foot = document.createElement('div');
+    foot.className = 'side-toc-foot';
+    var topLink = document.createElement('a');
+    topLink.href = '#';
+    topLink.textContent = '↑ 맨 위로';
+    topLink.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    var progress = document.createElement('span');
+    progress.style.color = 'var(--faint)';
+    progress.textContent = '0%';
+    foot.appendChild(topLink);
+    foot.appendChild(progress);
+
+    aside.appendChild(head);
+    aside.appendChild(scrollWrap);
+    aside.appendChild(foot);
+    document.body.appendChild(aside);
+
+    var currentId = null;
+    function setActive(id) {
+      if (!id || id === currentId) return;
+      if (currentId && linkById[currentId]) {
+        linkById[currentId].classList.remove('active');
+      }
+      currentId = id;
+      var activeLink = linkById[id];
+      if (activeLink) {
+        activeLink.classList.add('active');
+        // Keep active item softly visible inside side-toc scroll area
+        var top = activeLink.offsetTop;
+        var h = activeLink.offsetHeight;
+        var st = scrollWrap.scrollTop;
+        var ch = scrollWrap.clientHeight;
+        if (top < st + 16) {
+          scrollWrap.scrollTop = Math.max(0, top - 24);
+        } else if (top + h > st + ch - 16) {
+          scrollWrap.scrollTop = top + h - ch + 24;
+        }
+      }
+    }
+
+    var ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        ticking = false;
+        var scrollY = window.scrollY || window.pageYOffset;
+        var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        progress.textContent = Math.min(100, Math.max(0, Math.round((scrollY / maxScroll) * 100))) + '%';
+
+        var active = headings[0].id;
+        for (var i = 0; i < headings.length; i++) {
+          var rect = headings[i].getBoundingClientRect();
+          if (rect.top <= 120) {
+            active = headings[i].id;
+          } else {
+            break;
+          }
+        }
+        setActive(active);
+      });
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+</script>
