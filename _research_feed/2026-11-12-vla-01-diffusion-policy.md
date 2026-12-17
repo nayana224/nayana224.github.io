@@ -77,10 +77,10 @@ def diffusion_train_loss(noise_net, obs, clean_actions, alpha_bar):
 
 @torch.no_grad()
 def diffusion_sample(noise_net, obs, shape, K=20, step_size=0.15):
-    actions = torch.randn(shape)                  # 완전한 무작위 노이즈에서 출발
-    for k in reversed(range(K)):                  # K -> 0 반복하며 노이즈를 조금씩 깎아냄
+    actions = torch.randn(shape)          # 완전한 무작위 노이즈에서 출발
+    for k in reversed(range(K)):          # K -> 0 반복하며 노이즈를 깎아냄
         actions = actions - step_size * noise_net(obs, actions, k)
-    return actions                                # 충돌 없는 깔끔한 궤적 1개 완성!
+    return actions                        # 충돌 없는 깔끔한 궤적 1개 완성!
 ```
 
 ## 한눈에 보는 입출력 치트시트

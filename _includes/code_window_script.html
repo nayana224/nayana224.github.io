@@ -1,0 +1,155 @@
+<script>
+  (function () {
+    var content = document.querySelector('.note-content');
+    if (!content) return;
+
+    var blocks = [];
+    Array.prototype.slice.call(content.querySelectorAll('.highlighter-rouge')).forEach(function (el) {
+      blocks.push(el);
+    });
+    Array.prototype.slice.call(content.querySelectorAll('pre')).forEach(function (pre) {
+      if (!pre.closest('.highlighter-rouge') && !pre.closest('.code-window')) {
+        blocks.push(pre);
+      }
+    });
+
+    var COPY_ICON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 5.5V3.75A1.25 1.25 0 0 0 9.25 2.5h-5.5A1.25 1.25 0 0 0 2.5 3.75v5.5a1.25 1.25 0 0 0 1.25 1.25H5.5"></path></svg>';
+    var CHECK_ICON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"></path></svg>';
+
+    var LANG_NAMES = {
+      python: 'Python',
+      py: 'Python',
+      bash: 'Bash',
+      sh: 'Shell',
+      shell: 'Shell',
+      json: 'JSON',
+      yaml: 'YAML',
+      yml: 'YAML',
+      cpp: 'C++',
+      c: 'C',
+      javascript: 'JavaScript',
+      js: 'JavaScript',
+      typescript: 'TypeScript',
+      ts: 'TypeScript',
+      sql: 'SQL',
+      html: 'HTML',
+      css: 'CSS',
+      text: 'Text',
+      plaintext: 'Text'
+    };
+
+    function detectLang(el) {
+      var cls = (el.className || '') + ' ';
+      var code = el.querySelector('code');
+      if (code) cls += code.className || '';
+      var m = cls.match(/language-([a-zA-Z0-9_+-]+)/);
+      return m ? m[1].toLowerCase() : 'code';
+    }
+
+    function makeTabLabel(lang, rawText) {
+      if (lang === 'python' || lang === 'py') {
+        var m = rawText.match(/^(?:class|def)\s+([A-Za-z_][A-Za-z0-9_]*)/m);
+        if (m) return m[1] + '.py';
+        return 'snippet.py';
+      }
+      return LANG_NAMES[lang] || lang.toUpperCase();
+    }
+
+    function copyText(text, done) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () {
+          fallbackCopy(text, done);
+        });
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, done) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      done();
+    }
+
+    blocks.forEach(function (block) {
+      if (block.closest('.code-window')) return;
+      var codeEl = block.querySelector('code') || block;
+      var raw = (codeEl.textContent || '').replace(/\r\n/g, '\n');
+      var trimmed = raw.endsWith('\n') ? raw.slice(0, -1) : raw;
+      var lineCount = trimmed ? trimmed.split('\n').length : 1;
+      var lang = detectLang(block);
+      var tabLabel = makeTabLabel(lang, trimmed);
+
+      var win = document.createElement('div');
+      win.className = 'code-window';
+
+      var bar = document.createElement('div');
+      bar.className = 'code-window-bar';
+
+      var left = document.createElement('div');
+      left.className = 'code-window-left';
+
+      var dots = document.createElement('span');
+      dots.className = 'code-window-dots';
+      dots.setAttribute('aria-hidden', 'true');
+      dots.innerHTML = '<span></span><span></span><span></span>';
+
+      var tab = document.createElement('span');
+      tab.className = 'code-window-tab';
+      tab.setAttribute('data-lang', lang);
+      var dot = document.createElement('span');
+      dot.className = 'code-lang-dot';
+      dot.setAttribute('aria-hidden', 'true');
+      var label = document.createElement('span');
+      label.textContent = tabLabel;
+      tab.appendChild(dot);
+      tab.appendChild(label);
+
+      left.appendChild(dots);
+      left.appendChild(tab);
+
+      var copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'code-copy-btn';
+      copyBtn.setAttribute('aria-label', 'Copy code');
+      copyBtn.innerHTML = COPY_ICON + '<span>Copy</span>';
+      copyBtn.addEventListener('click', function () {
+        copyText(trimmed, function () {
+          copyBtn.classList.add('copied');
+          copyBtn.innerHTML = CHECK_ICON + '<span>Copied!</span>';
+          clearTimeout(copyBtn._timer);
+          copyBtn._timer = setTimeout(function () {
+            copyBtn.classList.remove('copied');
+            copyBtn.innerHTML = COPY_ICON + '<span>Copy</span>';
+          }, 1800);
+        });
+      });
+
+      bar.appendChild(left);
+      bar.appendChild(copyBtn);
+
+      var body = document.createElement('div');
+      body.className = 'code-window-body';
+
+      var gutter = document.createElement('div');
+      gutter.className = 'code-gutter';
+      gutter.setAttribute('aria-hidden', 'true');
+      var nums = [];
+      for (var i = 1; i <= lineCount; i++) nums.push(String(i));
+      gutter.textContent = nums.join('\n');
+
+      block.parentNode.insertBefore(win, block);
+      body.appendChild(gutter);
+      body.appendChild(block);
+      win.appendChild(bar);
+      win.appendChild(body);
+    });
+  })();
+</script>

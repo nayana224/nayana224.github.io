@@ -280,26 +280,37 @@ a:hover {
   color:var(--muted);
 }
 
-.note-content code {
-  padding:.15em .38em;
-  border-radius:4px;
+.note-content :not(pre) > code {
+  padding:.14em .4em;
+  border:1px solid #3c3f52;
+  border-radius:5px;
   background:var(--code);
-  font:0.88em/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color:#f1fa8c;
+  font:0.87em/1.5 "JetBrains Mono","Cascadia Code",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
 
 .note-content pre {
   max-width:100%;
   margin:22px 0;
-  padding:18px;
+  padding:14px 18px;
   overflow-x:auto;
-  border:1px solid var(--line);
-  border-radius:9px;
-  background:var(--code);
+  border:1px solid #383b4e;
+  border-radius:10px;
+  background:#1e1e26;
+  color:#d4d4d4;
+  font:13px/1.65 "JetBrains Mono","Fira Code","Cascadia Code",ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Noto Sans KR","Apple SD Gothic Neo",monospace;
+  tab-size:4;
 }
 
 .note-content pre code {
+  display:block;
   padding:0;
+  border:0;
+  border-radius:0;
   background:transparent;
+  color:inherit;
+  font:inherit;
+  white-space:pre;
 }
 
 .note-content table {
@@ -1461,13 +1472,13 @@ body[data-notes-lang="en"] .ui-en {
   font-weight:680;
 }
 
-.feed-note-page .note-content code {
-  padding:.1em .32em;
-  border:1px solid var(--line);
-  border-radius:4px;
+.feed-note-page .note-content :not(pre) > code {
+  padding:.12em .38em;
+  border:1px solid #3c3f52;
+  border-radius:5px;
   background:var(--code);
   color:#f1fa8c;
-  font-size:.88em;
+  font-size:.87em;
 }
 
 .concept-tag {
@@ -2171,5 +2182,295 @@ body[data-notes-lang="en"] .ui-en {
   }
   .step-nav-next {
     text-align:left;
+  }
+}
+
+/* VS Code Dark+ style code editor blocks */
+.note-content .highlighter-rouge {
+  margin:24px 0 28px;
+}
+
+.note-content .highlighter-rouge .highlight {
+  background:transparent;
+}
+
+.code-window {
+  margin:24px 0 28px;
+  border:1px solid #383b4e;
+  border-radius:10px;
+  background:#1e1e26;
+  box-shadow:0 10px 28px rgba(0,0,0,.26);
+  overflow:hidden;
+  word-break:normal;
+  overflow-wrap:normal;
+}
+
+.code-window-bar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  height:38px;
+  padding:0 10px 0 14px;
+  background:#252632;
+  border-bottom:1px solid #34374a;
+  user-select:none;
+}
+
+.code-window-left {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  min-width:0;
+  height:100%;
+}
+
+.code-window-dots {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  flex:0 0 auto;
+}
+
+.code-window-dots span {
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  opacity:.85;
+}
+
+.code-window-dots span:nth-child(1) { background:#ff5f56; }
+.code-window-dots span:nth-child(2) { background:#ffbd2e; }
+.code-window-dots span:nth-child(3) { background:#27c93f; }
+
+.code-window-tab {
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  height:38px;
+  margin-bottom:-1px;
+  padding:0 14px;
+  background:#1e1e26;
+  border-top:2px solid #569cd6;
+  border-left:1px solid #34374a;
+  border-right:1px solid #34374a;
+  color:#d4d4d4;
+  font:500 12px/1 "JetBrains Mono","Cascadia Code",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  letter-spacing:.01em;
+}
+
+.code-lang-dot {
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#4ec9b0;
+  flex:0 0 auto;
+}
+
+.code-window-tab[data-lang="python"] .code-lang-dot { background:#3572a5; box-shadow:0 0 0 1px #ffd43b inset; }
+.code-window-tab[data-lang="bash"] .code-lang-dot,
+.code-window-tab[data-lang="sh"] .code-lang-dot { background:#89e051; }
+.code-window-tab[data-lang="yaml"] .code-lang-dot,
+.code-window-tab[data-lang="json"] .code-lang-dot { background:#cb171e; }
+
+.code-copy-btn {
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  height:26px;
+  padding:0 10px;
+  border:1px solid transparent;
+  border-radius:6px;
+  background:transparent;
+  color:#9da5b4;
+  font:500 11.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;
+  cursor:pointer;
+  transition:background .15s ease,color .15s ease,border-color .15s ease;
+  flex:0 0 auto;
+}
+
+.code-copy-btn:hover {
+  background:#303242;
+  border-color:#44475a;
+  color:#f8f8f2;
+}
+
+.code-copy-btn.copied {
+  background:rgba(80,250,123,.12);
+  border-color:rgba(80,250,123,.4);
+  color:#50fa7b;
+}
+
+.code-copy-btn svg {
+  width:13px;
+  height:13px;
+  flex:0 0 auto;
+}
+
+.code-window-body {
+  display:flex;
+  align-items:stretch;
+  background:#1e1e26;
+}
+
+.code-gutter {
+  flex:0 0 auto;
+  min-width:44px;
+  padding:15px 12px 15px 10px;
+  background:#1a1b23;
+  border-right:1px solid #2b2e3d;
+  color:#5b627a;
+  text-align:right;
+  user-select:none;
+  white-space:pre;
+  font:13px/1.65 "JetBrains Mono","Fira Code","Cascadia Code",ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Noto Sans KR","Apple SD Gothic Neo",monospace;
+}
+
+.code-window .highlighter-rouge,
+.code-window .highlight {
+  flex:1 1 auto;
+  min-width:0;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+}
+
+.code-window pre {
+  flex:1 1 auto;
+  min-width:0;
+  margin:0;
+  padding:15px 18px;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:#d4d4d4;
+  overflow-x:auto;
+  font:13px/1.65 "JetBrains Mono","Fira Code","Cascadia Code",ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Noto Sans KR","Apple SD Gothic Neo",monospace;
+  tab-size:4;
+  scrollbar-width:thin;
+  scrollbar-color:#44475a #1e1e26;
+}
+
+.code-window pre::-webkit-scrollbar,
+.note-content pre::-webkit-scrollbar {
+  height:8px;
+  width:8px;
+}
+
+.code-window pre::-webkit-scrollbar-track,
+.note-content pre::-webkit-scrollbar-track {
+  background:#1e1e26;
+}
+
+.code-window pre::-webkit-scrollbar-thumb,
+.note-content pre::-webkit-scrollbar-thumb {
+  background:#3e4156;
+  border-radius:999px;
+  border:2px solid #1e1e26;
+}
+
+.code-window pre::-webkit-scrollbar-thumb:hover,
+.note-content pre::-webkit-scrollbar-thumb:hover {
+  background:#5c6180;
+}
+
+.code-window pre code,
+.feed-note-page .note-content .code-window pre code {
+  display:block;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:#d4d4d4;
+  font:inherit;
+  line-height:inherit;
+  white-space:pre;
+}
+
+/* VS Code Dark+ Rouge syntax tokens */
+.highlight .c,
+.highlight .c1,
+.highlight .cm,
+.highlight .cp,
+.highlight .cpf,
+.highlight .cs,
+.highlight .ch { color:#6a9955; }
+
+.highlight .k,
+.highlight .kd,
+.highlight .kc,
+.highlight .kp,
+.highlight .kr,
+.highlight .kt { color:#569cd6; }
+
+.highlight .kn,
+.highlight .ow { color:#c586c0; }
+
+.highlight .bp { color:#569cd6; }
+
+.highlight .nc,
+.highlight .nn,
+.highlight .ne { color:#4ec9b0; }
+
+.highlight .nf,
+.highlight .fm,
+.highlight .nb,
+.highlight .nd { color:#dcdcaa; }
+
+.highlight .n,
+.highlight .na,
+.highlight .nv,
+.highlight .vi,
+.highlight .vg,
+.highlight .vc { color:#9cdcfe; }
+
+.highlight .no,
+.highlight .nt { color:#4fc1ff; }
+
+.highlight .m,
+.highlight .mi,
+.highlight .mf,
+.highlight .mh,
+.highlight .mo,
+.highlight .mb,
+.highlight .il { color:#b5cea8; }
+
+.highlight .s,
+.highlight .s1,
+.highlight .s2,
+.highlight .sa,
+.highlight .sb,
+.highlight .sc,
+.highlight .sd,
+.highlight .sh,
+.highlight .sr,
+.highlight .ss,
+.highlight .sx { color:#ce9178; }
+
+.highlight .se,
+.highlight .si { color:#d7ba7d; }
+
+.highlight .o,
+.highlight .p { color:#d4d4d4; }
+
+.highlight .gd { color:#f48771; background:rgba(244,135,113,.12); }
+.highlight .gi { color:#89d185; background:rgba(137,209,133,.12); }
+.highlight .err { color:#f48771; }
+
+@media(max-width:620px) {
+  .code-gutter {
+    min-width:34px;
+    padding:12px 8px 12px 6px;
+    font-size:12px;
+  }
+  .code-window pre {
+    padding:12px 14px;
+    font-size:12px;
+  }
+  .code-window-tab {
+    padding:0 10px;
+    font-size:11.5px;
   }
 }
