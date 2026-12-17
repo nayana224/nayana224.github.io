@@ -1,6 +1,6 @@
 ---
 layout: note
-title: "딥러닝 핵심 이론 총정리 — DNN·최적화·CNN·RNN/LSTM·Attention·VAE"
+title: "딥러닝 핵심 이론 총정리 (1부) — DNN·최적화·CNN·RNN/LSTM·Attention·VAE"
 date: 2026-09-26
 library_type: concept
 blog_category: "Research"
@@ -10,13 +10,13 @@ category_en: Concepts & Theory
 topic: Deep Learning
 topic_ko: Deep Learning
 topic_en: Deep Learning
-summary: "고려대학교 오승상 교수님 딥러닝 강의(1~37강) 필기와 교재를 바탕으로 순전파·역전파, 최적화·정규화·BatchNorm·초기화, CNN 아키텍처, RNN·BPTT·LSTM·Attention, Auto-Encoder·VAE까지 딥러닝의 핵심 원리와 수식을 한 편으로 정제해 정리합니다."
+summary: "고려대학교 오승상 교수님 딥러닝 강의 1~37강(p.1~159) 필기와 원본 교재를 바탕으로 순전파·역전파, 최적화·정규화·BatchNorm·초기화, CNN 아키텍처, RNN·BPTT·LSTM·Attention, Auto-Encoder·VAE까지 핵심 원리와 수식·애니메이션·PyTorch 코드로 정리한 1부입니다."
 source_language: ko
 ---
 
 <div class="note-callout note-callout-primary">
-  <strong>글의 범위와 출처</strong>
-  <p>고려대학교 수학과·데이터과학과 오승상 교수님의 <b>딥러닝 강의(1~37강, OhDeepLearning.pdf)</b>를 수강하며 직접 정리한 68쪽 필기 노트를 개념의 흐름과 수식이 한눈에 읽히도록 재구성·정제한 기록입니다. 기초 신경망의 수학적 원리에서 출발해 CNN, 시퀀스 모델(RNN·LSTM·Attention), 생성 모델의 출발점인 VAE까지 5개 파트로 이어집니다.</p>
+  <strong>시리즈 안내 · 1부 (교재 p.1~159, 1~37강)</strong>
+  <p>고려대학교 수학과·데이터과학과 오승상 교수님의 <b>딥러닝 강의(OhDeepLearning.pdf)</b> 전반부(1~37강) 68쪽 필기와 원본 교재를 함께 정제한 1부입니다. 교재 후반부(p.160~279: <b>GAN · NLP/Word2Vec/BERT · GNN · 모델 성능 평가 지표</b>)는 <a href="/blog/oh-deep-learning-notes-part2/" style="color:var(--accent);text-decoration:underline;"><b>딥러닝 핵심 이론 총정리 (2부) →</b></a>로 이어집니다.</p>
 </div>
 
 <div class="concept-grid">
@@ -178,8 +178,9 @@ $$F(x) = \sum_k c_k \, \sigma\!\left(\sum_{i=1}^n w_{ik} x_i + b_k\right)$$
 | Optimizer | 핵심 아이디어 | 업데이트 규칙 | 장단점 |
 | :--- | :--- | :--- | :--- |
 | **Momentum** | 이전 이동 방향(관성 $$v^t$$)을 $$\gamma \approx 0.9$$만큼 유지 | $$v^{t+1} = \gamma v^t - \eta \nabla C$$<br>$$\theta^{t+1} = \theta^t + v^{t+1}$$ | 진동 억제 + 중요 방향 가속, 작은 local minimum 탈출 |
+| **NAG** | 관성으로 **한 발 미리 가 본 위치**($$\theta^t + \gamma v^t$$)에서 기울기 계산 | $$v^{t+1} = \gamma v^t - \eta \nabla C(\theta^t + \gamma v^t)$$ | Momentum의 오버슈팅(지나침)을 미리 제동 |
 | **AdaGrad** | 파라미터별 과거 기울기 제곱합 $$G^t$$로 학습률 자동 조절 | $$\theta^{t+1} = \theta^t - \frac{\eta}{\sqrt{G^t + \epsilon}}\nabla C$$ | 희소(sparse) 피처에 강함 / $$G^t$$가 계속 누적돼 후반 학습 정체 |
-| **RMSProp** | 누적 합 대신 최근 기울기 제곱의 **지수 이동 평균** 사용 | $$G^t = \gamma G^{t-1} + (1-\gamma)(\nabla C)^2$$ | AdaGrad의 학습률 0 수렴 문제 해결 |
+| **RMSProp / AdaDelta** | 누적 합 대신 최근 기울기 제곱의 **지수 이동 평균** 사용 | $$G^t = \gamma G^{t-1} + (1-\gamma)(\nabla C)^2$$ | AdaGrad의 학습률 0 수렴 해결 (AdaDelta는 $$\eta$$ 설정까지 제거) |
 | **Adam** | **Momentum(1차 모멘트) + RMSProp(2차 모멘트) + 초기 편향 보정** | $$\hat{m} = \frac{m^{t+1}}{1-\beta_1^{t+1}}, \; \hat{G} = \frac{G^{t+1}}{1-\beta_2^{t+1}}$$<br>$$\theta^{t+1} = \theta^t - \eta \frac{\hat{m}}{\sqrt{\hat{G} + \epsilon}}$$ | 대부분 딥러닝 과제의 기본 선택($$\beta_1=0.9, \beta_2=0.999, \epsilon=10^{-8}$$) |
 
 {% include anim_video.html src="/assets/animations/dl-optimizer-ravine.mp4" title="Optimizer 3종 비교: 좁은 손실 골짜기(Ravine)에서의 수렴 경로" caption="세로 방향 경사가 가파른 타원형 손실 지형에서 SGD는 벽면 사이를 심하게 진동하지만, Momentum은 진동을 상쇄하고, Adam은 축별 보폭까지 조절해 최솟값에 가장 빠르게 도달합니다." %}
@@ -197,6 +198,8 @@ $$F(x) = \sum_k c_k \, \sigma\!\left(\sum_{i=1}^n w_{ik} x_i + b_k\right)$$
 - 훈련 시 매 미니배치마다 각 은닉 노드를 확률 $$p$$로 무작위 제거해 노드끼리 지나치게 의존하는 **공동 적응(Co-adaptation)**을 막습니다.
 - 노드가 $$N$$개면 이론상 $$2^N$$개의 부분 네트워크를 하나의 가중치로 공유 학습하는 **암묵적 앙상블** 효과가 생깁니다.
 - **테스트 시**: Dropout을 끄고 모든 노드를 쓰되, 훈련 시와 기댓값 스케일을 맞추기 위해 가중치에 유지 확률 $$(1 - p)$$를 곱합니다(현대 프레임워크는 훈련 시 $$1/(1-p)$$로 미리 나누는 Inverted Dropout을 사용).
+- **Gaussian Dropout** *(교재 p.64)*: 노드를 0/1(Bernoulli)로 끄는 대신, 훈련 시 각 노드에 연속 노이즈 $$m_i \sim \mathcal{N}\!\left(1, \frac{p}{1-p}\right)$$를 곱합니다. 기댓값이 1이라 테스트 시 별도 가중치 스케일링이 필요 없습니다.
+- **Monte Carlo (MC) Dropout** *(교재 p.65)*: 테스트 시에도 일부러 Dropout을 켠 채 같은 입력을 여러 번 통과시켜 예측 분포(평균과 **분산**)를 얻습니다. 모델의 **예측 불확실성(Uncertainty)**을 베이지안 근사로 추정할 때 쓰입니다.
 
 #### 2) L1 vs L2 Regularization (가중치 벌점)
 가중치가 커질수록 입력의 작은 변화에도 출력이 민감하게 흔들리므로, 손실 함수에 가중치 크기 벌점($$\lambda$$)을 더합니다.
@@ -270,7 +273,10 @@ class SimpleBatchNorm1d(nn.Module):
 | **Xavier (Glorot)** | Sigmoid, tanh | $$\sigma = \sqrt{\frac{2}{n_{\text{in}} + n_{\text{out}}}}$$ | $$a = \sqrt{\frac{6}{n_{\text{in}} + n_{\text{out}}}}$$ |
 | **He (Kaiming)** | ReLU 계열 | $$\sigma = \sqrt{\frac{2}{n_{\text{in}}}}$$ | $$a = \sqrt{\frac{6}{n_{\text{in}}}}$$ |
 
-> **왜 He 초기화 분자에 2가 붙나?** ReLU는 음수 절반을 0으로 잘라 분산이 반토막 나므로, 분산을 유지하기 위해 초기 가중치 분산에 2배를 보상합니다.
+> **왜 Xavier는 $$\frac{2}{n_{\text{in}} + n_{\text{out}}}$$, He는 $$\frac{2}{n_{\text{in}}}$$인가?** *(교재 p.75 유도)*
+> - 순전파에서 출력 분산이 유지되려면($$\operatorname{Var}(h^{l+1}) = \operatorname{Var}(h^l)$$), $$h_j^{l+1} = \sum_{i=1}^{n_{\text{in}}} w_{ij} h_i^l$$에서 $$n_{\text{in}} \operatorname{Var}(W) = 1$$이 필요합니다.
+> - 역전파에서 기울기 분산이 유지되려면 반대로 $$n_{\text{out}} \operatorname{Var}(W) = 1$$이 필요합니다. 두 조건의 조화 절충이 바로 **Xavier** $$\operatorname{Var}(W) = \frac{2}{n_{\text{in}} + n_{\text{out}}}$$입니다.
+> - **ReLU**는 음수 절반을 0으로 잘라 분산이 반토막 나므로, 분산을 유지하기 위해 초기 가중치 분산에 2배를 보상한 것이 **He** $$\operatorname{Var}(W) = \frac{2}{n_{\text{in}}}$$입니다.
 
 ---
 
@@ -532,6 +538,9 @@ $$D_{KL}(P \,\parallel\, Q) = \int p(x)\log\frac{p(x)}{q(x)}\,dx$$
 $$L_{\text{VAE}} = L_{\text{recon}}(\hat{y}, x) + \beta \, D_{KL}\!\left(\mathcal{N}(\mu_x, \sigma_x^2) \,\parallel\, \mathcal{N}(0, I)\right)$$
 
 - $$\beta$$가 작으면 복원 품질에 집중하고, $$\beta$$가 크면 잠재 분포 정돈(정규화)에 더 집중합니다.
+- **생성 모델 잠재 공간의 2가지 필수 성질** *(교재 p.158~159)*:
+  - **Continuity (연속성)**: 잠재 공간에서 서로 가까운 두 점은 디코딩했을 때도 비슷한 출력을 내야 합니다.
+  - **Completeness (완전성)**: 기준 분포에서 임의로 샘플링한 어느 점도 깨지지 않고 의미 있는 데이터를 생성해야 합니다. 일반 AE는 두 성질이 모두 깨지지만, VAE는 KL 규제로 둘을 동시에 확보합니다.
 
 {% include anim_video.html src="/assets/animations/dl-ae-vs-vae.mp4" title="AE vs VAE 잠재 공간 비교: 왜 VAE는 새로운 데이터를 자연스럽게 생성할까?" caption="AE는 입력을 고립된 점으로 압축해 빈 공간을 샘플링하면 깨진 출력이 나오지만, VAE는 KL Divergence로 잠재 분포를 N(0, I) 안에 겹치도록 정돈해 어디서 샘플링해도 매끄러운 새 데이터를 생성합니다." %}
 
@@ -565,8 +574,9 @@ def vae_step(mu, logvar, x_recon, x, beta=1.0):
 ---
 
 <div class="related-notes">
-  <h3>함께 읽으면 좋은 기초 논문 로드맵 (Research Feed)</h3>
+  <h3>다음 편 &amp; 함께 읽으면 좋은 기초 논문</h3>
   <ul>
+    <li><a href="/blog/oh-deep-learning-notes-part2/"><strong>→ 딥러닝 핵심 이론 총정리 (2부): GAN · NLP/Word2Vec/BERT · GNN · 성능 평가 지표 (교재 p.160~279)</strong></a></li>
     <li><a href="/research-feed/2026-11-10-dl-01-resnet/">ResNet (2015): 지름길 화살표 하나(Skip Connection)로 152층 딥러닝의 길을 열다</a> — 애니메이션 &amp; PyTorch 코드</li>
     <li><a href="/research-feed/2026-11-10-dl-02-unet/">U-Net (2015): Encoder-Decoder와 Skip Connection으로 픽셀 경계를 되살리다</a> — 애니메이션 &amp; PyTorch 코드</li>
     <li><a href="/research-feed/2026-11-10-dl-03-deeplabv3plus/">DeepLabV3+ (2018): Dilated Convolution(ASPP)과 Depthwise Separable Conv의 완성</a></li>
