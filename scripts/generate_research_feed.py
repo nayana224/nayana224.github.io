@@ -2,6 +2,7 @@ import argparse
 import json
 import os
 import re
+import subprocess
 import time
 import urllib.parse
 import urllib.request
@@ -842,12 +843,35 @@ def run_for_date(date_str: str, force: bool, seen_refs: set[str]) -> list[str]:
     return errors
 
 
+def sync_with_remote_main() -> None:
+    """In GitHub Actions, fast-forward to latest origin/main so queued runs never act on a stale SHA."""
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return
+    try:
+        subprocess.run(["git", "fetch", "origin", "main"], check=True, timeout=30)
+        res = subprocess.run(
+            ["git", "merge", "--ff-only", "origin/main"],
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        if res.returncode == 0:
+            out = (res.stdout or "").strip()
+            if out:
+                print(f"[sync] {out}")
+        else:
+            print(f"[sync] ff-only skipped: {(res.stderr or '').strip()}")
+    except Exception as exc:
+        print(f"[sync] Warning: could not sync origin/main before generation: {exc}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--backfill-from", default=os.environ.get("BACKFILL_FROM", ""), help="Start date YYYY-MM-DD to backfill up to today")
     parser.add_argument("--force", action="store_true", help="Overwrite existing posts for target date(s)")
     args = parser.parse_args()
 
+    sync_with_remote_main()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     seen_refs = load_existing_references()
 
