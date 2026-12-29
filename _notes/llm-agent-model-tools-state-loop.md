@@ -4,6 +4,7 @@ title: "LLM Agent는 그냥 LLM이 아니다 — Model, Tools, State, Loop로 �
 date: 2026-09-21
 library_type: concept
 blog_category: "Research"
+deck: llm-agent
 category: Concepts & Theory
 category_ko: 개념 & 이론
 category_en: Concepts & Theory

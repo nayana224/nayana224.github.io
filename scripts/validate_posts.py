@@ -60,6 +60,11 @@ def validate_post(path: Path, repo_root: Path, is_feed: bool = True) -> list[str
             if not img_path.exists() or img_path.stat().st_size == 0:
                 errors.append(f"Frontmatter image does not exist: {img_ref}")
 
+    # Check card deck exists if declared (a missing include breaks the whole Jekyll build)
+    m_deck = re.search(r'^deck:\s*"?([^"\n]+)"?\s*$', fm, flags=re.MULTILINE)
+    if m_deck and not (repo_root / "_includes" / "decks" / f"{m_deck.group(1).strip()}.html").exists():
+        errors.append(f"Card deck does not exist: _includes/decks/{m_deck.group(1).strip()}.html")
+
     # 2. Balanced code fences & no mid-line opening code fences
     lines = body.splitlines()
     fence_count = 0

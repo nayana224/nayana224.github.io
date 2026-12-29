@@ -8,6 +8,7 @@ step: "Step 04"
 order: 4
 tags: ["Deep Learning", "VLA / VLM"]
 image: "/images/foundations/dl-02-transformer-fig1.png"
+deck: transformer
 source_url: "https://arxiv.org/abs/1706.03762"
 pdf_url: "https://arxiv.org/pdf/1706.03762.pdf"
 prev_url: "/research-feed/2026-11-10-dl-03-deeplabv3plus/"

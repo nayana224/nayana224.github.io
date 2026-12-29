@@ -1,0 +1,49 @@
+  <section class="deck-card tone-pink" role="group" aria-label="6장 중 1장">
+    <header><span>ViT · 2020</span><span><b>1</b> / 6</span></header>
+    <p class="deck-title">사진도 <em>문장처럼</em><br>읽을 수 있을까?</p>
+    <p class="deck-text">언어는 Transformer, 사진은 CNN이 맡던<br>시절에 나온 질문입니다.</p>
+    <svg viewBox="0 0 480 220" role="img" aria-label="사진을 조각내어 한 줄로 세운 그림"><rect class="d-fill" x="10" y="42" width="41" height="41" rx="3"/><rect class="d-box" x="54" y="42" width="41" height="41" rx="3"/><rect class="d-box" x="98" y="42" width="41" height="41" rx="3"/><rect class="d-box" x="10" y="86" width="41" height="41" rx="3"/><rect class="d-fill" x="54" y="86" width="41" height="41" rx="3"/><rect class="d-box" x="98" y="86" width="41" height="41" rx="3"/><rect class="d-box" x="10" y="130" width="41" height="41" rx="3"/><rect class="d-box" x="54" y="130" width="41" height="41" rx="3"/><rect class="d-fill" x="98" y="130" width="41" height="41" rx="3"/><path class="d-thin" d="M152 106L186 106M179.2 101.8L186 106L179.2 110.2"/><rect class="d-fill" x="196" y="92" width="27" height="27" rx="3"/><rect class="d-box" x="227" y="92" width="27" height="27" rx="3"/><rect class="d-box" x="258" y="92" width="27" height="27" rx="3"/><rect class="d-box" x="289" y="92" width="27" height="27" rx="3"/><rect class="d-fill" x="320" y="92" width="27" height="27" rx="3"/><rect class="d-box" x="351" y="92" width="27" height="27" rx="3"/><rect class="d-box" x="382" y="92" width="27" height="27" rx="3"/><rect class="d-box" x="413" y="92" width="27" height="27" rx="3"/><rect class="d-fill" x="444" y="92" width="27" height="27" rx="3"/><text x="76" y="204" class="d-m d-mute">사진</text><text x="335" y="152" class="d-m d-hot-t">단어처럼 한 줄로</text></svg>
+    <p class="deck-key">답은 사진을 <em>조각내어</em> 넣는 것</p>
+  </section>
+  <section class="deck-card tone-pink" role="group" aria-label="6장 중 2장">
+    <header><span>ViT · 2020</span><span><b>2</b> / 6</span></header>
+    <p class="deck-title">픽셀을 그대로 넣으면<br><em>25억 번</em> 비교합니다</p>
+    <p class="deck-text">모든 토큰이 서로를 보기 때문에<br>토큰 수의 제곱만큼 계산이 늘어납니다.</p>
+    <svg viewBox="0 0 480 220" role="img" aria-label="픽셀 토큰과 패치 토큰의 비교량"><g transform="translate(2 2)"><rect class="d-line d-hot" style="stroke-width:1.5" x="0" y="0" width="226" height="214" rx="10"/><text x="113" y="28" class="d-m d-hot-t">픽셀 하나씩</text><text x="113" y="84" class="d-m">50,176개</text><text x="113" y="116" class="d-m d-mute">제곱하면</text><text x="113" y="152" class="d-m d-hot-t">약 25억</text></g><g transform="translate(252 2)"><rect class="d-thin" style="stroke-width:1.5" x="0" y="0" width="226" height="214" rx="10"/><text x="113" y="28" class="d-m d-mute">16×16 조각</text><text x="113" y="84" class="d-m">196개</text><text x="113" y="116" class="d-m d-mute">제곱하면</text><text x="113" y="152" class="d-m">약 3만 8천</text></g></svg>
+    <p class="deck-key">조각으로 묶으면 토큰은 <em>196개</em></p>
+    <p class="deck-foot">224×224 사진 기준</p>
+  </section>
+  <section class="deck-card tone-cyan" role="group" aria-label="6장 중 3장">
+    <header><span>ViT · 2020</span><span><b>3</b> / 6</span></header>
+    <p class="deck-title">조각을 펴서<br><em>번호를 붙입니다</em></p>
+    <p class="deck-text">Transformer 구조는 거의 그대로 씁니다.<br>입력을 만드는 방법만 새롭습니다.</p>
+    <svg viewBox="0 0 480 220" role="img" aria-label="ViT 처리 순서"><rect class="d-box" x="4" y="8" width="140" height="60" rx="8"/><text x="74" y="35" class="d-m">조각</text><text x="74" y="55" class="d-m d-mute">16×16</text><path class="d-thin" d="M147 38L167 38M160.2 33.8L167 38L160.2 42.2"/><rect class="d-box" x="170" y="8" width="140" height="60" rx="8"/><text x="240" y="35" class="d-m">숫자 768개</text><text x="240" y="55" class="d-m d-mute">한 줄로</text><path class="d-thin" d="M313 38L333 38M326.2 33.8L333 38L326.2 42.2"/><rect class="d-fill" x="336" y="8" width="140" height="60" rx="8"/><text x="406" y="35" class="d-m">+ 번호</text><text x="406" y="55" class="d-m d-mute">위치</text><path class="d-thin" d="M240 72L240 96M244.2 89.2L240 96L235.8 89.2"/><rect class="d-box" x="60" y="100" width="360" height="44" rx="8"/><text x="240" y="128" class="d-m">Transformer 12층</text><path class="d-thin" d="M240 148L240 170M244.2 163.2L240 170L235.8 163.2"/><rect class="d-fill" x="140" y="174" width="200" height="40" rx="8"/><text x="240" y="200" class="d-m">요약 토큰 → 분류</text></svg>
+    <p class="deck-key">맨 앞 <em>[CLS] 토큰</em>에 요약을 모읍니다</p>
+    <p class="deck-foot">ViT-Base/16 기준</p>
+  </section>
+  <section class="deck-card tone-cyan" role="group" aria-label="6장 중 4장">
+    <header><span>ViT · 2020</span><span><b>4</b> / 6</span></header>
+    <p class="deck-title">크기를 따라가면<br><em>표 한 장</em>이 됩니다</p>
+    <p class="deck-text">사진 한 장이 197행 768열짜리<br>숫자 표로 바뀝니다.</p>
+    <svg viewBox="0 0 480 220" role="img" aria-label="입력 크기 변화"><text x="20" y="34" class="d-l d-mute">사진</text><text x="460" y="34" class="d-r">224 × 224 × 3</text><path class="d-thin" d="M20 48H460"/><text x="20" y="82" class="d-l d-mute">조각 수</text><text x="460" y="82" class="d-r">14 × 14 = 196</text><path class="d-thin" d="M20 96H460"/><text x="20" y="130" class="d-l d-mute">조각 하나</text><text x="460" y="130" class="d-r">16 × 16 × 3 = 768</text><path class="d-thin" d="M20 144H460"/><text x="20" y="178" class="d-l d-mute">[CLS] 추가 후</text><text x="460" y="178" class="d-r d-hot-t">197 × 768</text><path class="d-thin" d="M20 192H460"/></svg>
+    <p class="deck-key">문장 토큰과 <em>같은 모양</em>입니다</p>
+  </section>
+  <section class="deck-card tone-cyan" role="group" aria-label="6장 중 5장">
+    <header><span>ViT · 2020</span><span><b>5</b> / 6</span></header>
+    <p class="deck-title">데이터가 많을수록<br><em>강해집니다</em></p>
+    <p class="deck-text">CNN은 “가까운 픽셀끼리 관련 있다”는<br>가정을 갖고 시작합니다. ViT는 거의 없습니다.</p>
+    <svg viewBox="0 0 480 220" role="img" aria-label="데이터 규모에 따른 성능 경향"><path class="d-thin" d="M44 14V180H456"/><path class="d-line" d="M60 120C160 86 280 74 440 70"/><path class="d-line d-hot" d="M60 164C180 150 260 70 440 34"/><text x="446" y="92" class="d-r">CNN</text><text x="446" y="24" class="d-r d-hot-t">ViT</text><text x="56" y="24" class="d-l d-mute">정확도</text><text x="456" y="206" class="d-r d-mute">사전학습 데이터 양</text></svg>
+    <p class="deck-key">적으면 CNN, <em>아주 많으면 ViT</em></p>
+    <p class="deck-foot">경향을 보여주는 개념도</p>
+  </section>
+  <section class="deck-card tone-purple" role="group" aria-label="6장 중 6장">
+    <header><span>ViT · 2020</span><span><b>6</b> / 6</span></header>
+    <p class="deck-title">정리하면<br>사진도 <em>토큰</em>이 됩니다</p>
+    <ol class="deck-list">
+      <li><b>자르기</b><span>사진을 16×16 조각으로 나눈다</span></li>
+      <li><b>붙이기</b><span>위치 번호와 요약 토큰을 더한다</span></li>
+      <li><b>넣기</b><span>언어용 Transformer에 그대로 넣는다</span></li>
+    </ol>
+    <div class="deck-limit"><b>남은 한계</b><span>데이터가 적으면 CNN보다 약합니다.</span></div>
+    <p class="deck-key">다음 글 · <a href="/research-feed/2026-11-10-dl-06-clip/">CLIP →</a></p>
+  </section>

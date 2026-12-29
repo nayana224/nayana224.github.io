@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="{{ '/stylesheets/notes.css?v=20261217-4' | relative_url }}">
+  {% if page.deck %}<link rel="stylesheet" href="{{ '/stylesheets/cards.css?v=20261229-2' | relative_url }}">{% endif %}
   <script>
     window.MathJax = {
       tex: {
@@ -62,6 +63,8 @@
       {% if page.summary %}
       <p class="note-summary">{{ page.summary }}</p>
       {% endif %}
+
+      {% if page.deck %}{% include card_deck.html %}{% endif %}
 
       <div class="note-divider"></div>
 

@@ -8,6 +8,7 @@ step: "Step 02"
 order: 2
 tags: ["VLA / VLM", "Manipulation"]
 image: "/images/foundations/vla-01-diffusion-fig2.png"
+deck: diffusion-policy
 source_url: "https://arxiv.org/abs/2303.04137"
 pdf_url: "https://arxiv.org/pdf/2303.04137.pdf"
 prev_url: "/research-feed/2026-11-12-vla-00-act/"
@@ -90,7 +91,7 @@ def diffusion_sample(noise_net, obs, shape, K=20, step_size=0.15):
 | **입력** | 최근 $$T_o$$스텝 카메라 이미지 + 로봇 상태 $$O_t$$, 현재 노이즈 궤적 $$A_t^k$$, 디노이징 스텝 $$k$$ |
 | **핵심 구조** | 조건부 1D U-Net (FiLM) 또는 Transformer 기반 노이즈 예측망 $$\varepsilon_\theta$$ |
 | **출력** | 깨끗한 미래 $$T_p$$스텝 연속 행동 시퀀스 $$A_t^0$$ (이 중 $$T_a$$스텝 실행) |
-| **대표 성과** | 12개 시뮬레이션·실물 벤치마크에서 기존 모방학습 대비 **평균 +46.9% 성공률 향상** |
+| **대표 성과** | 4개 벤치마크의 15개 작업에서 기존 최고 수준 방법 대비 **평균 +46.9% 성공률 향상** |
 
 ## 이 논문의 한계(Caveat)와 다음 단계
 

@@ -27,6 +27,7 @@ Apply requested website changes directly to `main` unless the user explicitly re
 - Treat `/notes/` as a legacy route only; keep redirects so existing links do not break.
 - Blog is a chronological personal writing space, not a folder-style knowledge-base UI.
 - Primary categories are `Research`, `Paper Study`, `Engineering`, `Projects`, and `Thoughts`. New posts should set `blog_category` explicitly.
+- The Blog landing page also lists the `foundations-*` paper guides from `_research_feed/` under `Paper Study`; their URLs stay under `/research-feed/`.
 - The Blog landing page should use category filters plus a chronological article list; avoid notebook folder trees and filesystem-like navigation.
 - Research Feed remains separate: it curates fresh external updates, while Blog contains the user's own longer-form study, engineering, project, and reflective writing.
 
@@ -96,6 +97,14 @@ Apply requested website changes directly to `main` unless the user explicitly re
 - Treat Notion as private working material and GitHub Pages as a curated public knowledge base; do not mirror Notion automatically.
 - Keep authored publications separate from papers studied in Blog.
 - Prefer semantic, lightweight, responsive HTML/CSS diagrams or independently redrawn paper-like schematics; never expose private lab/project details through visuals.
+
+## Card deck contract
+- Concept posts and foundational paper guides open with a card deck. Set `deck: <name>` in front matter and create `_includes/decks/<name>.html`; both layouts render it, and the first card becomes the Blog list thumbnail. Daily Research Feed notes do not need decks.
+- Use 5–7 cards: question → problem → idea → worked example or evidence → summary. One claim per card: a title of at most two lines, at most two lines of text, one diagram, and one takeaway line.
+- Draw diagrams as inline SVG with `viewBox="0 0 480 220"`, 16px text, and the shared `d-*` classes in `stylesheets/cards.css`. Do not use bitmap cards or copy third-party card artwork.
+- One accent per card: `tone-pink` for the problem, `tone-cyan` for the idea, `tone-purple` for the summary.
+- Check numbers against the original paper, keep them consistent with the article body, and label invented numbers or conceptual curves as such on the card.
+- Bump the `cards.css` version query in the layouts and `blog/index.html` when that stylesheet changes.
 
 ## Blog authoring / Notion import rules
 - Treat Notion as source material, not publish-ready Markdown.

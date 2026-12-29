@@ -1,0 +1,45 @@
+  <section class="deck-card tone-pink" role="group" aria-label="6장 중 1장">
+    <header><span>LLM Agent</span><span><b>1</b> / 6</span></header>
+    <p class="deck-title">LLM을 쓰면<br><em>모두 Agent</em>일까?</p>
+    <p class="deck-text">LLM은 다음 말을 생각해 냅니다.<br>직접 파일을 고치거나 검색하지는 않습니다.</p>
+    <svg viewBox="0 0 480 220" role="img" aria-label="LLM과 Agent의 범위"><rect class="d-box" x="4" y="60" width="130" height="90" rx="8"/><text x="69" y="102" class="d-m">LLM</text><text x="69" y="122" class="d-m d-mute">생각</text><text x="166" y="112" class="d-m">≠</text><rect class="d-line d-hot" style="stroke-width:1.5" x="196" y="14" width="280" height="196" rx="12"/><text x="336" y="42" class="d-m d-hot-t">Agent</text><rect class="d-box" x="212" y="60" width="118" height="58" rx="8"/><text x="271" y="95" class="d-m">LLM</text><rect class="d-fill" x="342" y="60" width="118" height="58" rx="8"/><text x="401" y="95" class="d-m">도구</text><rect class="d-fill" x="212" y="134" width="118" height="58" rx="8"/><text x="271" y="169" class="d-m">상태</text><rect class="d-fill" x="342" y="134" width="118" height="58" rx="8"/><text x="401" y="169" class="d-m">반복</text></svg>
+    <p class="deck-key">Agent는 LLM보다 <em>큰 시스템</em>입니다</p>
+  </section>
+  <section class="deck-card tone-cyan" role="group" aria-label="6장 중 2장">
+    <header><span>LLM Agent</span><span><b>2</b> / 6</span></header>
+    <p class="deck-title">LLM은 부탁하고<br><em>실행은 런타임</em>이 합니다</p>
+    <p class="deck-text">“이 파일을 읽어줘”라고 요청하면<br>프로그램이 실제로 읽어 결과를 돌려줍니다.</p>
+    <svg viewBox="0 0 480 220" role="img" aria-label="도구 호출 흐름"><rect class="d-box" x="4" y="64" width="130" height="70" rx="8"/><text x="69" y="96" class="d-m">LLM</text><text x="69" y="116" class="d-m d-mute">결정</text><rect class="d-fill" x="175" y="64" width="130" height="70" rx="8"/><text x="240" y="96" class="d-m">런타임</text><text x="240" y="116" class="d-m d-mute">실행 관리</text><rect class="d-box" x="346" y="64" width="130" height="70" rx="8"/><text x="411" y="96" class="d-m">도구</text><text x="411" y="116" class="d-m d-mute">실제 행동</text><path class="d-thin" d="M138 82L171 82M164.2 77.8L171 82L164.2 86.2"/><path class="d-thin" d="M171 118L138 118M144.8 122.2L138 118L144.8 113.8"/><path class="d-thin" d="M309 82L342 82M335.2 77.8L342 82L335.2 86.2"/><path class="d-thin" d="M342 118L309 118M315.8 122.2L309 118L315.8 113.8"/><text x="155" y="48" class="d-m d-mute">요청</text><text x="155" y="164" class="d-m d-mute">결과</text><text x="326" y="48" class="d-m d-mute">호출</text><text x="326" y="164" class="d-m d-mute">결과</text></svg>
+    <p class="deck-key">권한도 <em>런타임</em>이 관리합니다</p>
+  </section>
+  <section class="deck-card tone-cyan" role="group" aria-label="6장 중 3장">
+    <header><span>LLM Agent</span><span><b>3</b> / 6</span></header>
+    <p class="deck-title">핵심은<br><em>될 때까지 도는 것</em></p>
+    <p class="deck-text">행동한 결과를 보고 다시 판단합니다.<br>부족하면 처음으로 돌아갑니다.</p>
+    <svg viewBox="0 0 480 220" role="img" aria-label="관찰, 판단, 행동, 갱신의 반복"><rect class="d-fill" x="174" y="6" width="132" height="48" rx="8"/><text x="240" y="36" class="d-m">관찰</text><rect class="d-fill" x="330" y="86" width="132" height="48" rx="8"/><text x="396" y="116" class="d-m">판단</text><rect class="d-fill" x="174" y="166" width="132" height="48" rx="8"/><text x="240" y="196" class="d-m">행동</text><rect class="d-fill" x="18" y="86" width="132" height="48" rx="8"/><text x="84" y="116" class="d-m">상태 갱신</text><path class="d-thin" d="M310 34L378 82M374.8 74.7L378 82L370.0 81.5"/><path class="d-thin" d="M378 138L310 186M318.0 185.5L310 186L313.2 178.7"/><path class="d-thin" d="M170 186L102 138M105.2 145.3L102 138L110.0 138.5"/><path class="d-thin" d="M102 82L170 34M162.0 34.5L170 34L166.8 41.3"/></svg>
+    <p class="deck-key">실패도 <em>다음 판단의 재료</em>입니다</p>
+  </section>
+  <section class="deck-card tone-cyan" role="group" aria-label="6장 중 4장">
+    <header><span>LLM Agent</span><span><b>4</b> / 6</span></header>
+    <p class="deck-title">버그를 고칠 때<br><em>이렇게 돕니다</em></p>
+    <p class="deck-text">코딩 Agent가 한 번 실패한 뒤<br>다시 시도하는 예입니다.</p>
+    <svg viewBox="0 0 480 220" role="img" aria-label="코딩 에이전트 예시"><rect class="d-box" x="4" y="20" width="142" height="62" rx="8"/><text x="75" y="48" class="d-m">코드 찾기</text><text x="75" y="68" class="d-m d-mute">관찰</text><rect class="d-box" x="166" y="20" width="142" height="62" rx="8"/><text x="237" y="48" class="d-m">원인 추측</text><text x="237" y="68" class="d-m d-mute">판단</text><rect class="d-box" x="328" y="20" width="142" height="62" rx="8"/><text x="399" y="48" class="d-m">수정 · 테스트</text><text x="399" y="68" class="d-m d-mute">행동</text><rect class="d-box d-dash" x="4" y="120" width="142" height="62" rx="8"/><text x="75" y="148" class="d-m">테스트 실패</text><text x="75" y="168" class="d-m d-mute">결과</text><rect class="d-fill" x="166" y="120" width="142" height="62" rx="8"/><text x="237" y="148" class="d-m">로그 읽기</text><text x="237" y="168" class="d-m d-mute">다시 관찰</text><rect class="d-fill" x="328" y="120" width="142" height="62" rx="8"/><text x="399" y="148" class="d-m">다시 수정</text><text x="399" y="168" class="d-m d-mute">통과</text><path class="d-thin" d="M148 51L164 51M157.2 46.8L164 51L157.2 55.2"/><path class="d-thin" d="M310 51L326 51M319.2 46.8L326 51L319.2 55.2"/><path class="d-thin" d="M399 84V102H75V116"/><path class="d-thin" d="M75 104L75 118M79.2 111.2L75 118L70.8 111.2"/><path class="d-thin" d="M148 151L164 151M157.2 146.8L164 151L157.2 155.2"/><path class="d-thin" d="M310 151L326 151M319.2 146.8L326 151L319.2 155.2"/></svg>
+    <p class="deck-key">로그가 새 <em>Context</em>가 됩니다</p>
+  </section>
+  <section class="deck-card tone-cyan" role="group" aria-label="6장 중 5장">
+    <header><span>LLM Agent</span><span><b>5</b> / 6</span></header>
+    <p class="deck-title">길이 정해졌다면<br><em>Workflow</em>면 충분합니다</p>
+    <p class="deck-text">다음 할 일을 미리 알 수 있는지가<br>둘을 나누는 기준입니다.</p>
+    <svg viewBox="0 0 480 220" role="img" aria-label="워크플로와 에이전트 비교"><g transform="translate(2 2)"><rect class="d-thin" style="stroke-width:1.5" x="0" y="0" width="226" height="214" rx="10"/><text x="113" y="28" class="d-m d-mute">Workflow</text><rect class="d-box" x="48" y="48" width="130" height="38" rx="8"/><text x="113" y="73" class="d-m">A</text><path class="d-thin" d="M113 88L113 100M117.2 93.2L113 100L108.8 93.2"/><rect class="d-box" x="48" y="102" width="130" height="38" rx="8"/><text x="113" y="127" class="d-m">B</text><path class="d-thin" d="M113 142L113 154M117.2 147.2L113 154L108.8 147.2"/><rect class="d-box" x="48" y="156" width="130" height="38" rx="8"/><text x="113" y="181" class="d-m">C</text></g><g transform="translate(252 2)"><rect class="d-line d-hot" style="stroke-width:1.5" x="0" y="0" width="226" height="214" rx="10"/><text x="113" y="28" class="d-m d-hot-t">Agent</text><rect class="d-fill" x="48" y="48" width="130" height="38" rx="8"/><text x="113" y="73" class="d-m">판단</text><path class="d-thin" d="M90 88L52 112M60.0 111.9L52 112L55.5 104.8"/><path class="d-thin" d="M113 88L113 112M117.2 105.2L113 112L108.8 105.2"/><path class="d-thin" d="M136 88L174 112M170.5 104.8L174 112L166.0 111.9"/><rect class="d-box" x="14" y="116" width="62" height="38" rx="8"/><text x="45" y="141" class="d-m">검색</text><rect class="d-box" x="82" y="116" width="62" height="38" rx="8"/><text x="113" y="141" class="d-m">수정</text><rect class="d-box" x="150" y="116" width="62" height="38" rx="8"/><text x="181" y="141" class="d-m">질문</text><text x="113" y="192" class="d-m d-hot-t">상황 보고 선택</text></g></svg>
+    <p class="deck-key">정형화된 일은 <em>단순하게</em></p>
+  </section>
+  <section class="deck-card tone-purple" role="group" aria-label="6장 중 6장">
+    <header><span>LLM Agent</span><span><b>6</b> / 6</span></header>
+    <p class="deck-title">정리하면<br>Agent는 <em>도는 시스템</em>입니다</p>
+    <ol class="deck-list">
+      <li><b>LLM</b><span>생각하고 다음 행동을 고른다</span></li>
+      <li><b>도구</b><span>실제로 읽고 쓰고 실행한다</span></li>
+      <li><b>반복</b><span>결과를 보고 다시 판단한다</span></li>
+    </ol>
+    <p class="deck-key">함께 보기 · <a href="/blog/context-context-window-agent/">Context란? →</a></p>
+  </section>

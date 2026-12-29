@@ -8,6 +8,7 @@ step: "Step 01"
 order: 1
 tags: ["World Model", "RL"]
 image: "/images/foundations/wm-01-worldmodels-vmc.png"
+deck: world-models
 source_url: "https://arxiv.org/abs/1803.10122"
 pdf_url: "https://arxiv.org/pdf/1803.10122.pdf"
 prev_url: "/research-feed/2026-11-12-vla-03-pi0/"

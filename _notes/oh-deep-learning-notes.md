@@ -4,6 +4,7 @@ title: "딥러닝 핵심 이론 총정리 — DNN·CNN·RNN·VAE·GAN·NLP·GNN�
 date: 2026-09-26
 library_type: concept
 blog_category: "Research"
+deck: deep-learning
 category: Concepts & Theory
 category_ko: 개념 & 이론
 category_en: Concepts & Theory

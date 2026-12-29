@@ -1,0 +1,41 @@
+  <section class="deck-card tone-pink" role="group" aria-label="5장 중 1장">
+    <header><span>ResNet · 2015</span><span><b>1</b> / 5</span></header>
+    <p class="deck-title">층을 더 쌓았는데<br><em>왜 더 못할까?</em></p>
+    <p class="deck-text">56층 신경망이 20층보다 훈련 문제조차<br>더 많이 틀렸습니다.</p>
+    <svg viewBox="0 0 480 220" role="img" aria-label="56층의 훈련 오차가 20층보다 높은 곡선"><path class="d-thin" d="M44 14V186H456"/><path class="d-line" d="M50 30C90 100 130 128 220 140S380 150 440 152"/><path class="d-line d-hot" d="M50 22C90 70 140 92 220 100S380 108 440 110"/><text x="446" y="98" class="d-r d-hot-t">56층</text><text x="446" y="176" class="d-r">20층</text><text x="56" y="20" class="d-l d-mute">훈련 오차</text><text x="456" y="210" class="d-r d-mute">학습 진행</text></svg>
+    <p class="deck-key">답은 원본을 넘기는 <em>지름길</em></p>
+    <p class="deck-foot">논문 Figure 1의 모양을 단순화한 그림</p>
+  </section>
+  <section class="deck-card tone-pink" role="group" aria-label="5장 중 2장">
+    <header><span>ResNet · 2015</span><span><b>2</b> / 5</span></header>
+    <p class="deck-title">깊은 모델은 <em>그대로 두기</em>를<br>어려워합니다</p>
+    <p class="deck-text">남는 36층이 입력을 그대로 통과시키면<br>20층만큼은 나와야 합니다.</p>
+    <svg viewBox="0 0 480 220" role="img" aria-label="이론과 실제의 차이"><text x="4" y="30" class="d-l d-mute">이론</text><rect class="d-box" x="4" y="42" width="140" height="56" rx="8"/><text x="74" y="76" class="d-m">앞 20층</text><path class="d-thin" d="M147 70L167 70M160.2 65.8L167 70L160.2 74.2"/><rect class="d-box d-dash" x="170" y="42" width="140" height="56" rx="8"/><text x="240" y="67" class="d-m">36층</text><text x="240" y="87" class="d-m d-mute">x → x</text><path class="d-thin" d="M313 70L333 70M326.2 65.8L333 70L326.2 74.2"/><rect class="d-box" x="336" y="42" width="140" height="56" rx="8"/><text x="406" y="76" class="d-m">20층만큼</text><text x="4" y="132" class="d-l d-mute">실제</text><rect class="d-box" x="4" y="144" width="140" height="56" rx="8"/><text x="74" y="178" class="d-m">앞 20층</text><path class="d-thin" d="M147 172L167 172M160.2 167.8L167 172L160.2 176.2"/><rect class="d-fill" x="170" y="144" width="140" height="56" rx="8"/><text x="240" y="169" class="d-m">36층</text><text x="240" y="189" class="d-m d-mute">x → ?</text><path class="d-thin" d="M313 172L333 172M326.2 167.8L333 172L326.2 176.2"/><rect class="d-fill" x="336" y="144" width="140" height="56" rx="8"/><text x="406" y="178" class="d-m">더 나쁨</text></svg>
+    <p class="deck-key">과적합이 아니라 <em>최적화</em>의 문제</p>
+  </section>
+  <section class="deck-card tone-cyan" role="group" aria-label="5장 중 3장">
+    <header><span>ResNet · 2015</span><span><b>3</b> / 5</span></header>
+    <p class="deck-title">원본은 그대로 넘기고<br><em>차이만</em> 배웁니다</p>
+    <p class="deck-text">가운데 층은 고칠 부분 F(x)만 만들고<br>마지막에 원본 x를 더합니다.</p>
+    <svg viewBox="0 0 480 220" role="img" aria-label="입력 x가 두 층을 거치는 길과 지름길로 나뉘었다가 더해지는 구조"><text x="20" y="116" class="d-m">x</text><path class="d-thin" d="M34 110L98 110M91.2 105.8L98 110L91.2 114.2"/><rect class="d-box" x="102" y="80" width="96" height="60" rx="8"/><text x="150" y="116" class="d-m">층 1</text><path class="d-thin" d="M201 110L227 110M220.2 105.8L227 110L220.2 114.2"/><rect class="d-box" x="230" y="80" width="96" height="60" rx="8"/><text x="278" y="116" class="d-m">층 2</text><path class="d-thin" d="M329 110L371 110M364.2 105.8L371 110L364.2 114.2"/><circle class="d-fill" cx="390" cy="110" r="16"/><text x="390" y="116" class="d-m">+</text><path class="d-thin" d="M409 110L440 110M433.2 105.8L440 110L433.2 114.2"/><text x="460" y="116" class="d-m">y</text><path class="d-line d-hot" d="M60 110V30H390V90"/><text x="225" y="22" class="d-m d-hot-t">지름길 x</text><text x="214" y="172" class="d-m d-mute">차이 F(x)</text></svg>
+    <p class="deck-key">y = F(x) <em>+ x</em></p>
+  </section>
+  <section class="deck-card tone-cyan" role="group" aria-label="5장 중 4장">
+    <header><span>ResNet · 2015</span><span><b>4</b> / 5</span></header>
+    <p class="deck-title">10.0을 10.5로<br>바꾸려면 <em>0.5만</em> 배우면 됩니다</p>
+    <p class="deck-text">목표 전체를 새로 만드는 일보다<br>조금 고치는 일이 쉽습니다.</p>
+    <svg viewBox="0 0 480 220" role="img" aria-label="일반 블록은 10.5를, ResNet 블록은 0.5만 만든다"><text x="118" y="54" class="d-r">일반 블록</text><rect class="d-box" x="130" y="28" width="220" height="40" rx="6"/><text x="360" y="54" class="d-l">10.5 전부</text><text x="118" y="116" class="d-r">ResNet</text><rect class="d-fill" x="130" y="90" width="10" height="40" rx="6"/><text x="150.476" y="116" class="d-l d-hot-t">+0.5만</text><path class="d-thin" d="M20 160H460"/><text x="240" y="192" class="d-m">10.0 + 0.5 = 10.5</text></svg>
+    <p class="deck-key">필요 없는 층은 <em>F(x) = 0</em>이면 됩니다</p>
+    <p class="deck-foot">이해를 돕기 위한 가상의 숫자</p>
+  </section>
+  <section class="deck-card tone-purple" role="group" aria-label="5장 중 5장">
+    <header><span>ResNet · 2015</span><span><b>5</b> / 5</span></header>
+    <p class="deck-title">정리하면<br>ResNet은 <em>고칠 것만 배웁니다</em></p>
+    <ol class="deck-list">
+      <li><b>문제</b><span>깊게 쌓으면 훈련 오차까지 나빠졌다</span></li>
+      <li><b>해법</b><span>입력을 출력에 더하는 지름길을 놓았다</span></li>
+      <li><b>결과</b><span>152층 학습에 성공해 기본 부품이 되었다</span></li>
+    </ol>
+    <div class="deck-limit"><b>남은 한계</b><span>이미지 분류가 중심이라 픽셀 위치는 흐려집니다.</span></div>
+    <p class="deck-key">다음 글 · <a href="/research-feed/2026-11-10-dl-02-unet/">U-Net →</a></p>
+  </section>

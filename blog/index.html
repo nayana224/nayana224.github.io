@@ -12,7 +12,8 @@ title: Inpyo's Blog
   <meta http-equiv="Expires" content="0">
   <title>Inpyo's Blog | Inpyo Lee</title>
   <meta name="description" content="Inpyo Lee's personal deep-dive blog on robotics, AI, paper implementations, and engineering logs.">
-  <link rel="stylesheet" href="{{ '/stylesheets/notes.css?v=20261217-2' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/stylesheets/notes.css?v=20261217-4' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/stylesheets/cards.css?v=20261229-2' | relative_url }}">
 </head>
 <body class="notes-page blog-page" data-notes-lang="en">
   <div class="notes-shell blog-shell">
@@ -35,8 +36,8 @@ title: Inpyo's Blog
       <p class="notes-eyebrow">DEEP-DIVE ARCHIVE</p>
       <h1>Inpyo's Blog</h1>
       <p class="notes-lead">
-        <span class="ui-en">Hand-written conceptual deep-dives, mathematical derivations, and robotics engineering notes. Foundational paper roadmaps (with animations) and daily briefings live in <a href="/research-feed/" style="color:var(--accent);text-decoration:underline;">Research Feed</a>.</span>
-        <span class="ui-ko">직접 정독·구현하며 작성한 개념 정리, 수학적 유도, 로보틱스 엔지니어링 기록입니다. 기초 논문 로드맵(애니메이션 포함)과 매일 자동 수집되는 최신 논문·동향은 <a href="/research-feed/" style="color:var(--accent);text-decoration:underline;">Research Feed</a>로 통합되었습니다.</span>
+        <span class="ui-en">Concepts, foundational papers, and robotics engineering notes, each opening with a short card summary. Daily briefings live in <a href="/research-feed/" style="color:var(--accent);text-decoration:underline;">Research Feed</a>.</span>
+        <span class="ui-ko">개념, 기초 논문, 로보틱스 엔지니어링 기록을 카드 요약과 함께 정리합니다. 매일 수집하는 최신 논문과 동향은 <a href="/research-feed/" style="color:var(--accent);text-decoration:underline;">Research Feed</a>에서 볼 수 있습니다.</span>
       </p>
     </section>
 
@@ -47,6 +48,9 @@ title: Inpyo's Blog
       <button class="blog-category" type="button" data-blog-filter="Research">
         <span class="ui-en">Concepts &amp; Theory</span><span class="ui-ko">개념 &amp; 이론</span>
       </button>
+      <button class="blog-category" type="button" data-blog-filter="Paper Study">
+        <span class="ui-en">Paper Study</span><span class="ui-ko">논문 읽기</span>
+      </button>
       <button class="blog-category" type="button" data-blog-filter="Engineering & Logs">
         <span class="ui-en">Engineering &amp; Thoughts</span><span class="ui-ko">엔지니어링 &amp; 단상</span>
       </button>
@@ -54,9 +58,11 @@ title: Inpyo's Blog
 
     <main class="blog-main">
       <div class="blog-list" id="blog-list">
-        {% assign sorted_notes = site.notes | sort: "date" | reverse %}
+        {% assign paper_guides = site.research_feed | where_exp: "item", "item.channel contains 'foundations-'" %}
+        {% assign sorted_notes = site.notes | concat: paper_guides | sort: "date" | reverse %}
         {% for note in sorted_notes %}
           {% assign raw_cat = note.blog_category %}
+          {% if note.collection == 'research_feed' %}{% assign raw_cat = 'Paper Study' %}{% endif %}
           {% unless raw_cat %}
             {% case note.library_type %}
               {% when 'papers' %}{% assign raw_cat = 'Paper Study' %}
@@ -69,7 +75,12 @@ title: Inpyo's Blog
           {% else %}
             {% assign blog_category = raw_cat %}
           {% endif %}
-        <article class="blog-entry" data-blog-category="{{ blog_category }}">
+        <article class="blog-entry{% if note.deck %} has-thumb{% endif %}" data-blog-category="{{ blog_category }}">
+          {% if note.deck %}
+          {% capture deck_file %}decks/{{ note.deck }}.html{% endcapture %}
+          {% capture deck_html %}{% include {{ deck_file }} %}{% endcapture %}
+          <a class="deck-thumb" href="{{ note.url | relative_url }}" tabindex="-1" aria-hidden="true">{{ deck_html | split: '</section>' | first }}</section></a>
+          {% endif %}
           <div class="blog-entry-meta">
             {% if note.date %}<time>{{ note.date | date: "%Y.%m.%d" }}</time>{% endif %}
             <span>{{ blog_category }}</span>

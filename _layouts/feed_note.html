@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="{{ '/stylesheets/notes.css?v=20261217-4' | relative_url }}">
+  {% if page.deck %}<link rel="stylesheet" href="{{ '/stylesheets/cards.css?v=20261229-2' | relative_url }}">{% endif %}
   <script>
     window.MathJax = {
       tex: {
@@ -51,12 +52,14 @@
       </div>
 
       <h1>{{ page.title }}</h1>
-      {% if page.summary %}
+      {% if page.summary and page.deck == nil %}
       <div class="feed-summary">
         <span class="feed-summary-label">TL;DR · 핵심 컨셉 요약</span>
         <p class="note-summary">{{ page.summary }}</p>
       </div>
       {% endif %}
+
+      {% if page.deck %}{% include card_deck.html %}{% endif %}
 
       <div class="note-divider"></div>
       <nav class="note-toc" id="note-toc" aria-label="Table of contents" hidden></nav>

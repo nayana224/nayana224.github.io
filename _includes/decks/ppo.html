@@ -1,0 +1,42 @@
+  <section class="deck-card tone-pink" role="group" aria-label="5장 중 1장">
+    <header><span>PPO · 2017</span><span><b>1</b> / 5</span></header>
+    <p class="deck-title">한 번 잘됐다고<br><em>확 바꾸면</em> 어떻게 될까?</p>
+    <p class="deck-text">우연한 성공에 습관을 크게 바꾸면<br>잘하던 동작까지 무너질 수 있습니다.</p>
+    <svg viewBox="0 0 480 220" role="img" aria-label="큰 업데이트로 성능이 무너지는 곡선"><path class="d-thin" d="M40 14V186H456"/><path class="d-line d-hot" d="M46 170C120 140 170 90 230 60L262 168 440 176"/><path class="d-line d-dash" d="M46 170C140 140 260 70 440 40"/><text x="276" y="152" class="d-l d-hot-t">크게 바꿈</text><text x="446" y="72" class="d-r">조금씩 바꿈</text><text x="52" y="24" class="d-l d-mute">성능</text><text x="456" y="210" class="d-r d-mute">학습 진행</text></svg>
+    <p class="deck-key">답은 바꾸는 폭을 <em>제한하는 것</em></p>
+    <p class="deck-foot">개념을 보여주는 그림</p>
+  </section>
+  <section class="deck-card tone-cyan" role="group" aria-label="5장 중 2장">
+    <header><span>PPO · 2017</span><span><b>2</b> / 5</span></header>
+    <p class="deck-title">행동이 <em>몇 배</em><br>변했는지 잽니다</p>
+    <p class="deck-text">같은 행동을 고를 확률을 새 정책과<br>이전 정책 사이에서 비교합니다.</p>
+    <svg viewBox="0 0 480 220" role="img" aria-label="확률 비율 계산"><text x="78" y="46" class="d-r">이전</text><rect class="d-box" x="90" y="20" width="255" height="40" rx="6"/><text x="354.545" y="46" class="d-l">0.40</text><text x="78" y="102" class="d-r">새 정책</text><rect class="d-fill" x="90" y="76" width="280" height="40" rx="6"/><text x="380" y="102" class="d-l d-hot-t">0.44</text><path class="d-thin" d="M20 140H460"/><text x="240" y="180" class="d-m">0.44 ÷ 0.40 = 1.10</text></svg>
+    <p class="deck-key">비율 r = 1이면 <em>변화 없음</em></p>
+  </section>
+  <section class="deck-card tone-cyan" role="group" aria-label="5장 중 3장">
+    <header><span>PPO · 2017</span><span><b>3</b> / 5</span></header>
+    <p class="deck-title">20%를 넘으면<br><em>더 얻을 게 없습니다</em></p>
+    <p class="deck-text">잘한 행동은 1.2에서, 못한 행동은<br>0.8에서 점수가 평평해집니다.</p>
+    <svg viewBox="0 0 480 220" role="img" aria-label="잘한 행동과 못한 행동의 클리핑 그래프"><g transform="translate(2 2)"><rect class="d-thin" style="stroke-width:1.5" x="0" y="0" width="226" height="214" rx="10"/><text x="113" y="28" class="d-m d-mute">잘한 행동</text><path class="d-thin" d="M16 40V176H214"/><path class="d-line d-hot" d="M30 170L150 80H210"/><path class="d-thin d-dash" d="M150 80V176"/><text x="150" y="198" class="d-m">1.2</text><text x="184" y="68" class="d-m d-hot-t">멈춤</text></g><g transform="translate(252 2)"><rect class="d-thin" style="stroke-width:1.5" x="0" y="0" width="226" height="214" rx="10"/><text x="113" y="28" class="d-m d-mute">못한 행동</text><path class="d-thin" d="M16 40V176H214"/><path class="d-line d-hot" d="M20 80H78L196 170"/><path class="d-thin d-dash" d="M78 80V176"/><text x="78" y="198" class="d-m">0.8</text><text x="44" y="68" class="d-m d-hot-t">멈춤</text></g></svg>
+    <p class="deck-key">이득이 멈추니 <em>과욕도 멈춥니다</em></p>
+    <p class="deck-foot">가로축은 확률 비율 r, 허용 폭 0.2</p>
+  </section>
+  <section class="deck-card tone-cyan" role="group" aria-label="5장 중 4장">
+    <header><span>PPO · 2017</span><span><b>4</b> / 5</span></header>
+    <p class="deck-title">숫자로 보면<br><em>욕심이 잘립니다</em></p>
+    <p class="deck-text">평균보다 2점 잘한 행동의 확률을<br>조금 올릴 때와 많이 올릴 때입니다.</p>
+    <svg viewBox="0 0 480 220" role="img" aria-label="두 경우의 점수"><text x="60" y="24" class="d-m d-mute">새 확률</text><text x="170" y="24" class="d-m d-mute">비율</text><text x="290" y="24" class="d-m d-mute">잘린 비율</text><text x="420" y="24" class="d-m d-mute">점수</text><path class="d-thin" d="M10 38H470"/><text x="60" y="82" class="d-m">0.44</text><text x="170" y="82" class="d-m">1.10</text><text x="290" y="82" class="d-m">1.10</text><text x="420" y="82" class="d-m">2.20</text><path class="d-thin" d="M10 108H470"/><text x="60" y="152" class="d-m">0.60</text><text x="170" y="152" class="d-m">1.50</text><text x="290" y="152" class="d-m d-hot-t">1.20</text><text x="420" y="152" class="d-m d-hot-t">2.40</text><text x="240" y="202" class="d-m d-mute">자르지 않으면 3.00</text></svg>
+    <p class="deck-key">더 키워도 점수는 <em>2.40</em> 그대로</p>
+    <p class="deck-foot">이전 확률 0.40, 어드밴티지 +2.0인 가상의 예</p>
+  </section>
+  <section class="deck-card tone-purple" role="group" aria-label="5장 중 5장">
+    <header><span>PPO · 2017</span><span><b>5</b> / 5</span></header>
+    <p class="deck-title">정리하면<br>PPO는 <em>조금씩만 바꿉니다</em></p>
+    <ol class="deck-list">
+      <li><b>비교</b><span>행동 확률이 몇 배 변했는지 잰다</span></li>
+      <li><b>자르기</b><span>허용 폭을 넘으면 이득을 없앤다</span></li>
+      <li><b>장점</b><span>복잡한 2차 계산 없이 안정적이다</span></li>
+    </ol>
+    <div class="deck-limit"><b>남은 한계</b><span>갱신할 때마다 새 경험을 모아야 합니다.</span></div>
+    <p class="deck-key">다음 글 · <a href="/research-feed/2026-11-11-rl-03-sac/">SAC →</a></p>
+  </section>

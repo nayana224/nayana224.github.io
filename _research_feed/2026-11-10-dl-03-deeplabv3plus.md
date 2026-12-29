@@ -8,6 +8,7 @@ step: "Step 03"
 order: 3
 tags: ["Deep Learning", "3D Vision"]
 image: "/images/foundations/dl-03-deeplabv3plus-fig1.png"
+deck: deeplabv3plus
 source_url: "https://arxiv.org/abs/1802.02611"
 pdf_url: "https://arxiv.org/pdf/1802.02611.pdf"
 prev_url: "/research-feed/2026-11-10-dl-02-unet/"

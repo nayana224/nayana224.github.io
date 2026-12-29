@@ -1,0 +1,83 @@
+  <section class="deck-card tone-pink" role="group" aria-label="7장 중 1장">
+    <header><span>ACT · 2023</span><span><b>1</b> / 7</span></header>
+    <p class="deck-title">로봇은 왜 <em>한 스텝씩</em> 예측하면<br>무너질까?</p>
+    <p class="deck-text">사람의 시연을 그대로 따라 배웠는데도<br>긴 작업에서는 동작이 점점 어긋납니다.</p>
+    <svg viewBox="0 0 480 220" role="img" aria-label="시연 궤적에서 로봇 궤적이 점점 멀어지는 그림">
+      <path class="d-line d-dash" d="M30 160 C130 60 230 60 300 110 S410 150 450 110"/>
+      <path class="d-line d-hot" d="M30 160 C125 64 200 52 262 62 S350 50 388 24"/>
+      <circle class="d-dot" cx="30" cy="160" r="7"/>
+      <path class="d-line d-hot" d="M381 17l14 14M395 17l-14 14"/>
+      <text x="30" y="192" class="d-l">시작</text>
+      <text x="450" y="174" class="d-r">사람의 시연</text>
+      <text x="408" y="30" class="d-l d-hot-t">이탈</text></svg>
+    <p class="deck-key">답은 행동을 <em>묶어서 예측</em>하는 것</p>
+  </section>
+  <section class="deck-card tone-pink" role="group" aria-label="7장 중 2장">
+    <header><span>ACT · 2023</span><span><b>2</b> / 7</span></header>
+    <p class="deck-title">99% 정확해도<br><em>500번이면</em> 거의 실패합니다</p>
+    <p class="deck-text">초당 50번 제어하면 10초 작업은 500스텝입니다.<br>작은 실수가 다음 입력까지 바꿉니다.</p>
+    <svg viewBox="0 0 480 220" role="img" aria-label="스텝 수가 늘수록 무실수 확률이 지수적으로 줄어드는 곡선">
+      <path class="d-thin" d="M40 22V190H452"/>
+      <path class="d-line d-hot" d="M40 30.0 L48 45.3 L56 59.1 L64 71.6 L72 83.0 L80 93.2 L88 102.5 L96 110.8 L104 118.4 L112 125.2 L120 131.4 L128 137.0 L136 142.1 L144 146.7 L152 150.8 L160 154.6 L168 158.0 L176 161.0 L184 163.8 L192 166.3 L200 168.6 L208 170.6 L216 172.5 L224 174.1 L232 175.7 L240 177.0 L248 178.3 L256 179.4 L264 180.4 L272 181.3 L280 182.2 L288 182.9 L296 183.6 L304 184.2 L312 184.8 L320 185.3 L328 185.7 L336 186.1 L344 186.5 L352 186.8 L360 187.1 L368 187.4 L376 187.7 L384 187.9 L392 188.1 L400 188.3 L408 188.4 L416 188.6 L424 188.7 L432 188.8 L440 188.9"/>
+      <circle class="d-dot" cx="120" cy="131.4" r="6"/><circle class="d-dot" cx="440" cy="188.9" r="6"/>
+      <text x="134" y="126" class="d-l">100스텝 · 37%</text>
+      <text x="446" y="170" class="d-r d-hot-t">500스텝 · 0.66%</text>
+      <text x="52" y="30" class="d-l d-mute">한 번도 실수하지 않을 확률</text>
+      <text x="452" y="212" class="d-r d-mute">스텝 수</text></svg>
+    <p class="deck-key">0.99<sup>500</sup> ≈ <em>0.66%</em></p>
+    <p class="deck-foot">매 스텝이 독립이라고 단순화한 계산</p>
+  </section>
+  <section class="deck-card tone-cyan" role="group" aria-label="7장 중 3장">
+    <header><span>ACT · 2023</span><span><b>3</b> / 7</span></header>
+    <p class="deck-title">한 스텝 대신<br><em>행동 덩어리</em>를 예측합니다</p>
+    <p class="deck-text">앞으로 할 행동 100개를 한 번에 내놓습니다.<br>이 묶음이 Action Chunk입니다.</p>
+    <svg viewBox="0 0 480 220" role="img" aria-label="500번의 한 스텝 예측과 100스텝 묶음 5개의 비교">
+      <text x="40" y="22" class="d-l d-mute">한 스텝씩</text><text x="441" y="22" class="d-r">결정 500번</text>
+      <g class="d-thin"><path d="M40 34v26"/><path d="M45 34v26"/><path d="M50 34v26"/><path d="M55 34v26"/><path d="M60 34v26"/><path d="M65 34v26"/><path d="M70 34v26"/><path d="M75 34v26"/><path d="M80 34v26"/><path d="M85 34v26"/><path d="M90 34v26"/><path d="M95 34v26"/><path d="M100 34v26"/><path d="M105 34v26"/><path d="M110 34v26"/><path d="M115 34v26"/><path d="M120 34v26"/><path d="M125 34v26"/><path d="M130 34v26"/><path d="M135 34v26"/><path d="M140 34v26"/><path d="M145 34v26"/><path d="M150 34v26"/><path d="M155 34v26"/><path d="M160 34v26"/><path d="M165 34v26"/><path d="M170 34v26"/><path d="M175 34v26"/><path d="M180 34v26"/><path d="M185 34v26"/><path d="M190 34v26"/><path d="M195 34v26"/><path d="M200 34v26"/><path d="M205 34v26"/><path d="M210 34v26"/><path d="M215 34v26"/><path d="M220 34v26"/><path d="M225 34v26"/><path d="M230 34v26"/><path d="M235 34v26"/><path d="M240 34v26"/><path d="M245 34v26"/><path d="M250 34v26"/><path d="M255 34v26"/><path d="M260 34v26"/><path d="M265 34v26"/><path d="M270 34v26"/><path d="M275 34v26"/><path d="M280 34v26"/><path d="M285 34v26"/><path d="M290 34v26"/><path d="M295 34v26"/><path d="M300 34v26"/><path d="M305 34v26"/><path d="M310 34v26"/><path d="M315 34v26"/><path d="M320 34v26"/><path d="M325 34v26"/><path d="M330 34v26"/><path d="M335 34v26"/><path d="M340 34v26"/><path d="M345 34v26"/><path d="M350 34v26"/><path d="M355 34v26"/><path d="M360 34v26"/><path d="M365 34v26"/><path d="M370 34v26"/><path d="M375 34v26"/><path d="M380 34v26"/><path d="M385 34v26"/><path d="M390 34v26"/><path d="M395 34v26"/><path d="M400 34v26"/><path d="M405 34v26"/><path d="M410 34v26"/><path d="M415 34v26"/><path d="M420 34v26"/><path d="M425 34v26"/><path d="M430 34v26"/><path d="M435 34v26"/><path d="M440 34v26"/></g>
+      <text x="40" y="112" class="d-l d-mute">덩어리로</text><text x="441" y="112" class="d-r d-hot-t">결정 5번</text>
+      <rect class="d-fill" x="40" y="124" width="76" height="40" rx="6"/><text x="78" y="150" class="d-m">100</text><rect class="d-fill" x="121" y="124" width="76" height="40" rx="6"/><text x="159" y="150" class="d-m">100</text><rect class="d-fill" x="202" y="124" width="76" height="40" rx="6"/><text x="240" y="150" class="d-m">100</text><rect class="d-fill" x="283" y="124" width="76" height="40" rx="6"/><text x="321" y="150" class="d-m">100</text><rect class="d-fill" x="364" y="124" width="76" height="40" rx="6"/><text x="402" y="150" class="d-m">100</text>
+      <path class="d-thin" d="M40 186H440M433 181l7 5-7 5"/><text x="441" y="211" class="d-r d-mute">10초</text></svg>
+    <p class="deck-key">결정 횟수가 <em>100분의 1</em>로 줄어듭니다</p>
+    <p class="deck-foot">묶음을 끝까지 실행하는 기본 방식 기준</p>
+  </section>
+  <section class="deck-card tone-cyan" role="group" aria-label="7장 중 4장">
+    <header><span>ACT · 2023</span><span><b>4</b> / 7</span></header>
+    <p class="deck-title">지금 모습을 보고<br><em>2초 뒤까지</em> 그려냅니다</p>
+    <p class="deck-text">카메라 4대와 양팔 관절값을 Transformer에 넣으면<br>100스텝의 목표 자세가 나옵니다.</p>
+    <svg viewBox="0 0 480 220" role="img" aria-label="카메라, 관절, 스타일 변수가 Transformer를 거쳐 행동 덩어리로 바뀌는 구조"><rect class="d-box" x="8" y="6" width="132" height="56" rx="8"/><text x="74.0" y="31.0" class="d-m">카메라 4대</text><text x="74.0" y="51.0" class="d-m d-mute">ResNet-18</text><rect class="d-box" x="8" y="80" width="132" height="56" rx="8"/><text x="74.0" y="105.0" class="d-m">관절 위치</text><text x="74.0" y="125.0" class="d-m d-mute">14차원</text><rect class="d-box d-dash" x="8" y="154" width="132" height="56" rx="8"/><text x="74.0" y="179.0" class="d-m">스타일 z</text><text x="74.0" y="199.0" class="d-m d-mute">실행 때 0</text><path class="d-thin" d="M140 34C165 34 160 96 184 100M140 108H184M140 182C165 182 160 120 184 116"/><path class="d-thin" d="M177 103l8 5-8 5"/><rect class="d-box" x="188" y="68" width="134" height="80" rx="8"/><text x="255.0" y="105.0" class="d-m">Transformer</text><text x="255.0" y="125.0" class="d-m d-mute">정책</text><path class="d-thin" d="M322 108H350M343 103l8 5-8 5"/><rect class="d-fill" x="378" y="58" width="92" height="80" rx="8" opacity=".35"/><rect class="d-fill" x="367" y="68" width="92" height="80" rx="8" opacity=".6"/><rect class="d-fill" x="356" y="78" width="92" height="80" rx="8"/><text x="402" y="114" class="d-m">100 × 14</text><text x="402" y="136" class="d-m">행동</text></svg>
+    <p class="deck-key">출력은 <em>미래 2초의 관절 목표</em></p>
+    <p class="deck-foot">z는 학습 때 시연자의 스타일 차이를 담는 변수</p>
+  </section>
+  <section class="deck-card tone-cyan" role="group" aria-label="7장 중 5장">
+    <header><span>ACT · 2023</span><span><b>5</b> / 7</span></header>
+    <p class="deck-title">겹치는 예측을 평균내<br><em>끊김을 줄입니다</em></p>
+    <p class="deck-text">매 스텝 새 덩어리를 예측하면 같은 순간에<br>여러 답이 생깁니다. 이 답들을 섞습니다.</p>
+    <svg viewBox="0 0 480 220" role="img" aria-label="세 번의 예측 덩어리가 t=3에서 겹치는 그림"><text x="8" y="56" class="d-l d-mute">t=1 예측</text><rect class="d-box" x="100" y="34" width="46" height="34" rx="6"/><rect class="d-box" x="152" y="34" width="46" height="34" rx="6"/><rect class="d-fill" x="204" y="34" width="46" height="34" rx="6"/><rect class="d-box" x="256" y="34" width="46" height="34" rx="6"/><rect class="d-box" x="308" y="34" width="46" height="34" rx="6"/><text x="8" y="106" class="d-l d-mute">t=2 예측</text><rect class="d-box" x="152" y="84" width="46" height="34" rx="6"/><rect class="d-fill" x="204" y="84" width="46" height="34" rx="6"/><rect class="d-box" x="256" y="84" width="46" height="34" rx="6"/><rect class="d-box" x="308" y="84" width="46" height="34" rx="6"/><rect class="d-box" x="360" y="84" width="46" height="34" rx="6"/><text x="8" y="156" class="d-l d-mute">t=3 예측</text><rect class="d-fill" x="204" y="134" width="46" height="34" rx="6"/><rect class="d-box" x="256" y="134" width="46" height="34" rx="6"/><rect class="d-box" x="308" y="134" width="46" height="34" rx="6"/><rect class="d-box" x="360" y="134" width="46" height="34" rx="6"/><rect class="d-box" x="412" y="134" width="46" height="34" rx="6"/>
+      <rect class="d-line d-hot d-dash" x="198" y="26" width="58" height="150" rx="8"/>
+      <text x="227" y="18" class="d-m d-hot-t">지금 t=3</text>
+      <path class="d-thin" d="M227 176v14"/><text x="227" y="210" class="d-m">가중 평균 → 실제 행동</text></svg>
+    <p class="deck-key"><em>오래된 예측</em>일수록 가중치가 큽니다</p>
+    <p class="deck-foot">Temporal Ensemble · wᵢ = exp(−m·i), w₀가 가장 오래된 예측</p>
+  </section>
+  <section class="deck-card tone-cyan" role="group" aria-label="7장 중 6장">
+    <header><span>ACT · 2023</span><span><b>6</b> / 7</span></header>
+    <p class="deck-title">숫자 세 개로<br><em>직접 계산해</em> 봅시다</p>
+    <p class="deck-text">같은 순간 t=3을 두고 세 번 예측한 값입니다.<br>m=0.5로 두고 섞어 보겠습니다.</p>
+    <svg viewBox="0 0 480 220" role="img" aria-label="세 예측값 10.4, 10.1, 10.0과 가중치 1.00, 0.61, 0.37">
+      <text x="20" y="20" class="d-l d-mute">예측 시점</text><text x="130" y="20" class="d-r d-mute">값</text><text x="160" y="20" class="d-l d-mute">가중치</text><text x="20" y="57" class="d-l">t=1</text><text x="130" y="57" class="d-r">10.4</text><rect class="d-fill" x="160" y="34" width="230" height="32" rx="6"/><text x="402" y="57" class="d-l">1.00</text><text x="20" y="103" class="d-l">t=2</text><text x="130" y="103" class="d-r">10.1</text><rect class="d-fill" x="160" y="80" width="140" height="32" rx="6"/><text x="312" y="103" class="d-l">0.61</text><text x="20" y="149" class="d-l">t=3</text><text x="130" y="149" class="d-r">10.0</text><rect class="d-fill" x="160" y="126" width="85" height="32" rx="6"/><text x="257" y="149" class="d-l">0.37</text>
+      <path class="d-thin" d="M20 178H460"/>
+      <text x="240" y="206" class="d-m">(10.4×1 + 10.1×0.61 + 10.0×0.37) ÷ 1.98</text></svg>
+    <p class="deck-key">실제 행동 ≈ <em>10.23</em></p>
+    <p class="deck-foot">이해를 돕기 위한 가상의 숫자</p>
+  </section>
+  <section class="deck-card tone-purple" role="group" aria-label="7장 중 7장">
+    <header><span>ACT · 2023</span><span><b>7</b> / 7</span></header>
+    <p class="deck-title">정리하면<br>ACT는 <em>묶고, 겹치고, 섞습니다</em></p>
+    <ol class="deck-list">
+      <li><b>묶기</b><span>행동 100개를 한 번에 예측해 오차 누적을 줄인다</span></li>
+      <li><b>겹치기</b><span>매 스텝 새로 예측해 최신 관측을 반영한다</span></li>
+      <li><b>섞기</b><span>겹친 예측을 가중 평균해 동작을 매끄럽게 잇는다</span></li>
+    </ol>
+    <div class="deck-limit"><b>남은 한계</b><span>작업마다 따로 학습하고, 언어 명령은 받지 않습니다.</span></div>
+    <p class="deck-key">다음 글 · <a href="/research-feed/2026-11-12-vla-01-diffusion-policy/">Diffusion Policy →</a></p>
+  </section>

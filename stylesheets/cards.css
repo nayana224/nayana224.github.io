@@ -1,0 +1,74 @@
+/* Card decks: square, swipeable summaries shown above an article. Colors come from notes.css. */
+.card-deck { max-width:640px; margin:30px auto 8px; }
+.deck-track {
+  display:flex; gap:16px; overflow-x:auto; position:relative;
+  scroll-snap-type:x mandatory; scrollbar-width:none; border-radius:14px;
+}
+.deck-track::-webkit-scrollbar { display:none; }
+.deck-track:focus-visible { outline:2px solid var(--hover); outline-offset:3px; }
+
+/* The track is the size reference, so every card scales as one picture. */
+.card-deck { container-type:inline-size; }
+.deck-card {
+  --tone:var(--accent);
+  flex:0 0 100%; aspect-ratio:1; box-sizing:border-box; scroll-snap-align:start;
+  display:flex; flex-direction:column; gap:2.4cqw; padding:4.4cqw 5cqw;
+  border:1px solid var(--line); border-radius:14px; background:var(--code);
+  word-break:keep-all;
+}
+.deck-card.tone-pink { --tone:var(--hover); }
+.deck-card.tone-purple { --tone:var(--accent-strong); }
+.deck-card p { margin:0; }
+.deck-card header { display:flex; justify-content:space-between; color:var(--muted); font-size:max(11px,2.3cqw); line-height:1.4; }
+.deck-card header b { color:var(--ink); }
+.deck-card em { color:var(--tone); font-style:normal; }
+.deck-card .deck-title { font-size:6.3cqw; font-weight:800; line-height:1.25; letter-spacing:-.02em; }
+.deck-card .deck-text { color:var(--muted); font-size:3.35cqw; line-height:1.5; }
+.deck-card svg { flex:1 1 0; min-height:0; width:100%; }
+.deck-card .deck-key {
+  padding:1.9cqw 3cqw; border:1px solid var(--tone); border-radius:10px;
+  background:var(--soft); font-size:3.9cqw; font-weight:700; line-height:1.4; text-align:center;
+}
+.deck-key sup { font-size:.65em; line-height:0; }
+.deck-key a { color:var(--tone); }
+.deck-card .deck-foot { color:var(--muted); font-size:max(10px,2.2cqw); line-height:1.3; text-align:center; }
+
+.deck-card text { fill:var(--ink); font-size:16px; }
+.deck-card .d-m { text-anchor:middle; }
+.deck-card .d-r { text-anchor:end; }
+.deck-card .d-mute { fill:var(--muted); }
+.deck-card .d-hot-t { fill:var(--tone); font-weight:700; }
+.d-line { fill:none; stroke:var(--muted); stroke-width:3; stroke-linecap:round; }
+.d-line.d-hot { stroke:var(--tone); }
+.d-thin { fill:none; stroke:var(--faint); stroke-width:1.5; }
+.d-dash { stroke-dasharray:6 6; }
+.d-dot { fill:var(--tone); }
+.d-box { fill:var(--soft); stroke:var(--faint); stroke-width:1.5; }
+.d-fill { fill:color-mix(in srgb, var(--tone) 28%, var(--code)); stroke:var(--tone); stroke-width:1.5; }
+
+.deck-card .deck-list { flex:1; display:flex; flex-direction:column; justify-content:space-evenly; margin:0; padding:0; list-style:none; }
+.deck-list li { display:grid; grid-template-columns:19cqw 1fr; align-items:baseline; padding:2.4cqw 0; border-top:1px solid var(--line); font-size:3.35cqw; line-height:1.45; }
+.deck-list b { color:var(--tone); font-size:4.2cqw; }
+.deck-limit { display:grid; grid-template-columns:19cqw 1fr; color:var(--muted); font-size:3.1cqw; line-height:1.45; }
+.deck-limit b { color:var(--ink); }
+
+.deck-nav { display:flex; align-items:center; justify-content:center; gap:18px; margin-top:14px; color:var(--muted); font-size:14px; }
+.deck-nav[hidden] { display:none; }
+.deck-nav button { width:44px; height:44px; border:1px solid var(--line); border-radius:50%; background:var(--surface); color:var(--ink); font-size:17px; cursor:pointer; }
+.deck-nav button:hover:not(:disabled), .deck-nav button:focus-visible { border-color:var(--hover); color:var(--hover); }
+.deck-nav button:disabled { opacity:.35; cursor:default; }
+.deck-count { min-width:44px; text-align:center; }
+
+/* Blog list thumbnail: the deck's first card, reduced to its question and picture. */
+.blog-entry.has-thumb { display:grid; grid-template-columns:minmax(0,1fr) 176px; column-gap:28px; align-content:start; }
+.blog-entry.has-thumb[hidden] { display:none; }
+.blog-entry.has-thumb > * { grid-column:1; justify-self:start; }
+.blog-entry.has-thumb > .deck-thumb { grid-column:2; grid-row:1 / span 5; width:100%; container-type:inline-size; }
+.deck-thumb .deck-card { padding:7cqw; gap:3cqw; border-radius:10px; }
+.deck-thumb .deck-card header, .deck-thumb .deck-text, .deck-thumb .deck-key, .deck-thumb .deck-foot { display:none; }
+.deck-thumb .deck-card .deck-title { font-size:8.6cqw; }
+.deck-thumb:hover .deck-card { border-color:var(--hover); }
+@media(max-width:620px) {
+  .blog-entry.has-thumb { display:block; }
+  .blog-entry.has-thumb > .deck-thumb { display:block; width:200px; margin-bottom:18px; }
+}

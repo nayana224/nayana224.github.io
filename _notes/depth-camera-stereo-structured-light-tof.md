@@ -4,6 +4,7 @@ title: "Depth 카메라는 거리를 어떻게 재는가 — Stereo, Structured 
 date: 2026-12-21
 library_type: concept
 blog_category: "Research"
+deck: depth-camera
 category: Concepts & Theory
 category_ko: 개념 & 이론
 category_en: Concepts & Theory

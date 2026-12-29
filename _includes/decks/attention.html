@@ -1,0 +1,45 @@
+  <section class="deck-card tone-pink" role="group" aria-label="6장 중 1장">
+    <header><span>Attention 비교</span><span><b>1</b> / 6</span></header>
+    <p class="deck-title">비슷한 두 이름,<br><em>무엇이 다를까?</em></p>
+    <p class="deck-text">Scaled Dot-Product Attention과<br>Multi-Head Attention을 구분해 봅시다.</p>
+    <svg viewBox="0 0 480 220" role="img" aria-label="하나의 연산과 여러 헤드 구조"><g transform="translate(2 2)"><rect class="d-thin" style="stroke-width:1.5" x="0" y="0" width="226" height="214" rx="10"/><text x="113" y="28" class="d-m d-mute">계산 방법</text><rect class="d-fill" x="48" y="84" width="130" height="60" rx="8"/><text x="113" y="120" class="d-m">Attention</text><text x="113" y="184" class="d-m d-mute">한 번의 연산</text></g><g transform="translate(252 2)"><rect class="d-line d-hot" style="stroke-width:1.5" x="0" y="0" width="226" height="214" rx="10"/><text x="113" y="28" class="d-m d-hot-t">전체 구조</text><rect class="d-fill" x="28" y="60" width="130" height="50" rx="8"/><rect class="d-fill" x="46" y="82" width="130" height="50" rx="8"/><rect class="d-fill" x="64" y="104" width="130" height="50" rx="8"/><text x="129" y="135" class="d-m">Attention</text><text x="113" y="190" class="d-m d-mute">여러 개를 묶음</text></g></svg>
+    <p class="deck-key">하나는 <em>연산</em>, 하나는 <em>구조</em>입니다</p>
+  </section>
+  <section class="deck-card tone-cyan" role="group" aria-label="6장 중 2장">
+    <header><span>Attention 비교</span><span><b>2</b> / 6</span></header>
+    <p class="deck-title">Q와 K로 고르고<br><em>V를 가져옵니다</em></p>
+    <p class="deck-text">질문 Q를 모든 제목 K와 비교하고,<br>관련 있는 내용 V를 더 많이 섞습니다.</p>
+    <svg viewBox="0 0 480 220" role="img" aria-label="Q, K, V 계산 흐름"><rect class="d-box" x="4" y="20" width="90" height="46" rx="8"/><text x="49" y="49" class="d-m">Q 질문</text><rect class="d-box" x="4" y="90" width="90" height="46" rx="8"/><text x="49" y="119" class="d-m">K 제목</text><path class="d-thin" d="M94 43C120 43 120 70 140 74M94 113C120 113 120 86 140 82"/><rect class="d-box" x="144" y="50" width="110" height="56" rx="8"/><text x="199" y="84" class="d-m">관련도</text><path class="d-thin" d="M257 78L281 78M274.2 73.8L281 78L274.2 82.2"/><rect class="d-fill" x="284" y="50" width="90" height="56" rx="8"/><text x="329" y="84" class="d-m">비율</text><rect class="d-box" x="284" y="150" width="90" height="46" rx="8"/><text x="329" y="179" class="d-m">V 내용</text><path class="d-thin" d="M374 78C402 78 402 112 412 116M374 173C402 173 402 128 412 124"/><rect class="d-fill" x="394" y="96" width="80" height="50" rx="8"/><text x="434" y="127" class="d-m">결과</text></svg>
+    <p class="deck-key">비율 = <em>softmax(QKᵀ ÷ √dₖ)</em></p>
+  </section>
+  <section class="deck-card tone-cyan" role="group" aria-label="6장 중 3장">
+    <header><span>Attention 비교</span><span><b>3</b> / 6</span></header>
+    <p class="deck-title">√dₖ로 나누면<br><em>한쪽 쏠림</em>이 줄어듭니다</p>
+    <p class="deck-text">점수가 너무 크면 하나만 100%가 되어<br>더 배우기 어렵습니다.</p>
+    <svg viewBox="0 0 480 220" role="img" aria-label="나누기 전후의 비율"><g transform="translate(2 2)"><rect class="d-thin" style="stroke-width:1.5" x="0" y="0" width="226" height="214" rx="10"/><text x="113" y="28" class="d-m d-mute">16, 8, 0</text><rect class="d-box" x="28" y="48" width="44" height="130" rx="4"/><rect class="d-box" x="91" y="177" width="44" height="1.5" rx="1"/><rect class="d-box" x="154" y="177" width="44" height="1.5" rx="1"/><text x="50" y="202" class="d-m">99.97%</text></g><g transform="translate(252 2)"><rect class="d-line d-hot" style="stroke-width:1.5" x="0" y="0" width="226" height="214" rx="10"/><text x="113" y="28" class="d-m d-hot-t">8로 나눈 뒤</text><rect class="d-fill" x="28" y="91" width="44" height="87" rx="4"/><rect class="d-fill" x="91" y="147" width="44" height="31" rx="4"/><rect class="d-fill" x="154" y="166" width="44" height="12" rx="4"/><text x="50" y="202" class="d-m">67%</text><text x="113" y="202" class="d-m">24%</text><text x="176" y="202" class="d-m">9%</text></g></svg>
+    <p class="deck-key">dₖ = 64라면 <em>8로 나눕니다</em></p>
+  </section>
+  <section class="deck-card tone-cyan" role="group" aria-label="6장 중 4장">
+    <header><span>Attention 비교</span><span><b>4</b> / 6</span></header>
+    <p class="deck-title">헤드는 연산 앞에<br><em>자기만의 변환</em>을 둡니다</p>
+    <p class="deck-text">같은 입력도 헤드마다 다르게 바꿔서<br>서로 다른 관계를 볼 수 있습니다.</p>
+    <svg viewBox="0 0 480 220" role="img" aria-label="헤드 하나의 구성"><rect class="d-box" x="4" y="82" width="84" height="50" rx="8"/><text x="46" y="113" class="d-m">입력</text><path class="d-thin" d="M91 107L117 107M110.2 102.8L117 107L110.2 111.2"/><rect class="d-line d-hot d-dash" x="122" y="50" width="252" height="114" rx="10"/><text x="248" y="38" class="d-m d-hot-t">헤드 하나</text><rect class="d-box" x="134" y="82" width="96" height="50" rx="8"/><text x="182" y="113" class="d-m">변환</text><path class="d-thin" d="M233 107L253 107M246.2 102.8L253 107L246.2 111.2"/><rect class="d-fill" x="256" y="82" width="106" height="50" rx="8"/><text x="309" y="113" class="d-m">Attention</text><path class="d-thin" d="M377 107L397 107M390.2 102.8L397 107L390.2 111.2"/><rect class="d-box" x="400" y="82" width="76" height="50" rx="8"/><text x="438" y="113" class="d-m">출력</text><text x="182" y="196" class="d-m d-mute">Q, K, V마다 따로 학습</text></svg>
+    <p class="deck-key">헤드 = <em>변환 + Attention</em></p>
+  </section>
+  <section class="deck-card tone-cyan" role="group" aria-label="6장 중 5장">
+    <header><span>Attention 비교</span><span><b>5</b> / 6</span></header>
+    <p class="deck-title">나눠서 보고<br><em>다시 합칩니다</em></p>
+    <p class="deck-text">512차원을 여덟 개로 나누므로<br>계산량이 8배로 늘지는 않습니다.</p>
+    <svg viewBox="0 0 480 220" role="img" aria-label="멀티헤드 구조"><rect class="d-box" x="100" y="4" width="280" height="36" rx="8"/><text x="240" y="28" class="d-m">512차원</text><path class="d-thin" d="M240 40L37 74"/><rect class="d-fill" x="13" y="76" width="48" height="46" rx="8"/><text x="37" y="105" class="d-m">64</text><path class="d-thin" d="M37 122L240 150"/><path class="d-thin" d="M240 40L95 74"/><rect class="d-fill" x="71" y="76" width="48" height="46" rx="8"/><text x="95" y="105" class="d-m">64</text><path class="d-thin" d="M95 122L240 150"/><path class="d-thin" d="M240 40L153 74"/><rect class="d-fill" x="129" y="76" width="48" height="46" rx="8"/><text x="153" y="105" class="d-m">64</text><path class="d-thin" d="M153 122L240 150"/><path class="d-thin" d="M240 40L211 74"/><rect class="d-fill" x="187" y="76" width="48" height="46" rx="8"/><text x="211" y="105" class="d-m">64</text><path class="d-thin" d="M211 122L240 150"/><path class="d-thin" d="M240 40L269 74"/><rect class="d-fill" x="245" y="76" width="48" height="46" rx="8"/><text x="269" y="105" class="d-m">64</text><path class="d-thin" d="M269 122L240 150"/><path class="d-thin" d="M240 40L327 74"/><rect class="d-fill" x="303" y="76" width="48" height="46" rx="8"/><text x="327" y="105" class="d-m">64</text><path class="d-thin" d="M327 122L240 150"/><path class="d-thin" d="M240 40L385 74"/><rect class="d-fill" x="361" y="76" width="48" height="46" rx="8"/><text x="385" y="105" class="d-m">64</text><path class="d-thin" d="M385 122L240 150"/><path class="d-thin" d="M240 40L443 74"/><rect class="d-fill" x="419" y="76" width="48" height="46" rx="8"/><text x="443" y="105" class="d-m">64</text><path class="d-thin" d="M443 122L240 150"/><rect class="d-box" x="100" y="152" width="280" height="30" rx="8"/><text x="240" y="173" class="d-m">이어 붙이기</text><text x="240" y="210" class="d-m d-mute">→ 마지막 변환 → 512차원</text></svg>
+    <p class="deck-key">512 ÷ 8 = 헤드당 <em>64차원</em></p>
+  </section>
+  <section class="deck-card tone-purple" role="group" aria-label="6장 중 6장">
+    <header><span>Attention 비교</span><span><b>6</b> / 6</span></header>
+    <p class="deck-title">정리하면<br><em>연산을 여럿 묶은 구조</em>입니다</p>
+    <ol class="deck-list">
+      <li><b>연산</b><span>Q와 K를 비교해 V를 섞는다</span></li>
+      <li><b>헤드</b><span>자기 변환을 거친 뒤 그 연산을 한다</span></li>
+      <li><b>멀티헤드</b><span>여러 헤드를 나란히 쓰고 합친다</span></li>
+    </ol>
+    <p class="deck-key">함께 보기 · <a href="/research-feed/2026-11-10-dl-02-transformer/">Transformer →</a></p>
+  </section>
