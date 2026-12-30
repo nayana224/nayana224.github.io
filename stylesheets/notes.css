@@ -2788,3 +2788,15 @@ body[data-notes-lang="en"] .ui-en {
     color:var(--accent);
   }
 }
+
+/* Blog search */
+.blog-search { position:relative; max-width:440px; margin:0 0 16px; }
+.blog-search input {
+  width:100%; height:44px; padding:0 72px 0 16px;
+  border:1px solid var(--line); border-radius:10px;
+  background:var(--surface); color:var(--ink); font:inherit; font-size:16px;
+}
+.blog-search input::placeholder { color:var(--muted); }
+.blog-search input:focus-visible { outline:2px solid var(--hover); outline-offset:1px; }
+.blog-search input::-webkit-search-cancel-button { display:none; }
+.blog-search-count { position:absolute; top:0; right:14px; line-height:44px; color:var(--muted); font-size:13px; pointer-events:none; }

@@ -12,7 +12,7 @@ title: Inpyo's Blog
   <meta http-equiv="Expires" content="0">
   <title>Inpyo's Blog | Inpyo Lee</title>
   <meta name="description" content="Inpyo Lee's personal deep-dive blog on robotics, AI, paper implementations, and engineering logs.">
-  <link rel="stylesheet" href="{{ '/stylesheets/notes.css?v=20261217-4' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/stylesheets/notes.css?v=20261230-1' | relative_url }}">
   <link rel="stylesheet" href="{{ '/stylesheets/cards.css?v=20261229-2' | relative_url }}">
 </head>
 <body class="notes-page blog-page" data-notes-lang="en">
@@ -40,6 +40,11 @@ title: Inpyo's Blog
         <span class="ui-ko">개념, 기초 논문, 로보틱스 엔지니어링 기록을 카드 요약과 함께 정리합니다. 매일 수집하는 최신 논문과 동향은 <a href="/research-feed/" style="color:var(--accent);text-decoration:underline;">Research Feed</a>에서 볼 수 있습니다.</span>
       </p>
     </section>
+
+    <div class="blog-search" role="search">
+      <input type="search" id="blog-search" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Search posts" aria-controls="blog-list" placeholder="Search posts">
+      <span class="blog-search-count" id="blog-search-count" role="status"></span>
+    </div>
 
     <nav class="blog-category-nav" aria-label="Blog categories">
       <button class="blog-category active" type="button" data-blog-filter="all">
@@ -75,10 +80,14 @@ title: Inpyo's Blog
           {% else %}
             {% assign blog_category = raw_cat %}
           {% endif %}
-        <article class="blog-entry{% if note.deck %} has-thumb{% endif %}" data-blog-category="{{ blog_category }}">
+          {% assign deck_html = '' %}
           {% if note.deck %}
-          {% capture deck_file %}decks/{{ note.deck }}.html{% endcapture %}
-          {% capture deck_html %}{% include {{ deck_file }} %}{% endcapture %}
+            {% capture deck_file %}decks/{{ note.deck }}.html{% endcapture %}
+            {% capture deck_html %}{% include {{ deck_file }} %}{% endcapture %}
+          {% endif %}
+          {% capture search_text %}{{ note.title }} {{ note.summary }} {{ blog_category }} {{ note.topic }} {{ note.channel_label }} {{ note.tags | join: ' ' }} {{ deck_html | replace: '<', ' <' | strip_html }}{% endcapture %}
+        <article class="blog-entry{% if note.deck %} has-thumb{% endif %}" data-blog-category="{{ blog_category }}" data-search="{{ search_text | strip_newlines | escape_once }}">
+          {% if note.deck %}
           <a class="deck-thumb" href="{{ note.url | relative_url }}" tabindex="-1" aria-hidden="true">{{ deck_html | split: '</section>' | first }}</section></a>
           {% endif %}
           <div class="blog-entry-meta">
@@ -97,8 +106,8 @@ title: Inpyo's Blog
       <div class="empty-state" id="blog-empty" hidden>
         <p class="empty-icon">＋</p>
         <strong>
-          <span class="ui-en">No posts in this category yet.</span>
-          <span class="ui-ko">아직 이 카테고리에 글이 없습니다.</span>
+          <span class="ui-en">No matching posts.</span>
+          <span class="ui-ko">조건에 맞는 글이 없습니다.</span>
         </strong>
       </div>
     </main>
@@ -113,12 +122,24 @@ title: Inpyo's Blog
       var categoryButtons = document.querySelectorAll('.blog-category');
       var entries = Array.prototype.slice.call(document.querySelectorAll('.blog-entry'));
       var empty = document.getElementById('blog-empty');
+      var search = document.getElementById('blog-search');
+      var searchCount = document.getElementById('blog-search-count');
+      var activeFilter = 'all';
+
+      // Spaces are ignored in the text so "월드모델" also finds "월드 모델".
+      function normalize(text) { return text.normalize('NFC').toLowerCase(); }
+      var searchTexts = entries.map(function (entry) {
+        return normalize(entry.getAttribute('data-search')).replace(/\s+/g, '');
+      });
 
       function applyLanguage(nextLang) {
         lang = nextLang;
         localStorage.setItem('notes-ui-lang', lang);
         document.body.setAttribute('data-notes-lang', lang);
         document.documentElement.lang = lang;
+        var searchLabel = lang === 'ko' ? '글 검색' : 'Search posts';
+        search.placeholder = searchLabel;
+        search.setAttribute('aria-label', searchLabel);
         langButtons.forEach(function (button) {
           var active = button.getAttribute('data-lang') === lang;
           button.classList.toggle('active', active);
@@ -127,9 +148,12 @@ title: Inpyo's Blog
       }
 
       function applyFilter(filter) {
+        activeFilter = filter;
         var count = 0;
-        entries.forEach(function (entry) {
-          var show = filter === 'all' || entry.getAttribute('data-blog-category') === filter;
+        var words = normalize(search.value).split(/\s+/).filter(Boolean);
+        entries.forEach(function (entry, i) {
+          var inCategory = filter === 'all' || entry.getAttribute('data-blog-category') === filter;
+          var show = inCategory && words.every(function (word) { return searchTexts[i].indexOf(word) !== -1; });
           entry.hidden = !show;
           if (show) count += 1;
         });
@@ -137,6 +161,7 @@ title: Inpyo's Blog
           button.classList.toggle('active', button.getAttribute('data-blog-filter') === filter);
         });
         empty.hidden = count !== 0;
+        searchCount.textContent = words.length ? count + ' / ' + entries.length : '';
       }
 
       langButtons.forEach(function (button) {
@@ -151,6 +176,20 @@ title: Inpyo's Blog
         });
       });
 
+      search.addEventListener('input', function () {
+        applyFilter(activeFilter);
+        // Keep the query in the URL so Back returns to the same results.
+        var query = search.value.trim();
+        history.replaceState(null, '', location.pathname + (query ? '?q=' + encodeURIComponent(query) : ''));
+      });
+
+      search.addEventListener('keydown', function (event) {
+        if (event.key !== 'Enter' || event.isComposing || !search.value.trim()) return;
+        var first = entries.filter(function (entry) { return !entry.hidden; })[0];
+        if (first) first.querySelector('h2 a').click();
+      });
+
+      search.value = new URLSearchParams(location.search).get('q') || '';
       applyLanguage(lang);
       applyFilter('all');
     })();
