@@ -101,6 +101,7 @@ Apply requested website changes directly to `main` unless the user explicitly re
 ## Card deck contract
 - Concept posts and foundational paper guides open with a card deck. Set `deck: <name>` in front matter and create `_includes/decks/<name>.html`; both layouts render it, and the first card becomes the Blog list thumbnail. Daily Research Feed notes do not need decks.
 - Use 5–7 cards: question → problem → idea → worked example or evidence → summary. One claim per card: a title of at most two lines, at most two lines of text, one diagram, and one takeaway line.
+- Follow the CLIP deck (`_includes/decks/clip.html`) as the reference style. The first card compares two side-by-side panels: the old way (gray) and the new way (accent), each with a short label and a one-line result. The last card is titled `정리하면 / X는 <비유>입니다`, then three rows, `남은 한계`, and a link or closing line.
 - Draw diagrams as inline SVG with `viewBox="0 0 480 220"`, 16px text, and the shared `d-*` classes in `stylesheets/cards.css`. Do not use bitmap cards or copy third-party card artwork.
 - One accent per card: `tone-pink` for the problem, `tone-cyan` for the idea, `tone-purple` for the summary.
 - Check numbers against the original paper, keep them consistent with the article body, and label invented numbers or conceptual curves as such on the card.

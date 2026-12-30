@@ -2,7 +2,7 @@
     <header><span>DeepLabV3+ · 2018</span><span><b>1</b> / 6</span></header>
     <p class="deck-title">넓은 도로와 먼 보행자를<br><em>한 번에</em> 볼 수 있을까?</p>
     <p class="deck-text">한 가지 시야로는 큰 물체의 일부만 보거나<br>작은 물체를 배경에 묻어버립니다.</p>
-    <svg viewBox="0 0 480 220" role="img" aria-label="큰 도로와 작은 보행자"><path class="d-line" d="M150 24L20 196H460L330 24Z"/><path class="d-line d-dash" d="M240 40V64M240 84V116M240 140V184"/><rect class="d-fill" x="304" y="42" width="10" height="22" rx="4"/><circle class="d-dot" cx="309" cy="34" r="6"/><path class="d-thin" d="M322 46H370"/><text x="376" y="52" class="d-l d-hot-t">보행자</text><text x="120" y="176" class="d-m">도로</text></svg>
+    <svg viewBox="0 0 480 220" role="img" aria-label="한 가지 시야와 여러 시야 비교"><g transform="translate(2 2)"><rect class="d-thin" style="stroke-width:1.5" x="0" y="0" width="226" height="214" rx="10"/><text x="113" y="28" class="d-m d-mute">한 가지 시야</text><path class="d-thin" d="M70 58L156 58L208 156L18 156Z"/><path class="d-thin" d="M113 66L113 82M113 94L113 114M113 128L113 150"/><circle class="d-dot" cx="150" cy="70" r="4"/><rect class="d-dot" x="146" y="76" width="8" height="15" rx="3"/><rect class="d-line d-dash" x="84" y="82" width="58" height="58" rx="8"/><text x="113" y="190" class="d-m d-hot-t">크기가 안 맞음</text></g><g transform="translate(252 2)"><rect class="d-line d-hot" style="stroke-width:1.5" x="0" y="0" width="226" height="214" rx="10"/><text x="113" y="28" class="d-m d-hot-t">여러 시야</text><path class="d-thin" d="M70 58L156 58L208 156L18 156Z"/><path class="d-thin" d="M113 66L113 82M113 94L113 114M113 128L113 150"/><circle class="d-dot" cx="150" cy="70" r="4"/><rect class="d-dot" x="146" y="76" width="8" height="15" rx="3"/><rect class="d-line d-hot" x="26" y="44" width="174" height="118" rx="8"/><rect class="d-line d-hot" x="136" y="60" width="28" height="38" rx="8"/><text x="113" y="190" class="d-m">도로도 보행자도</text></g></svg>
     <p class="deck-key">답은 <em>여러 시야</em>를 동시에 쓰는 것</p>
   </section>
   <section class="deck-card tone-cyan" role="group" aria-label="6장 중 2장">
@@ -36,7 +36,7 @@
   </section>
   <section class="deck-card tone-purple" role="group" aria-label="6장 중 6장">
     <header><span>DeepLabV3+ · 2018</span><span><b>6</b> / 6</span></header>
-    <p class="deck-title">정리하면<br><em>넓게 보고, 경계를 되살립니다</em></p>
+    <p class="deck-title">정리하면<br>DeepLabV3+는 <em>다초점 눈</em>입니다</p>
     <ol class="deck-list">
       <li><b>구멍</b><span>필터 간격을 벌려 시야를 넓힌다</span></li>
       <li><b>ASPP</b><span>여러 간격을 동시에 써서 크기 차이에 대응한다</span></li>

@@ -2,7 +2,7 @@
     <header><span>ResNet · 2015</span><span><b>1</b> / 5</span></header>
     <p class="deck-title">층을 더 쌓았는데<br><em>왜 더 못할까?</em></p>
     <p class="deck-text">56층 신경망이 20층보다 훈련 문제조차<br>더 많이 틀렸습니다.</p>
-    <svg viewBox="0 0 480 220" role="img" aria-label="56층의 훈련 오차가 20층보다 높은 곡선"><path class="d-thin" d="M44 14V186H456"/><path class="d-line" d="M50 30C90 100 130 128 220 140S380 150 440 152"/><path class="d-line d-hot" d="M50 22C90 70 140 92 220 100S380 108 440 110"/><text x="446" y="98" class="d-r d-hot-t">56층</text><text x="446" y="176" class="d-r">20층</text><text x="56" y="20" class="d-l d-mute">훈련 오차</text><text x="456" y="210" class="d-r d-mute">학습 진행</text></svg>
+    <svg viewBox="0 0 480 220" role="img" aria-label="층만 쌓기와 지름길 비교"><g transform="translate(2 2)"><rect class="d-thin" style="stroke-width:1.5" x="0" y="0" width="226" height="214" rx="10"/><text x="113" y="28" class="d-m d-mute">층만 쌓기</text><path class="d-thin" d="M30 44L30 158L206 158"/><path class="d-line" d="M34 52C54 126 100 134 156 136"/><path class="d-line d-hot" d="M34 48C54 92 100 102 156 104"/><text x="162" y="110" class="d-l d-hot-t">56층</text><text x="162" y="142" class="d-l d-mute">20층</text><text x="56" y="58" class="d-l d-mute">훈련 오차</text><text x="113" y="190" class="d-m d-hot-t">깊은데 더 틀림</text></g><g transform="translate(252 2)"><rect class="d-line d-hot" style="stroke-width:1.5" x="0" y="0" width="226" height="214" rx="10"/><text x="113" y="28" class="d-m d-hot-t">지름길 추가</text><path class="d-thin" d="M6 120L26 120M19.0 116.2L26 120L19.0 123.8"/><rect class="d-box" x="28" y="102" width="52" height="36" rx="8"/><text x="54" y="126" class="d-m">층</text><path class="d-thin" d="M82 120L96 120M89.0 116.2L96 120L89.0 123.8"/><rect class="d-box" x="98" y="102" width="52" height="36" rx="8"/><text x="124" y="126" class="d-m">층</text><path class="d-thin" d="M152 120L172 120M165.0 116.2L172 120L165.0 123.8"/><circle class="d-fill" cx="186" cy="120" r="12"/><text x="186" y="126" class="d-m">+</text><path class="d-thin" d="M199 120L219 120M212.0 116.2L219 120L212.0 123.8"/><path class="d-line d-hot" d="M14 120L14 66L186 66L186 105M180 98L186 105L192 98"/><text x="100" y="56" class="d-m d-hot-t">원본</text><text x="113" y="190" class="d-m">고칠 것만 배움</text></g></svg>
     <p class="deck-key">답은 원본을 넘기는 <em>지름길</em></p>
     <p class="deck-foot">논문 Figure 1의 모양을 단순화한 그림</p>
   </section>
@@ -30,7 +30,7 @@
   </section>
   <section class="deck-card tone-purple" role="group" aria-label="5장 중 5장">
     <header><span>ResNet · 2015</span><span><b>5</b> / 5</span></header>
-    <p class="deck-title">정리하면<br>ResNet은 <em>고칠 것만 배웁니다</em></p>
+    <p class="deck-title">정리하면<br>ResNet은 <em>첨삭하는 신경망</em>입니다</p>
     <ol class="deck-list">
       <li><b>문제</b><span>깊게 쌓으면 훈련 오차까지 나빠졌다</span></li>
       <li><b>해법</b><span>입력을 출력에 더하는 지름길을 놓았다</span></li>
